@@ -42,7 +42,10 @@ class Run:
     if self.sid:
         self.guard()
         self.cli('session','close','--session',self.sid,'--destroy')
-        if any(x['sessionId']==self.sid for x in self.cli('session','list')):raise RuntimeError('Session still active')
+        for _ in range(6):
+            if not any(x['sessionId']==self.sid and x.get('status')=='alive' for x in self.cli('session','list')):break
+            time.sleep(.5)
+        else:raise RuntimeError('Session still active')
         self.sid=None;self.event('本次无界面会话已关闭。')
  def step(self,name,title):
     self.guard()
