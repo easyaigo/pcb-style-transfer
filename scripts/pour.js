@@ -14,5 +14,6 @@ const rebuilt=await eda.pcb_PrimitivePour.rebuildAllCopperRegions();await pause(
 const ratlines=await rats(),fills=(await eda.pcb_PrimitivePoured.getAll()).length;
 await eda.pcb_Layer.selectLayer(15);
 const image=await photo(tab);
+requireOK(ratlines===0 && fills===8 && rebuilt?.length===8,'incomplete fills or remaining rats');
 await eda.pcb_Layer.selectLayer(1);
 return {ratlines,fills,rebuilt:rebuilt?.length,image,msg:'四层分区铺铜 · '+fills+' 块填充 · 剩余飞线 '+ratlines};

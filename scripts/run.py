@@ -2,6 +2,7 @@
 """Build a new TwinQuartz coupon in a fresh workspace. No pre-existing editor is targeted."""
 import argparse,os,subprocess as sp,sys,base64,tempfile,time,re,json,shutil,hashlib
 from pathlib import Path
+from validation import validate_profile,check_output
 HERE=Path(__file__).resolve().parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def tree(path):return {str(f.relative_to(path)):sha(f) for f in sorted(path.rglob('*')) if f.is_file() and not any(x.startswith('.') for x in f.relative_to(path).parts)}
@@ -15,6 +16,9 @@ class Run:
     self.ex=shutil.which(args.cli)
     if not self.ex:raise ValueError('Specify lceda-pro via --cli')
     self.cfg=json.loads(Path(args.profile).read_text())
+    validate_profile(self.cfg, resolved=False)
+    if not args.until:
+        import cairo, numpy, cv2  # fail before opening the editor if the copper checker is unavailable
  def event(self,txt,phase=None,image=None):
     row={'t':round(time.monotonic()-self.start,3),'text':txt}
     if phase:row['phase']=phase
@@ -36,7 +40,7 @@ class Run:
     if not re.fullmatch('[a-fA-F0-9-]+',self.sid):raise RuntimeError('bad session')
     self.guard();time.sleep(2.5)
  def guard(self):
-    matches=[x for x in self.cli('session','list') if x.get('sessionId')==self.sid and x.get('origin')=='cli' and x.get('headless') and Path(x.get('path','')).resolve() in (self.project,self.design)]
+    matches=[x for x in self.cli('session','list') if x.get('sessionId')==self.sid and x.get('status')=='alive' and x.get('origin')=='cli' and x.get('headless') and Path(x.get('path','')).resolve() in (self.project,self.design)]
     if len(matches)!=1:raise RuntimeError('Cannot verify new headless workspace. Stop.')
  def close(self):
     if self.sid:
@@ -58,10 +62,20 @@ class Run:
         raw=base64.b64decode(pic)
         ext='.png' if raw.startswith(b'\x89PNG') else '.jpg' if raw.startswith(b'\xff\xd8') else '.webp'
         pic=name+ext;(self.path/pic).write_bytes(raw)
-    if 'gerber' in d:
+    if d.get('gerber'):
         (self.path/'Gerber.zip').write_bytes(base64.b64decode(d.pop('gerber')))
+    if name == 'prepare':
+        self.cfg['groups']=d['groups']
+        validate_profile(self.cfg)
+        save(self.logs/'profile.json', self.cfg)
     save(self.logs/(name+'.json'),d)
     self.event(d['msg'],image=pic)
+    if name=='prepare':
+        self.event('引脚网名与间距匹配 · '+' / '.join(g['port']+' → '+g['crystal'] for g in self.cfg['groups']))
+    if name=='route':
+        self.event('4 条信号网总长 %.2f mm'%d['lengthMM'])
+    if name=='challenge':
+        self.event('图为故障现场 · 已复核撤回后的坐标、走线与铜区' if not d['error'] else '故障核对失败')
     return d
  def run(self):
     self.event('$ lceda-pro doctor','开始  /  独立工程')
@@ -69,25 +83,38 @@ class Run:
     if not d.get('connected') or not d.get('versionMatch'): raise RuntimeError('Bridge not ready')
     self.event('嘉立创专业版 '+d['bridgeVersion']+' · 连接正常')
     shutil.copytree(HERE.parent/'assets',self.design)
-    save(self.logs/'profile.json',self.cfg);save(self.logs/'input.json',tree(self.design))
+    save(self.logs/'request.json',self.cfg);save(self.logs/'input.json',tree(self.design))
+    save(self.logs/'client.json',{'version':d['bridgeVersion'],'connected':d['connected'],'versionMatch':d['versionMatch']})
     self.event('新建双路无源晶体负载板 · 40.64 × 25.40 mm')
+    self.event('已启用个人布局偏好 · 信号脚对齐' if self.cfg['style'] else '对照组 · 宽松布局')
     try:
         self.open()
         for name,title in [('source','01  原理图检查'),('prepare','02  导入网络'),('place','03  布局'),('route','04  局部布线'),('pour','05  分区铺铜'),('verify','06  保存检查')]:
             d=self.step(name,title)
             if d.get('error'):raise RuntimeError(d['error'])
             if self.args.until==name:return
+            if name=='pour' and self.args.challenge:
+                c=self.step('challenge','05b  故障与恢复')
+                if c.get('error'):raise RuntimeError(c['error'])
         self.close();time.sleep(1.5)
         self.event('重新打开同一工程，独立读取保存结果。','07  重新打开')
         self.open()
         v=self.step('recheck','08  复查与导出')
         if v.get('error'):raise RuntimeError(v['error'])
     finally:self.close()
+    self.event('核对重开几何、飞针、钻孔和四层 Gerber','09  制造文件复查')
+    result,copper=check_output(self.path, self.args.challenge)
+    save(self.logs/'copper.json',copper)
+    save(self.logs/'output.json',tree(self.design))
+    save(self.path/'summary.json',result)
+    self.event('22 个通孔 · 6 网各自连通 · 双地未混接')
+    self.event('复查通过 · %.2f mm 信号线 · 0 过孔 · 0 飞线'%result['signal_mm'])
 if __name__=='__main__':
  p=argparse.ArgumentParser()
  p.add_argument('--cli',default=os.environ.get('LCEDA_CLI','lceda-pro'))
  p.add_argument('--out',required=True)
- p.add_argument('--until')
+ p.add_argument('--until',choices=['source','prepare','place','route','pour','verify'])
+ p.add_argument('--challenge',action='store_true')
  p.add_argument('--profile',default=str(HERE.parent/'references/style.json'))
  r=Run(p.parse_args())
  try:r.run()

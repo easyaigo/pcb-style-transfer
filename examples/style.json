@@ -1,0 +1,16 @@
+{
+  "name": "晶振优先，先保回流，再选短线",
+  "scope": "四层板外部晶振",
+  "placement": {
+    "anchor_role": "crystal",
+    "nearby_roles": ["load_a", "load_b"],
+    "max_center_distance_mm": 3.0,
+    "action": "两颗负载电容围绕晶振，按器件中心距预筛"
+  },
+  "routing": {
+    "net_roles": ["osc_in", "osc_out"],
+    "preferred_layer": "Top",
+    "max_vias_per_net": 0,
+    "action": "两条晶振线优先走顶层，优先不用过孔"
+  }
+}

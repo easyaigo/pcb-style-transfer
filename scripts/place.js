@@ -33,4 +33,4 @@ for(const [id,[x,y,a,lock]] of Object.entries(expected)){
 }
 for(const g of cfg.groups)requireOK(JSON.stringify(anchor[g.port])===JSON.stringify(layout[g.port]),'locked header moved');
 const ratlines=await rats();
-return {msg:'锁定两组接口 · 按引脚网名放置晶体与负载电容',layout,nets,ratlines,image:await photo(tab)};
+return {msg:'锁定两组接口 · '+(cfg.style?'对齐信号焊盘，缩短晶体支路':'对照组采用宽松间距'),layout,nets,ratlines,image:await photo(tab)};

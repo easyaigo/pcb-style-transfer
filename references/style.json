@@ -1,1 +1,16 @@
-{"style":true,"trackMil":12,"edgeMil":25,"splitGapMil":100,"groups":[{"domain":"A","port":"J5","crystal":"Y9","bias":"R7","caps":["C81","C82"],"center":400},{"domain":"B","port":"J6","crystal":"Y10","bias":"R8","caps":["C83","C84"],"center":1200}]}
+{
+  "style": true,
+  "trackMil": 12,
+  "edgeMil": 25,
+  "splitGapMil": 100,
+  "groups": [
+    {
+      "domain": "A",
+      "center": 400
+    },
+    {
+      "domain": "B",
+      "center": 1200
+    }
+  ]
+}
