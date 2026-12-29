@@ -1,0 +1,373 @@
+[
+  {
+    "id": "plug",
+    "source": "个人",
+    "stage": "布局",
+    "tags": [
+      "接口",
+      "插拔",
+      "连接器",
+      "线束",
+      "干涉",
+      "XY"
+    ],
+    "title": "插座放得下，配套插头能插进去吗",
+    "author": "本项目",
+    "origin": "RevB · 装配复核（匿名摘要）",
+    "observed": "插座电气检查通过，配套插头的平面投影仍可能碰到邻件。",
+    "check": "明确装配面和插入方向，把插头、卡扣及线束活动空间分别与邻件比较。",
+    "limit": "投影相交只是预警，缺高度时不能断言实物相撞。"
+  },
+  {
+    "id": "rollback",
+    "source": "个人",
+    "stage": "复查",
+    "tags": [
+      "试布",
+      "布线",
+      "飞线",
+      "撤回",
+      "回滚",
+      "DRC"
+    ],
+    "title": "飞线恢复，几何也恢复了吗",
+    "author": "本项目",
+    "origin": "references/preferences.md · 试布恢复",
+    "observed": "一次试布的飞线经历 64 → 65 → 64，另一次保存时已减至 56。",
+    "check": "保留操作前、试布中、撤回后的证据，逐项比较锁位、网络、走线和铜区。",
+    "limit": "不同保存点不能拼成一次成功试布。计数相等也不足以认定图元已恢复。"
+  },
+  {
+    "id": "pour",
+    "source": "个人",
+    "stage": "铺铜",
+    "tags": [
+      "电源",
+      "试铺",
+      "回流",
+      "铜区",
+      "连通"
+    ],
+    "title": "加一块电源铜后有没有改善连通",
+    "author": "本项目",
+    "origin": "references/preferences.md · 底层试铺",
+    "observed": "底层局部试铺没有改善连通，后来撤回。",
+    "check": "重铺后分别核对目标引脚、回流与邻网。记录撤回前后的铜区。",
+    "limit": "不要由一次试铺推广成禁止底层电源铜。"
+  },
+  {
+    "id": "islands",
+    "source": "个人",
+    "stage": "铺铜",
+    "tags": [
+      "回流",
+      "浮地",
+      "六路",
+      "电源",
+      "参考地",
+      "铜桥",
+      "共地"
+    ],
+    "title": "先问这些回流是否允许相连",
+    "author": "本项目",
+    "origin": "references/review_cases.md · 独立浮地",
+    "observed": "六路驱动各有独立参考。向测试副本加入跨网铜桥后，两个网内部仍然各自连通。",
+    "check": "从原理图列出独立参考与公共回线，逐网查内部开路和外部误接。",
+    "limit": "铜桥为故障注入。不要把模拟和数字功能分区直接等同电气隔离。"
+  },
+  {
+    "id": "load",
+    "source": "个人",
+    "stage": "布线",
+    "tags": [
+      "晶体",
+      "负载",
+      "线长",
+      "电容",
+      "布局",
+      "路径"
+    ],
+    "title": "总长相同的两版如何取舍",
+    "author": "本项目",
+    "origin": "examples/captured/near/recheck.json · 对照 compact",
+    "observed": "保持接口与晶体原位，四条电容至晶体支路各短 1.016 mm，接口侧各长 1.016 mm。",
+    "check": "运行 scripts/load_compare.py，按实际端点沿折线复算每一段。",
+    "limit": "四网长均为 63.40088 mm。布局变化未验证起振或波形。"
+  },
+  {
+    "id": "populate",
+    "source": "个人",
+    "stage": "复查",
+    "tags": [
+      "装配",
+      "贴片",
+      "空贴",
+      "预留",
+      "BOM",
+      "CPL",
+      "DNP",
+      "位号",
+      "坐标"
+    ],
+    "title": "全量坐标和贴片清单可以不等长",
+    "author": "本项目",
+    "origin": "RevC · 空贴与装配清单复盘（匿名摘要）",
+    "observed": "工程保留了预留位。全量坐标导出含空贴，交付贴片表按实装过滤。",
+    "check": "先确认坐标表口径，再按位号比对版图、空贴清单、物料表和坐标记录。",
+    "limit": "位号数相同仍可能互换。位置、极性、物料规格需另外复核。"
+  },
+  {
+    "id": "badge",
+    "source": "公开",
+    "stage": "布局",
+    "tags": [
+      "插拔",
+      "电池",
+      "接口",
+      "卡扣",
+      "开关"
+    ],
+    "title": "徽章电池装不进去",
+    "author": "Josef Adamčík",
+    "origin": "https://josef-adamcik.cz/electronics/squid-badge-my-first-pcb-design.html",
+    "observed": "Squid 徽章制板后才发现，电池按原方向滑入会被开关等零件挡住，作者把电池座反向安装。",
+    "check": "按滑入动作扫过的空间检查邻件，并试换电池。",
+    "limit": "先验证极性和脚位。这个电池座能旋转，不代表其他封装也能。"
+  },
+  {
+    "id": "forest",
+    "source": "公开",
+    "stage": "布局",
+    "tags": [
+      "主控",
+      "插拔",
+      "接口",
+      "USB-C",
+      "翻面",
+      "调试",
+      "按钮"
+    ],
+    "title": "主控翻到背面，USB 口朝向板内",
+    "author": "cdaringe",
+    "origin": "https://blog.cdaringe.com/on-building-a-keyboard/",
+    "observed": "键盘顶板挡住主控烧录按钮。把主控移到背面又发现 USB-C 朝内，需要再改布局。",
+    "check": "装配后从使用者方向检查按钮、插口、排针高度和外壳开口。",
+    "limit": "翻面后重做位置检查。不要固定用某个轴镜像所有模块。"
+  },
+  {
+    "id": "kipra",
+    "source": "公开",
+    "stage": "布局",
+    "tags": [
+      "封装",
+      "模块",
+      "跳线",
+      "针脚",
+      "翻面",
+      "方向"
+    ],
+    "title": "模块多出一孔，哪一端对齐",
+    "author": "Peter Lyons",
+    "origin": "https://peterlyons.com/problog/2024/05/kipra-keyboard/",
+    "observed": "Kipra 主控模块两排各比板上封装多一个孔，作者结合复位脚和跳线判断如何对齐。",
+    "check": "核实购买的具体版本，明确空孔在哪端，再核对跳线状态和固件引脚。",
+    "limit": "不要因为多孔就自动拒绝，也不要照搬该项目的偏移。"
+  },
+  {
+    "id": "hydrogen",
+    "source": "公开",
+    "stage": "布线",
+    "tags": [
+      "漏布",
+      "镜像",
+      "翻面",
+      "矩阵",
+      "断线",
+      "固件"
+    ],
+    "title": "可翻转键盘的另一面漏接",
+    "author": "samienr",
+    "origin": "https://samienr.com/blog/keyboard/",
+    "observed": "有一面焊盘没有布通。作者通过改变右半主控安装面和固件引脚顺序绕开问题。",
+    "check": "分别列出两半的实装面、矩阵行列、焊盘与引脚映射，逐面查通路。",
+    "limit": "固件绕过并不等于原 PCB 走线已经修复。"
+  },
+  {
+    "id": "debug",
+    "source": "公开",
+    "stage": "布线",
+    "tags": [
+      "接口",
+      "主控",
+      "调试",
+      "SWD",
+      "J-Link",
+      "NC",
+      "供电",
+      "防呆"
+    ],
+    "title": "有意不接的调试器供电脚",
+    "author": "Essenceia",
+    "origin": "https://essenceia.github.io/projects/dev_board/",
+    "observed": "这块 STM32H750 开发板由 USB 供电，作者规定调试插座缺口方向并留空探头供电脚。",
+    "check": "按本板接法区分参考电压、供电、保留脚及防呆方向。",
+    "limit": "这是有意设计。其他调试探头和目标板应另查针脚定义。"
+  },
+  {
+    "id": "nc",
+    "source": "公开",
+    "stage": "布线",
+    "tags": [
+      "NC",
+      "封装",
+      "脚号",
+      "错位",
+      "电源",
+      "稳压",
+      "芯片"
+    ],
+    "title": "漏掉一个 NC，后面引脚错位",
+    "author": "Bitwise",
+    "origin": "https://bitwise.me/post/voltage-regulator-pcb/",
+    "observed": "稳压板调试时发现开关输出和地脚的封装映射错位，作者怀疑漏列了一个空脚。",
+    "check": "用独立器件引脚表逐脚对照物理焊盘，保留 NC 的编号和用途。",
+    "limit": "电气规则检查依赖库定义，不能独立证明库定义正确。"
+  },
+  {
+    "id": "modelh",
+    "source": "公开",
+    "stage": "复查",
+    "tags": [
+      "贴片",
+      "旋转",
+      "极性",
+      "坐标",
+      "装配",
+      "CPL",
+      "方向"
+    ],
+    "title": "贴片预览里几个器件方向不对",
+    "author": "John Hawthorn",
+    "origin": "https://www.johnhawthorn.com/2020/07/modelh-keyboard-controller/",
+    "observed": "Model H 作者在贴片预览中发现部分方向有误，逐件调整坐标文件后再提交。",
+    "check": "使用相同观察面与角度零点比对，按位号检查一脚、极性和贴片预览。",
+    "limit": "作者没有确认原因。不能给整板统一附加旋转角。"
+  },
+  {
+    "id": "genesynth",
+    "source": "公开",
+    "stage": "铺铜",
+    "tags": [
+      "模拟",
+      "数字",
+      "电源",
+      "共地",
+      "回流",
+      "音频",
+      "地平面",
+      "噪声"
+    ],
+    "title": "分开供电，保留共地平面",
+    "author": "Stargirl (Thea) Flowers",
+    "origin": "https://blog.thea.codes/genesynth-part-4-cleaning-up-the-noise-in-synth-audio-amplifier/",
+    "observed": "Genesynth 曾在静音段出现杂音。作者重新布局，分别供模拟和数字部分用电，保留连续地平面，描述听感改善。",
+    "check": "先查两区是否共用参考地，再按实际器件位置追踪电流返回路径。",
+    "limit": "多项改动同时发生，无法量化单项效果。不能据此合并本应独立的浮地。"
+  },
+  {
+    "id": "benchpod",
+    "source": "公开",
+    "stage": "复查",
+    "tags": [
+      "电源",
+      "上拉",
+      "切换",
+      "逻辑",
+      "电压",
+      "模式"
+    ],
+    "title": "低压模式仍接固定上拉",
+    "author": "Edward Viaene",
+    "origin": "https://hackaday.io/project/205812-benchpod/log/250643-benchpod-rev-3-and-more-boards",
+    "observed": "BenchPod 第三版把逻辑分析仪上拉从固定 3.3 V 改到可切换电源，纠正 1.8 V 模式的错误。",
+    "check": "逐模式从信号脚沿电阻追到供电端，把每个模式的期望轨与实际轨并排列出。",
+    "limit": "电压为这块板的工作模式，不能设为通用阈值。"
+  },
+  {
+    "id": "adc",
+    "source": "公开",
+    "stage": "复查",
+    "tags": [
+      "ADC",
+      "采样",
+      "噪声",
+      "地平面",
+      "时序",
+      "对照"
+    ],
+    "title": "零点异常不一定要改板",
+    "author": "Edward Viaene",
+    "origin": "https://hackaday.io/project/205812-benchpod/log/252879-missing-codes-in-the-adc-around-0-v",
+    "observed": "BenchPod 更换参考电容和对照另一台样机后仍有缺码。作者在厂商评估板上用相同时序复现了零点台阶。",
+    "check": "记录采样间隔，先做同条件对照，分开排查布局、参考源和时序。",
+    "limit": "只对该器件和测试条件成立。未验证原因前不自动切地或更换器件。"
+  },
+  {
+    "id": "vref",
+    "source": "公开",
+    "stage": "布线",
+    "tags": [
+      "主控",
+      "电源",
+      "ADC",
+      "去耦",
+      "模拟",
+      "回流",
+      "时钟"
+    ],
+    "title": "参考电容靠近了，地端怎么走",
+    "author": "jpieper / mjbots",
+    "origin": "https://blog.mjbots.com/2023/07/24/stm32g4-adc-performance-part-2/",
+    "observed": "moteus-n1 改了参考去耦组合和地孔布局，作者还对 ADC 时钟和触发方法做了独立试验。",
+    "check": "同时量供电端与回流端，板号、采样设置、触发和波形分别留证。",
+    "limit": "不要把时序改善归到电容布局，也不要套用该板的孔数。"
+  },
+  {
+    "id": "fixture",
+    "source": "公开",
+    "stage": "布局",
+    "tags": [
+      "调试",
+      "产测",
+      "治具",
+      "探针",
+      "装配",
+      "测试点"
+    ],
+    "title": "能接通，却不方便反复测",
+    "author": "jpieper / mjbots",
+    "origin": "https://blog.mjbots.com/2022/07/25/updated-moteus-test-fixture/",
+    "observed": "moteus 旧夹具需要手插三处接头，探针磨损后更换困难。改版从底面探测电源、CAN 和调试串口。",
+    "check": "把夹具探测面、针尖范围、定位误差与可更换空间列入布局前置条件。",
+    "limit": "夹具尺寸与探针型号相关。单次接通不能证明重复接触可靠。"
+  },
+  {
+    "id": "floppy",
+    "source": "公开",
+    "stage": "复查",
+    "tags": [
+      "替代料",
+      "稳压",
+      "电源",
+      "纹波",
+      "ESR",
+      "电容"
+    ],
+    "title": "换稳压器后再核对电容条件",
+    "author": "Steve Chamberlin",
+    "origin": "https://www.bigmessowires.com/2013/11/22/new-floppy-emu-boards-and-supply-noise/",
+    "observed": "Floppy Emu 新版出现电源噪声。作者在跟帖中说明，给已装板的稳压器补焊 33 µF 电解电容后，调节噪声消失。",
+    "check": "核对实际替代料的稳定性条件、有效电容及 ESR，并记录补焊前后波形。",
+    "limit": "当次补焊值仅适用于那批板，后续拟选料不能当成实测结果。"
+  }
+]

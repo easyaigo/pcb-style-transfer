@@ -24,6 +24,15 @@ AI Agent 赛道 · 嘉立创 EDA 专业版 CLI · TwinQuartz 实跑与 RevC 八�
 
 ![同一原理图与板框的两次布局实测](docs/comparison.png)
 
+## 用一个现象查以前的返工
+
+[画板案例索引](references/casebook.md)收录 6 条本项目经验和 13 条有原文的公开复盘。按问题查证据，带自己的历史笔记也能离线使用。比如搜索“回流”，既能看到六路浮地混接的故障试验，也能看到一块音频板保留共地的取舍。
+
+```bash
+python3 -B scripts/casebook.py 插拔
+python3 -B scripts/casebook.py --stage 铺铜 回流
+```
+
 ## 先在本地跑一遍
 
 需要检查个人参数、复查走线或排查具体报错时，见[逐项复现命令和预期结果](references/iterations.md)。
@@ -42,7 +51,7 @@ python3 -B scripts/review_cases.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-预期依次看到 `3/3 offline examples passed`、三组嘉立创快照各一行 PASS、八条审板结果及复核建议、83 项测试全部通过。非零退出码表示检查未完成或结果不符。
+预期依次看到 `3/3 offline examples passed`、三组嘉立创快照各一行 PASS、八条审板结果及复核建议、全部自动化测试通过。非零退出码表示检查未完成或结果不符。
 
 ### 八个案例里，哪些数字容易误导决策？
 

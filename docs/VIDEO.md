@@ -73,6 +73,6 @@ python3 -B scripts/review_cases.py
 python3 -B -m unittest discover -s tests -q
 ```
 
-依次应见三例通过、三组基础快照 PASS、四条支路各缩短 1.016 mm、八条审板结果和 83 项测试通过。实际写板和录屏需先按 [README](../README.md) 安装依赖，启动专业版并检查桥接，再按[第六轮命令](../references/iterations.md)在全新目录运行。
+依次应见三例通过、三组基础快照 PASS、四条支路各缩短 1.016 mm、八条审板结果和全部测试通过（录制时为 83 项）。实际写板和录屏需先按 [README](../README.md) 安装依赖，启动专业版并检查桥接，再按[第六轮命令](../references/iterations.md)在全新目录运行。
 
 中文旁白使用 [MeloTTS 中文模型](https://huggingface.co/myshell-ai/MeloTTS-Chinese) 在本机合成，未使用背景音乐。
