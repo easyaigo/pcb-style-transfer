@@ -37,3 +37,12 @@ python3 -B scripts/trace_audit.py examples/captured/compact/recheck.json --demo-
 python3 -B scripts/zone_review.py examples/captured/compact
 python3 -B scripts/zone_review.py examples/captured/compact --demo-touch
 ```
+
+## 05 只接受指定错接的零间距报错并核对恢复状态
+
+测试模式下，保存前确认顶层输入线与首个接口地脚发生零间距报错。只接受对应焊盘和孔，另一个错误不能冒充成功。先复核真实撤回证据，再在内存把目标改为另一路，第二条应退出 1。
+
+```bash
+python3 -B scripts/fault_review.py examples/captured/compact
+python3 -B scripts/fault_review.py examples/captured/compact --demo-wrong-net
+```

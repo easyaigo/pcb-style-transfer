@@ -133,11 +133,8 @@ def validate_board(logs, challenge=False):
     lengths = track_lengths(after["lines"], p["trackMil"])
     require(abs(sum(lengths.values()) - route["lengthMM"]) < 1e-4, "length mismatch")
     if challenge:
-        test = read("challenge")
-        require(test["observed"]["drc"] is False and test["observed"]["issues"] and
-                test["removed"] is True and test["stable"] is True, "negative test inconclusive")
-        for k in ("layout","nets","lines","pours","vias","ratlines","drc","issues","stack"):
-            require(test["restored"][k] == before[k], "recovery mismatch "+k)
+        from fault_review import verify_fault
+        verify_fault(read("challenge"),before,p["groups"][0]["port"])
     return dict(zone_margins=margins, traces=connectivity, compact=p["style"], stack=after["stack"], components=len(parts),
                 pins=sum(len(c["pins"]) for c in parts.values()), nets=len(after["nets"]),
                 locked=[g["port"] for g in p["groups"]], ratlines=[16,4,0,after["ratlines"]],
