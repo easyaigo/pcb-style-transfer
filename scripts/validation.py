@@ -112,6 +112,10 @@ def validate_board(logs, challenge=False):
         require(board["filled"] == 8 and sorted(board["pours"]) == copper_shapes(p),
                 "zone contour, layer, fill or net changed")
     parts = after["layout"]
+    from pin_audit import audit_pins
+    require(prep["groups"] == p["groups"], "roles differ from import")
+    audit_pins(p, prep["layout"], prep["nets"], placed=False)
+    audit_pins(p, parts, after["nets"])
     distances = {}
     for g in p["groups"]:
         port = parts[g["port"]]

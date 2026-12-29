@@ -55,6 +55,6 @@ python3 -B scripts/review_cases.py
 python3 -B -m unittest discover -s tests -q
 ```
 
-预期得到 3/3、三组快照 PASS、八条审板结果、33 项测试通过。实际写板需启动专业版并按 README 配置本机 CLI 桥接。公开版自动写板限于 TwinQuartz，RevC 只提供局部测量摘要供离线复算。样板需要外接驱动，实物装配、起振、波形与量产性能有待验证。
+预期得到 3/3、三组快照 PASS、八条审板结果、37 项测试通过。实际写板需启动专业版并按 README 配置本机 CLI 桥接。公开版自动写板限于 TwinQuartz，RevC 只提供局部测量摘要供离线复算。样板需要外接驱动，实物装配、起振、波形与量产性能有待验证。
 
 中文旁白使用 [MeloTTS 中文模型](https://huggingface.co/myshell-ai/MeloTTS-Chinese) 在本机生成，未使用背景音乐。

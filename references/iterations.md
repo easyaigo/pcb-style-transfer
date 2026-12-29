@@ -10,3 +10,12 @@
 python3 -B scripts/run.py --check-profile --profile references/custom.json
 python3 -B scripts/run.py --check-profile --profile examples/profile_typo.json
 ```
+
+## 02 按器件角色逐脚核对布局、锁位和地网
+
+对输入、输出和回流逐脚核对，使用导入时识别的角色，不依赖固定的电容位号。首条应通过 22 个焊盘，第二条在内存里把 C81.2 接到 GND_B，应报告目标 GND_A 并退出 1。
+
+```bash
+python3 -B scripts/pin_audit.py examples/captured/compact
+python3 -B scripts/pin_audit.py examples/captured/compact --demo-swap
+```

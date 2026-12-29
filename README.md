@@ -36,7 +36,7 @@ python3 -B scripts/review_cases.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-预期依次看到 `3/3 offline examples passed`、三组嘉立创快照各一行 PASS、八条审板结果及复核建议、33 项测试全部通过。非零退出码表示检查未完成或结果不符。
+预期依次看到 `3/3 offline examples passed`、三组嘉立创快照各一行 PASS、八条审板结果及复核建议、37 项测试全部通过。非零退出码表示检查未完成或结果不符。
 
 ### 八个案例里，哪些数字容易误导决策？
 
