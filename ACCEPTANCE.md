@@ -1,0 +1,20 @@
+# 目标验收表
+
+项目为“个人风格绘制迁移skill”，AI Agent 赛道。按布局、布线、铺铜、复查四项目标验收。下表仅覆盖随附 TwinQuartz 工程，数字检查与台架测试分开记录。复现环境和命令见 [中文 README](README.md)。
+
+|目标|通过条件|记录结果|核查入口|
+|---|---|---|---|
+|01　布局|按网络和孔距识别角色，J5、J6 固定，保存重开后位置和引脚不变|通过。10 件、22 个焊盘、6 个网。电容信号脚按接口对齐|[角色](examples/captured/compact/profile.json) · [布局](examples/captured/compact/place.json)|
+|02　局部布线|只用顶层直线与 45° 线段接 4 个信号网，0 过孔，飞线 16 → 4|通过。宽松版 36 段、70.97602 mm，个人版 28 段、63.40088 mm。同一原理图和板框，改变电容布局|[宽松版走线](examples/captured/wide/route.json) · [个人版走线](examples/captured/compact/route.json)|
+|03　分区铺铜|GND_A、GND_B 在 1、15、16、2 层各成一区。重建 8 区后飞线清零|通过。8 区重铺，4 → 0。变参数版采用 30 mil 退边、110 mil 分区间距|[重铺结果](examples/captured/compact/pour.json) · [变参数轮廓](examples/captured/custom/recheck.json)|
+|04　保存与复查|四层与网表保持，原生 ERC、DRC、飞线均零，重开几何一致。四层铜图、钻孔和飞针数据未发现混网|通过。重开 0 / 0 / 0，22 个镀通孔、6 网通过导出文件检查|[保存](examples/captured/compact/verify.json) · [重开](examples/captured/compact/recheck.json) · [导出数据复核代码](scripts/coppercheck.py)|
+|附加　故障恢复|错误被原生 DRC 捕获，删除临时线后重铺，恢复到试验前状态|通过。错线产生 1 组错误，清除后 0 组。只适用于本次测试线|[故障与恢复](examples/captured/compact/challenge.json) · [代码](scripts/challenge.js)|
+
+## 评审复现清单
+
+1. 运行 `python3 -B scripts/check_examples.py`。预期 3/3，依次检查偏好开关、硬冲突回退、缺少重开记录待查。数据为合成候选。
+2. 运行 `python3 -B scripts/replay.py --json`。复算三组 2026 年 12 月 27 日留存的 CAD 快照。只验证记录，未连接编辑器。
+3. 按 [安装与运行步骤](README.md) 运行 CLI。每次创建新的独立副本。在 `data/challenge.json` 查 observed、removed、stable、restored，保存前测试错误必须已经撤销。再用 `scripts/validation.py` 对新输出复核，查看 `verified_gerber` 和 `probes`。
+4. 对照 [演示章节](docs/VIDEO.md)。样板需要外部驱动。电容负载匹配、实际起振、生产和跨模型兼容性均未作为已通过项目。
+
+[各次复跑的摘要和环境](docs/run-results.json)只保留与验收相关的数值，铜图验证须以新导出的文件重跑。工具使用两种栅格精度，不证明加工间距、绝缘等级或电磁兼容性。

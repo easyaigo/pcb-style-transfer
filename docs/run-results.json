@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-29",
+  "client": {
+    "version": "4.1.105.0339a6cd",
+    "connected": true,
+    "versionMatch": true
+  },
+  "template_sha256": {
+    "TwinQuartz.eprj3": "b8de35e8796f4fc390ce518edb7de9efaf4f7d736f7fa2fb5d8e752479edb662",
+    "pcb/PCB1.epcb2": "0d2061d2e6cac46dd25887dc7a6da4adfdd22231e1e33c54b1c8daa45ece37c0",
+    "sch/Schematic1/P1.esch2": "f797795e7bf1400e4a48f3287056273b2940b1841b65c0cb07539bd8d08a4fa5",
+    "sch/Schematic1/Schematic1.ecfg": "556e0375057924fa810590c85cb8e58a816bc3b914c45e7709ca03e94fa0fa94",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs": {
+    "wide": {
+      "compact": false,
+      "stack": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "components": 10,
+      "pins": 22,
+      "nets": 6,
+      "locked": [
+        "J5",
+        "J6"
+      ],
+      "ratlines": [
+        16,
+        4,
+        0,
+        0
+      ],
+      "segments": 36,
+      "signal_mm": 70.97602,
+      "each_net_mm": {
+        "IN_A": 17.744,
+        "IN_B": 17.744,
+        "OUT_A": 17.744,
+        "OUT_B": 17.744
+      },
+      "cap_to_crystal_pad_straight_mm": {
+        "IN_A": 6.42881,
+        "OUT_A": 6.42881,
+        "IN_B": 6.42881,
+        "OUT_B": 6.42881
+      },
+      "vias": 0,
+      "zones": 8,
+      "erc": 0,
+      "drc": 0,
+      "unchanged_on_reopen": true,
+      "fault_test": "off",
+      "verified_gerber": true,
+      "probes": 22
+    },
+    "compact": {
+      "compact": true,
+      "stack": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "components": 10,
+      "pins": 22,
+      "nets": 6,
+      "locked": [
+        "J5",
+        "J6"
+      ],
+      "ratlines": [
+        16,
+        4,
+        0,
+        0
+      ],
+      "segments": 28,
+      "signal_mm": 63.40088,
+      "each_net_mm": {
+        "IN_A": 15.85022,
+        "IN_B": 15.85022,
+        "OUT_A": 15.85022,
+        "OUT_B": 15.85022
+      },
+      "cap_to_crystal_pad_straight_mm": {
+        "IN_A": 4.95404,
+        "OUT_A": 4.95404,
+        "IN_B": 4.95404,
+        "OUT_B": 4.95404
+      },
+      "vias": 0,
+      "zones": 8,
+      "erc": 0,
+      "drc": 0,
+      "unchanged_on_reopen": true,
+      "fault_test": "detected_and_removed",
+      "verified_gerber": true,
+      "probes": 22
+    },
+    "custom": {
+      "compact": true,
+      "stack": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "components": 10,
+      "pins": 22,
+      "nets": 6,
+      "locked": [
+        "J5",
+        "J6"
+      ],
+      "ratlines": [
+        16,
+        4,
+        0,
+        0
+      ],
+      "segments": 28,
+      "signal_mm": 63.40088,
+      "each_net_mm": {
+        "IN_A": 15.85022,
+        "IN_B": 15.85022,
+        "OUT_A": 15.85022,
+        "OUT_B": 15.85022
+      },
+      "cap_to_crystal_pad_straight_mm": {
+        "IN_A": 4.95404,
+        "OUT_A": 4.95404,
+        "IN_B": 4.95404,
+        "OUT_B": 4.95404
+      },
+      "vias": 0,
+      "zones": 8,
+      "erc": 0,
+      "drc": 0,
+      "unchanged_on_reopen": true,
+      "fault_test": "off",
+      "verified_gerber": true,
+      "probes": 22
+    }
+  },
+  "saved_mm": 7.57514,
+  "saved_percent": 10.67
+}
