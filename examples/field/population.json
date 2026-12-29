@@ -1,0 +1,21 @@
+{
+  "frame": "normalized",
+  "cpl_scope": "all",
+  "layout": [
+    {"ref": "C1", "side": "T", "rotation": 0},
+    {"ref": "C2", "side": "B", "rotation": -90},
+    {"ref": "R1", "side": "T", "rotation": 180},
+    {"ref": "R2", "side": "T", "rotation": 0}
+  ],
+  "bom": [
+    {"refs": "C1, C2", "qty": 2},
+    {"refs": "R1", "qty": 1}
+  ],
+  "dnp": ["R2"],
+  "cpl": [
+    {"ref": "C2", "side": "B", "rotation": 270},
+    {"ref": "R2", "side": "T", "rotation": 0},
+    {"ref": "C1", "side": "T", "rotation": 360},
+    {"ref": "R1", "side": "T", "rotation": 180}
+  ]
+}

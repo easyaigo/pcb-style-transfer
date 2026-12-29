@@ -1,0 +1,15 @@
+{
+  "unit": "mm",
+  "part": "P1",
+  "required_direction": "+x",
+  "actual_direction": "+x",
+  "travel": 12,
+  "clearance": 0.5,
+  "moving": [20, 6, 1, 24, 10, 4],
+  "expected": ["C1", "BRACKET", "CASE"],
+  "obstacles": [
+    {"id": "C1", "box": [27, 10.5, 0, 30, 13, 3]},
+    {"id": "BRACKET", "box": [28, 7, 5, 30, 9, 8]},
+    {"id": "CASE", "box": [37, 5, -1, 39, 11, 7]}
+  ]
+}

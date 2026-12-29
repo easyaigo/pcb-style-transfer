@@ -33,6 +33,16 @@ python3 -B scripts/casebook.py 插拔
 python3 -B scripts/casebook.py --stage 铺铜 回流
 ```
 
+## 九个装配与接线反例
+
+运行 `python3 -B scripts/check_field.py`，预期 9/9 个判定符合预期。程序在内存里改变一项条件，展示同一个场景如何分成通过、回退和待查。均为合成数据，不操作编辑器。
+
+|复核入口|可单独运行的命令|预期观察|
+|---|---|---|
+|[插头行程](references/access_review.md)|`python3 -B scripts/access_review.py examples/field/access.json`|支架在上方，通过。降低支架后会在拔出途中干涉|
+|[物料与坐标](references/population.md)|`python3 -B scripts/population.py examples/field/population.json`|全量四位、实装三位，通过。把实装位换成预留位会回退|
+|[供电模式与 NC](references/mode_review.md)|`python3 -B scripts/mode_review.py examples/field/modes.json`|LOW 仍使用高档电源，预期回退并退出 1|
+
 ## 先在本地跑一遍
 
 需要检查个人参数、复查走线或排查具体报错时，见[逐项复现命令和预期结果](references/iterations.md)。
