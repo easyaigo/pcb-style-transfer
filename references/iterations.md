@@ -19,3 +19,12 @@ python3 -B scripts/run.py --check-profile --profile examples/profile_typo.json
 python3 -B scripts/pin_audit.py examples/captured/compact
 python3 -B scripts/pin_audit.py examples/captured/compact --demo-swap
 ```
+
+## 03 沿顶层走线核实四个焊盘是否真正连通
+
+检查水平、垂直和 45° 线段的端点和交点，拦截漏接、悬空、重复线段、异网相交与孤段。原始快照每网 4 个焊盘，删去输入端一段后退出 1。此层仅检查中心线，不能替代原生 DRC 或制造铜图检查。
+
+```bash
+python3 -B scripts/trace_audit.py examples/captured/compact/recheck.json
+python3 -B scripts/trace_audit.py examples/captured/compact/recheck.json --demo-break
+```

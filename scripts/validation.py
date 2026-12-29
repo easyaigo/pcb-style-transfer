@@ -126,6 +126,8 @@ def validate_board(logs, challenge=False):
             _, other, u, v = parts[g["crystal"]]["pins"][i]
             require(net == other == ("OUT_" if i else "IN_")+g["domain"], "capacitor mismatch")
             distances[net] = round(math.hypot(x-u,y-v)*.0254, 5)
+    from trace_audit import audit_traces
+    connectivity = audit_traces(parts, after["lines"])
     lengths = track_lengths(after["lines"], p["trackMil"])
     require(abs(sum(lengths.values()) - route["lengthMM"]) < 1e-4, "length mismatch")
     if challenge:
@@ -134,7 +136,7 @@ def validate_board(logs, challenge=False):
                 test["removed"] is True and test["stable"] is True, "negative test inconclusive")
         for k in ("layout","nets","lines","pours","vias","ratlines","drc","issues","stack"):
             require(test["restored"][k] == before[k], "recovery mismatch "+k)
-    return dict(compact=p["style"], stack=after["stack"], components=len(parts),
+    return dict(traces=connectivity, compact=p["style"], stack=after["stack"], components=len(parts),
                 pins=sum(len(c["pins"]) for c in parts.values()), nets=len(after["nets"]),
                 locked=[g["port"] for g in p["groups"]], ratlines=[16,4,0,after["ratlines"]],
                 segments=len(after["lines"]), signal_mm=round(sum(lengths.values()), 5),
