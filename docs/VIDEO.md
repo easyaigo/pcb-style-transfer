@@ -2,6 +2,8 @@
 
 #嘉立创EDA AI生态热身赛
 
+[观看完整参赛视频与简介](https://easypaper-top.github.io/pcb-style-transfer/) · [直接播放 MP4](https://easypaper-top.github.io/pcb-style-transfer/demo.mp4) · [中文字幕](https://easypaper-top.github.io/pcb-style-transfer/demo.srt)
+
 个人风格绘制迁移skill  ·  嘉立创 EDA 专业版 CLI  ·  05:17  ·  1080p  ·  中文合成旁白与中文字幕
 
 两版 DRC 都是零，为什么还要改线？我把以前返工时最容易漏看的地方写成 Skill，让嘉立创 EDA 专业版 CLI 在新副本里完成布局、局部布线、分区铺铜和重开复查。

@@ -6,6 +6,10 @@ AI Agent 赛道 · 嘉立创 EDA 专业版 CLI · TwinQuartz 实跑与 RevC 八�
 
 ## AI 画完板之后，工程师还要看什么？
 
+**[▶ 观看完整参赛视频与简介](https://easypaper-top.github.io/pcb-style-transfer/)**　05:17 · 1080p · 中文旁白与字幕 · 21 个可跳转章节
+
+从 00:20 看嘉立创 CLI 原速画板，00:56 看错接与恢复，02:07 进入 RevC 八个审板案例。[直接打开 MP4](https://easypaper-top.github.io/pcb-style-transfer/demo.mp4) · [下载字幕](https://easypaper-top.github.io/pcb-style-transfer/demo.srt)
+
 让 AI 只按驱动网的走线总长选方案，它可能会淘汰多走了 0.10 mm 的分叉版。把串联电阻两侧的线段相加，分别量到两只管子的栅极，却发现两条路径都缩短了，长度差也从 2.62 mm 降到 0.17 mm。为此全板多用了两个过孔。工程师还得看回流、绕行和实测波形，才能决定是否采用这版。
 
 换一块板，位号变了，接口仍要固定，晶体负载电容还要看实际引脚，两个地也得分开。这个 Skill 把这些习惯写成可以检查的规则。Agent 读取角色和偏好，脚本调用嘉立创 CLI，在独立副本里布局、局部布线、铺铜、保存并重开复查。
