@@ -56,3 +56,12 @@ python3 -B scripts/load_compare.py
 python3 -B scripts/record_live.py --out runs/near --profile references/near.json --challenge
 python3 -B scripts/load_compare.py examples/captured/compact runs/near/data
 ```
+
+## 07 按新增过孔、绕行和最差支路差选择栅极方案
+
+依次指定允许新增的全板过孔数量、NTDC 绕行上限和最坏支路长度差，后两者单位为 mm。下面只是示例预算，第一组得到分叉候选，第二组因预算降到一个过孔且首绘差值也超限而待查。省略任一上限也会待查。候选判断写在输出里，命令成功只表示计算完成。
+
+```bash
+python3 -B scripts/gate_review.py --vias 2 --detour 1.2 --spread 0.2
+python3 -B scripts/gate_review.py --vias 1 --detour 1.2 --spread 0.2
+```
