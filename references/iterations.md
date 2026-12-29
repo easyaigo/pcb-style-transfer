@@ -28,3 +28,12 @@ python3 -B scripts/pin_audit.py examples/captured/compact --demo-swap
 python3 -B scripts/trace_audit.py examples/captured/compact/recheck.json
 python3 -B scripts/trace_audit.py examples/captured/compact/recheck.json --demo-break
 ```
+
+## 04 分层测量两路地铜间隔和地脚边界余量
+
+按四个铜层量取分隔和地脚中心到同网矩形边界的最小距离。原始快照四层都是 100 mil 分隔。第二条在内存中将 15 层间隔改成零，保持八区总数不变，应退出 1。这里的距离不含焊盘半径，未重算覆铜实际形状。
+
+```bash
+python3 -B scripts/zone_review.py examples/captured/compact
+python3 -B scripts/zone_review.py examples/captured/compact --demo-touch
+```

@@ -109,6 +109,8 @@ def validate_board(logs, challenge=False):
                 == prep["nets"], "component, lock or net changed")
         require(board["lines"] == route["lines"] and board["vias"] == route["vias"] == 0,
                 "unexpected geometry or vias")
+        from zone_review import review_zones
+        margins = review_zones(p,board)
         require(board["filled"] == 8 and sorted(board["pours"]) == copper_shapes(p),
                 "zone contour, layer, fill or net changed")
     parts = after["layout"]
@@ -136,7 +138,7 @@ def validate_board(logs, challenge=False):
                 test["removed"] is True and test["stable"] is True, "negative test inconclusive")
         for k in ("layout","nets","lines","pours","vias","ratlines","drc","issues","stack"):
             require(test["restored"][k] == before[k], "recovery mismatch "+k)
-    return dict(traces=connectivity, compact=p["style"], stack=after["stack"], components=len(parts),
+    return dict(zone_margins=margins, traces=connectivity, compact=p["style"], stack=after["stack"], components=len(parts),
                 pins=sum(len(c["pins"]) for c in parts.values()), nets=len(after["nets"]),
                 locked=[g["port"] for g in p["groups"]], ratlines=[16,4,0,after["ratlines"]],
                 segments=len(after["lines"]), signal_mm=round(sum(lengths.values()), 5),
