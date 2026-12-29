@@ -1,6 +1,6 @@
 const tab=await openDoc('pcb'), all=await comps(), index=Object.fromEntries(all.map(c=>[c.getState_Designator(),c]));
 const old=await snapshot();netcheck(old);
-const expected={};
+const expected={}, loadY=cfg.loadYMil??340;
 async function move(ref,x,y,angle=0,lock=false){
  const c=index[ref]; requireOK(c&&!c.getState_PrimitiveLock(),'missing or locked '+ref);
  await eda.pcb_PrimitiveComponent.modify(c.getState_PrimitiveId(),{x,y,rotation:angle,primitiveLock:lock});
@@ -12,11 +12,11 @@ for(const g of cfg.groups){
  const x=g.center, compact=cfg.style;
  await move(g.crystal,x,535);
  await move(g.bias,x,760);
- for(let j=0;j<2;j++)await move(g.caps[j],x+(j?1:-1)*(compact?150:240),compact?340:300,j?0:180);
+ for(let j=0;j<2;j++)await move(g.caps[j],x+(j?1:-1)*(compact?150:240),compact?loadY:300,j?0:180);
 }
 for(const g of cfg.groups){
  const x=g.center;
- const labels=[[g.port,x-225,160],[g.crystal,x-280,535],[g.bias,x-234,760],[g.caps[0],x-(cfg.style?305:240),cfg.style?340:392],[g.caps[1],x+(cfg.style?305:240),cfg.style?340:392]];
+ const labels=[[g.port,x-225,160],[g.crystal,x-280,535],[g.bias,x-234,760],[g.caps[0],x-(cfg.style?305:240),cfg.style?loadY:392],[g.caps[1],x+(cfg.style?305:240),cfg.style?loadY:392]];
  for(const [ref,tx,ty] of labels){
   const attrs=await eda.pcb_PrimitiveAttribute.getAll(index[ref].getState_PrimitiveId());
   for(const a of attrs.filter(a=>a.getState_Key()==='Designator')){

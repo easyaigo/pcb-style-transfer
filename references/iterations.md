@@ -46,3 +46,13 @@ python3 -B scripts/zone_review.py examples/captured/compact --demo-touch
 python3 -B scripts/fault_review.py examples/captured/compact
 python3 -B scripts/fault_review.py examples/captured/compact --demo-wrong-net
 ```
+
+## 06 让负载电容向晶体靠近 40 mil 并实测复查
+
+仅在个人布局用 loadYMil 设置负载电容的 Y 坐标，模板试验范围 320 至 380 mil，默认 340。本次用 380 mil。在嘉立创专业版上打开新的测试工程并录制，错接撤回后重开，ERC、DRC、飞线均为零。两次快照的信号线均为 63.40088 mm，四个电容到晶体的实际走线各由 4.99508 缩至 3.97908 mm，直线距离另列。第一条离线复算，后两条基于已启动的 CLI 和新目录复跑。
+
+```bash
+python3 -B scripts/load_compare.py
+python3 -B scripts/record_live.py --out runs/near --profile references/near.json --challenge
+python3 -B scripts/load_compare.py examples/captured/compact runs/near/data
+```

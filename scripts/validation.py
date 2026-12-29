@@ -28,8 +28,11 @@ def load_profile(path):
 def validate_profile(p, resolved=True):
     fields = {"style","edgeMil","splitGapMil","trackMil","groups"}
     require(isinstance(p, dict), "配置须为对象")
-    require(set(p) == fields, "未知或缺失配置项 " + str(sorted(set(p) ^ fields)))
+    require(set(p)-{"loadYMil"} == fields, "未知或缺失配置项 " + str(sorted(set(p) ^ fields)))
     require(type(p["style"]) is bool, "style must be boolean")
+    if "loadYMil" in p:
+        require(p["style"] and type(p["loadYMil"]) is int and 320<=p["loadYMil"]<=380,
+                "loadYMil must be 320..380 in personal mode")
     for key, lo, hi in (("edgeMil", 20, 35), ("splitGapMil", 80, 120), ("trackMil", 10, 16)):
         require(type(p[key]) is int and lo <= p[key] <= hi, f"invalid {key}")
     require(isinstance(p["groups"],list) and len(p["groups"]) == 2, "expected two channels")

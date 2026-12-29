@@ -89,6 +89,8 @@ class Run:
     save(self.logs/'client.json',{'version':d['bridgeVersion'],'connected':d['connected'],'versionMatch':d['versionMatch']})
     self.event('新建双路无源晶体负载板 · 40.64 × 25.40 mm')
     self.event('已启用个人布局偏好 · 信号脚对齐' if self.cfg['style'] else '对照组 · 宽松布局')
+    if self.cfg.get('loadYMil'):
+        self.event('负载电容 Y 坐标 '+str(self.cfg['loadYMil'])+' mil · 晶体和接口不动')
     try:
         self.open()
         for name,title in [('source','01  原理图检查'),('prepare','02  导入网络'),('place','03  布局'),('route','04  局部布线'),('pour','05  分区铺铜'),('verify','06  保存检查')]:

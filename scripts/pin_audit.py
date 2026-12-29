@@ -10,7 +10,7 @@ def audit_pins(profile, layout, nets, placed=True):
     for g in profile['groups']:
         x = g['center']
         ip, ground, op = [role+'_'+g['domain'] for role in ('IN','GND','OUT')]
-        dx, y = (150,340) if profile['style'] else (240,300)
+        dx, y = (150,profile.get("loadYMil",340)) if profile['style'] else (240,300)
         rows = [(g['port'], x,160,0, [ip,ground,op], [-100,0,100]),
                 (g['crystal'],x,535,0,[ip,op],[-96,96]),
                 (g['bias'],x,760,0,[ip,op],[-150,150]),

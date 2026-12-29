@@ -1,0 +1,813 @@
+{
+  "observed": {
+    "issues": [
+      {
+        "name": "Clearance Error",
+        "list": [
+          {
+            "name": "TH Pad to Track",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "TH Pad to Track",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(IN_A): e28"
+                },
+                "obj2": {
+                  "typeName": "TH Pad",
+                  "suffix": "(GND_A): J5_2"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mil",
+                    "shouldBe": ">= 6mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err2",
+                    "position": {
+                      "x": 40,
+                      "y": 16
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "c9a0e7ce20484f79",
+                    "obj1Type": "Track",
+                    "obj2": "5a3815f227771436e3",
+                    "obj2Type": "TH Pad",
+                    "minDistance": 0,
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(IN_A): e28",
+                    "obj2Suffix": "(GND_A): J5_2"
+                  }
+                },
+                "objs": [
+                  "c9a0e7ce20484f79",
+                  "5a3815f227771436e3"
+                ],
+                "globalIndex": "err2",
+                "pos": {
+                  "x": 40,
+                  "y": 16
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track"
+              }
+            ],
+            "count": 1,
+            "title": [
+              "TH Pad",
+              "to",
+              "Track",
+              "(1)"
+            ],
+            "visible": true
+          },
+          {
+            "name": "Hole to Track",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "Hole to Track",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(IN_A): e28"
+                },
+                "obj2": {
+                  "typeName": "Hole",
+                  "suffix": "(GND_A): J5_2"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mil",
+                    "shouldBe": ">= 6.9mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err3",
+                    "position": {
+                      "x": 40,
+                      "y": 16
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "c9a0e7ce20484f79",
+                    "obj1Type": "Track",
+                    "obj2": "5a3815f227771436e3",
+                    "obj2Type": "Hole",
+                    "minDistance": 0,
+                    "clearance": 0.6929000000000001,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1,
+                      12
+                    ],
+                    "obj1Suffix": "(IN_A): e28",
+                    "obj2Suffix": "(GND_A): J5_2"
+                  }
+                },
+                "objs": [
+                  "c9a0e7ce20484f79",
+                  "5a3815f227771436e3"
+                ],
+                "globalIndex": "err3",
+                "pos": {
+                  "x": 40,
+                  "y": 16
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track"
+              }
+            ],
+            "count": 1,
+            "title": [
+              "Hole",
+              "to",
+              "Track",
+              "(1)"
+            ],
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 2,
+        "title": [
+          "Clearance Error",
+          "(2)"
+        ]
+      }
+    ],
+    "drc": false,
+    "ratlines": 0
+  },
+  "removed": true,
+  "stable": true,
+  "restored": {
+    "layout": {
+      "C81": {
+        "x": 250,
+        "y": 379.99999999999994,
+        "angle": 180,
+        "fixed": false,
+        "pins": [
+          [
+            "1",
+            "IN_A",
+            300,
+            380
+          ],
+          [
+            "2",
+            "GND_A",
+            200,
+            380
+          ]
+        ]
+      },
+      "C82": {
+        "x": 550,
+        "y": 380,
+        "angle": 0,
+        "fixed": false,
+        "pins": [
+          [
+            "1",
+            "OUT_A",
+            500,
+            380
+          ],
+          [
+            "2",
+            "GND_A",
+            600,
+            380
+          ]
+        ]
+      },
+      "C83": {
+        "x": 1050,
+        "y": 380,
+        "angle": 180,
+        "fixed": false,
+        "pins": [
+          [
+            "1",
+            "IN_B",
+            1100,
+            380
+          ],
+          [
+            "2",
+            "GND_B",
+            1000,
+            380
+          ]
+        ]
+      },
+      "C84": {
+        "x": 1350,
+        "y": 380,
+        "angle": 0,
+        "fixed": false,
+        "pins": [
+          [
+            "1",
+            "OUT_B",
+            1300,
+            380
+          ],
+          [
+            "2",
+            "GND_B",
+            1400,
+            380
+          ]
+        ]
+      },
+      "J5": {
+        "x": 400,
+        "y": 160,
+        "angle": 0,
+        "fixed": true,
+        "pins": [
+          [
+            "1",
+            "IN_A",
+            300,
+            160
+          ],
+          [
+            "2",
+            "GND_A",
+            400,
+            160
+          ],
+          [
+            "3",
+            "OUT_A",
+            500,
+            160
+          ]
+        ]
+      },
+      "J6": {
+        "x": 1200,
+        "y": 160,
+        "angle": 0,
+        "fixed": true,
+        "pins": [
+          [
+            "1",
+            "IN_B",
+            1100,
+            160
+          ],
+          [
+            "2",
+            "GND_B",
+            1200,
+            160
+          ],
+          [
+            "3",
+            "OUT_B",
+            1300,
+            160
+          ]
+        ]
+      },
+      "R7": {
+        "x": 400,
+        "y": 760,
+        "angle": 0,
+        "fixed": false,
+        "pins": [
+          [
+            "1",
+            "IN_A",
+            250,
+            760
+          ],
+          [
+            "2",
+            "OUT_A",
+            550,
+            760
+          ]
+        ]
+      },
+      "R8": {
+        "x": 1200,
+        "y": 760,
+        "angle": 0,
+        "fixed": false,
+        "pins": [
+          [
+            "1",
+            "IN_B",
+            1050,
+            760
+          ],
+          [
+            "2",
+            "OUT_B",
+            1350,
+            760
+          ]
+        ]
+      },
+      "Y9": {
+        "x": 400,
+        "y": 535,
+        "angle": 0,
+        "fixed": false,
+        "pins": [
+          [
+            "1",
+            "IN_A",
+            304,
+            535
+          ],
+          [
+            "2",
+            "OUT_A",
+            496,
+            535
+          ]
+        ]
+      },
+      "Y10": {
+        "x": 1200,
+        "y": 535,
+        "angle": 0,
+        "fixed": false,
+        "pins": [
+          [
+            "1",
+            "IN_B",
+            1104,
+            535
+          ],
+          [
+            "2",
+            "OUT_B",
+            1296,
+            535
+          ]
+        ]
+      }
+    },
+    "nets": {
+      "IN_A": [
+        "Y9.1",
+        "R7.1",
+        "C81.1",
+        "J5.1"
+      ],
+      "OUT_A": [
+        "Y9.2",
+        "R7.2",
+        "C82.1",
+        "J5.3"
+      ],
+      "GND_A": [
+        "C81.2",
+        "C82.2",
+        "J5.2"
+      ],
+      "IN_B": [
+        "Y10.1",
+        "R8.1",
+        "C83.1",
+        "J6.1"
+      ],
+      "OUT_B": [
+        "Y10.2",
+        "R8.2",
+        "C84.1",
+        "J6.3"
+      ],
+      "GND_B": [
+        "C83.2",
+        "C84.2",
+        "J6.2"
+      ]
+    },
+    "lines": [
+      [
+        "IN_A",
+        1,
+        250,
+        674,
+        250,
+        760,
+        12
+      ],
+      [
+        "IN_A",
+        1,
+        300,
+        160,
+        300,
+        380,
+        12
+      ],
+      [
+        "IN_A",
+        1,
+        300,
+        380,
+        300,
+        455,
+        12
+      ],
+      [
+        "IN_A",
+        1,
+        300,
+        455,
+        304,
+        459,
+        12
+      ],
+      [
+        "IN_A",
+        1,
+        304,
+        459,
+        304,
+        535,
+        12
+      ],
+      [
+        "IN_A",
+        1,
+        304,
+        535,
+        304,
+        620,
+        12
+      ],
+      [
+        "IN_A",
+        1,
+        304,
+        620,
+        250,
+        674,
+        12
+      ],
+      [
+        "IN_B",
+        1,
+        1050,
+        674,
+        1050,
+        760,
+        12
+      ],
+      [
+        "IN_B",
+        1,
+        1100,
+        160,
+        1100,
+        380,
+        12
+      ],
+      [
+        "IN_B",
+        1,
+        1100,
+        380,
+        1100,
+        455,
+        12
+      ],
+      [
+        "IN_B",
+        1,
+        1100,
+        455,
+        1104,
+        459,
+        12
+      ],
+      [
+        "IN_B",
+        1,
+        1104,
+        459,
+        1104,
+        535,
+        12
+      ],
+      [
+        "IN_B",
+        1,
+        1104,
+        535,
+        1104,
+        620,
+        12
+      ],
+      [
+        "IN_B",
+        1,
+        1104,
+        620,
+        1050,
+        674,
+        12
+      ],
+      [
+        "OUT_A",
+        1,
+        496,
+        459,
+        496,
+        535,
+        12
+      ],
+      [
+        "OUT_A",
+        1,
+        496,
+        535,
+        496,
+        620,
+        12
+      ],
+      [
+        "OUT_A",
+        1,
+        496,
+        620,
+        550,
+        674,
+        12
+      ],
+      [
+        "OUT_A",
+        1,
+        500,
+        160,
+        500,
+        380,
+        12
+      ],
+      [
+        "OUT_A",
+        1,
+        500,
+        380,
+        500,
+        455,
+        12
+      ],
+      [
+        "OUT_A",
+        1,
+        500,
+        455,
+        496,
+        459,
+        12
+      ],
+      [
+        "OUT_A",
+        1,
+        550,
+        674,
+        550,
+        760,
+        12
+      ],
+      [
+        "OUT_B",
+        1,
+        1296,
+        459,
+        1296,
+        535,
+        12
+      ],
+      [
+        "OUT_B",
+        1,
+        1296,
+        535,
+        1296,
+        620,
+        12
+      ],
+      [
+        "OUT_B",
+        1,
+        1296,
+        620,
+        1350,
+        674,
+        12
+      ],
+      [
+        "OUT_B",
+        1,
+        1300,
+        160,
+        1300,
+        380,
+        12
+      ],
+      [
+        "OUT_B",
+        1,
+        1300,
+        380,
+        1300,
+        455,
+        12
+      ],
+      [
+        "OUT_B",
+        1,
+        1300,
+        455,
+        1296,
+        459,
+        12
+      ],
+      [
+        "OUT_B",
+        1,
+        1350,
+        674,
+        1350,
+        760,
+        12
+      ]
+    ],
+    "pours": [
+      [
+        "GND_A",
+        1,
+        {
+          "polygon": [
+            "R",
+            25,
+            975,
+            725,
+            950,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        "GND_A",
+        15,
+        {
+          "polygon": [
+            "R",
+            25,
+            975,
+            725,
+            950,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        "GND_A",
+        16,
+        {
+          "polygon": [
+            "R",
+            25,
+            975,
+            725,
+            950,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        "GND_A",
+        2,
+        {
+          "polygon": [
+            "R",
+            25,
+            975,
+            725,
+            950,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        "GND_B",
+        1,
+        {
+          "polygon": [
+            "R",
+            850,
+            975,
+            725,
+            950,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        "GND_B",
+        15,
+        {
+          "polygon": [
+            "R",
+            850,
+            975,
+            725,
+            950,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        "GND_B",
+        16,
+        {
+          "polygon": [
+            "R",
+            850,
+            975,
+            725,
+            950,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        "GND_B",
+        2,
+        {
+          "polygon": [
+            "R",
+            850,
+            975,
+            725,
+            950,
+            0,
+            0
+          ]
+        }
+      ]
+    ],
+    "vias": 0,
+    "filled": 8,
+    "layers": [
+      1,
+      2,
+      15,
+      16
+    ],
+    "stack": [
+      1,
+      15,
+      16,
+      2
+    ],
+    "issues": [],
+    "drc": true,
+    "ratlines": 0
+  },
+  "expectedPair": [
+    "IN_A",
+    "GND_A"
+  ],
+  "msg": "试错 · DRC 1 项 · 撤销测试线后 0 项",
+  "error": null
+}

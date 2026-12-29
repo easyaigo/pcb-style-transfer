@@ -19,6 +19,8 @@ description: 将个人画板习惯迁移到 PCB 布局、局部布线、分区�
 
 ## 嘉立创 CLI 实做
 
+若要缩短电容至晶体这一段，比较默认配置与 `references/near.json`。运行 `python3 -B scripts/load_compare.py` 分别报告四个网的总长和每条局部支路长度。调整间距后仍要核对丝印、器件本体空间和实物起振。
+
 先用 `python3 -B scripts/run.py --check-profile --profile references/style.json` 离线预检配置。参数不合法时先纠正，避免创建无效副本。各项复核和异常演示见[分项命令](references/iterations.md)。
 
 适用范围为随附的双通道无源晶体负载板。仅在用户授权新建板时运行。在 Skill 目录执行，输出路径换成工作区内尚不存在的目录。用系统已有的 lceda-pro 或设置 LCEDA_CLI 指向用户已安装的专业版。依赖与失败处理见[运行说明](references/operation.md)。
