@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="个人风格绘制迁移skill 的十次改进。逐轮查看终端输出复盘、Git 提交、测试与复现命令，另附第六轮嘉立创 EDA 实际画板录像。#嘉立创EDA AI生态热身赛">
+<title>画板 Skill 的十轮改进 · 个人风格绘制迁移skill</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#e9faf4; --dim:#adcbc6; --line:#294845; --mint:#75e5c0; --bg:#051a1d; --panel:#0d2b2d; --accent:#ffcf80 }
+body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.7 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif }
+main { margin:auto; width:min(1400px,92%); padding:20px 0 }
+a { color:var(--mint); text-decoration-thickness:1px; text-underline-offset:.28em }
+a:hover { color:white }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+button { font:inherit; cursor:pointer; color:inherit; border:0; background:none }
+header,footer,.hero,.brand,.links,.heading,.tools,.facts { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px }
+header { padding-bottom:16px; border-bottom:1px solid var(--line); font-size:14px }
+.brand { gap:10px; font-weight:bold }
+.brand svg,.tag { color:var(--mint) }
+.hero { margin:26px 0 22px }
+h1 { margin:0; font-size:clamp(28px,3.25vw,47px); letter-spacing:-.035em; line-height:1.35 }
+.hero p { margin:9px 0 0; color:var(--dim); font-size:clamp(15px,1.2vw,18px) }
+.links { justify-content:flex-start; font-size:15px }
+.links a:first-child { padding:6px 15px; border:1px solid #448a78; border-radius:7px; text-decoration:none; font-weight:600 }
+.stage { display:grid; grid-template-columns:minmax(0,1fr) clamp(290px,26vw,360px); border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--panel) }
+video { width:100%; aspect-ratio:16/9; display:block; align-self:center; background:#000 }
+nav { display:flex; flex-direction:column; height:0; min-height:100% }
+.heading { padding:13px 16px; border-bottom:1px solid var(--line); font-size:16px }
+#position,.num,.status,#commit { font:14px/1.5 ui-monospace,"DejaVu Sans Mono",monospace }
+#position { color:var(--dim) }
+#list { padding:6px; overflow:auto; scrollbar-width:thin; scrollbar-color:#467971 transparent; overscroll-behavior:contain }
+#list button { width:100%; display:flex; gap:12px; padding:11px; border-radius:6px; text-align:left; font-size:14px; line-height:1.53; align-items:baseline }
+#list button:hover { background:#183e3f }
+#list button:focus-visible { outline-offset:-2px }
+#list button[aria-current=true] { background:#194940; color:var(--mint); font-weight:600 }
+.num { color:#92b9b5; flex:none }
+#list button[aria-current=true] .num { color:var(--mint) }
+#list button span:nth-child(2) { overflow-wrap:anywhere }
+.tools { margin:14px 0 24px; font-size:14px; color:var(--dim) }
+.tools button { color:var(--accent); font-weight:600; padding:0; text-align:left }
+#live[aria-pressed=true] { color:var(--mint) }
+.tools a,.links a { white-space:nowrap }
+#mode { margin-right:auto }
+#notice { color:var(--accent); font-size:14px }
+.details { display:grid; grid-template-columns:.92fr 1.08fr; gap:clamp(28px,4vw,70px); padding:25px 0 32px; border-top:1px solid var(--line) }
+.details section { min-width:0 }
+h2 { font-size:clamp(18px,1.6vw,23px); margin:0 0 12px; line-height:1.45 }
+#guide,.hint { color:var(--dim); font-size:15px; margin:0; overflow-wrap:anywhere }
+.facts { justify-content:flex-start; font-size:14px; margin-top:18px; color:var(--mint) }
+#tests { display:flex; align-items:center; gap:7px }
+#tests::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--mint) }
+#commands { display:grid; gap:9px; margin-top:14px }
+.entry { background:var(--panel); padding:12px 14px; border-radius:6px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px }
+code { min-width:0; flex:1 1 335px; white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.6 ui-monospace,"DejaVu Sans Mono",monospace }
+.status { color:var(--mint); font-size:13px }
+.reject { color:var(--accent) }
+footer { border-top:1px solid var(--line); font-size:14px; color:var(--dim); padding:16px 0 }
+@media(max-width:960px) {
+ .stage { grid-template-columns:1fr }
+ nav { height:auto }
+ #list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-height:220px; gap:2px }
+ .details { grid-template-columns:1fr; gap:25px }
+}
+@media(max-width:660px) {
+ main { padding-top:14px }
+ header { gap:5px; padding-bottom:11px }
+ .hero { margin:18px 0 16px; gap:14px }
+ .heading { padding:9px 14px }
+ #list { grid-template-columns:1fr; max-height:190px }
+ #list button { padding:9px 10px }
+ .tools { gap:10px 16px; margin:12px 0 20px }
+ #mode { width:100% }
+ .details { padding-top:20px }
+ .entry { gap:6px }
+ code { font-size:13px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="37" height="27" viewBox="0 0 37 27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M1 7h10l4-4h12M1 14h13l4-4h13M1 21h16l4-4h5"/>
+        <circle cx="29" cy="3" r="2"/><circle cx="33" cy="10" r="2"/><circle cx="28" cy="17" r="2"/>
+      </svg>
+      个人风格绘制迁移skill
+    </div>
+    <span class="tag">#嘉立创EDA AI生态热身赛</span>
+  </header>
+  <div class="hero">
+    <div>
+      <h1>画板 Skill 的十轮改进</h1>
+      <p>选一轮看终端输出复盘，对照当次 Git 提交和测试。第 6 轮另附嘉立创 EDA 完整画板实录。</p>
+    </div>
+    <div class="links">
+      <a href="https://easypaper-top.github.io/pcb-style-transfer/">观看参赛主片</a>
+      <a href="https://github.com/easypaper-top/pcb-style-transfer" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+    </div>
+  </div>
+  <div class="stage">
+    <video id="v" playsinline controls preload="metadata" poster="videos/01.jpg" aria-label="本轮视频"></video>
+    <nav aria-label="选择轮次并播放">
+      <div class="heading"><b>开发记录</b><span id="position"></span></div>
+      <div id="list"></div>
+    </nav>
+  </div>
+  <noscript>请启用 JavaScript 切换轮次，也可<a href="videos/live.mp4">直接播放第 6 轮完整实录</a>。</noscript>
+  <p id="notice" role="alert" hidden></p>
+  <div class="tools">
+    <span id="mode" role="status"></span>
+    <button type="button" id="live" aria-pressed="false">▶ 第 6 轮完整画板实录</button>
+    <a id="download" download href="videos/01.mp4">下载当前视频</a>
+  </div>
+  <div class="details">
+    <section aria-labelledby="title">
+      <h2 id="title"></h2>
+      <p id="guide"></p>
+      <div class="facts">
+        <span id="tests"></span>
+        <a id="commit" target="_blank" rel="noopener"></a>
+        <a id="source" target="_blank" rel="noopener">查看该版源码 ↗</a>
+      </div>
+    </section>
+    <section aria-labelledby="how">
+      <h2 id="how">复现命令</h2>
+      <p class="hint">在对应版本的仓库根目录运行。预期退出码非零时，请对照本轮说明核查原因。</p>
+      <div id="commands"></div>
+    </section>
+  </div>
+  <footer>
+    <span>嘉立创 EDA 专业版 · AI Agent 赛道</span>
+    <a href="https://github.com/easypaper-top/pcb-style-transfer/blob/main/references/iterations.md" target="_blank" rel="noopener">查阅十轮命令与预期结果 ↗</a>
+  </footer>
+</main>
+<script>
+const rounds = [{"title": "写板前拦截拼错和重复的个人参数", "number": 1, "sha": "735a1f9f2525bf09cb481fcc98cf8af2d6e121dd", "guide": "先核对线宽、退边、分隔和接口位置。第一条通过，第二条将 trackMil 误写为 trackMli，退出 2。两条命令均不创建工程。预检不判断电气性能。", "demo": [["scripts/run.py --check-profile --profile references/custom.json", 0], ["scripts/run.py --check-profile --profile examples/profile_typo.json", 2]], "tests": 33}, {"title": "按器件角色逐脚核对布局、锁位和地网", "number": 2, "sha": "6f50ae4d480ef4522c54a6f6d4e673054e99e474", "guide": "对输入、输出和回流逐脚核对，使用导入时识别的角色，不依赖固定的电容位号。首条应通过 22 个焊盘，第二条在内存里把 C81.2 接到 GND_B，应报告目标 GND_A 并退出 1。", "demo": [["scripts/pin_audit.py examples/captured/compact", 0], ["scripts/pin_audit.py examples/captured/compact --demo-swap", 1]], "tests": 37}, {"title": "沿顶层走线核实四个焊盘是否真正连通", "number": 3, "sha": "a5cc9b188c97aea5fa585d66368e05a6c0138818", "guide": "检查水平、垂直和 45° 线段的端点和交点，拦截漏接、悬空、重复线段、异网相交与孤段。原始快照每网 4 个焊盘，删去输入端一段后退出 1。此层仅检查中心线，不能替代原生 DRC 或制造铜图检查。", "demo": [["scripts/trace_audit.py examples/captured/compact/recheck.json", 0], ["scripts/trace_audit.py examples/captured/compact/recheck.json --demo-break", 1]], "tests": 45}, {"title": "分层测量两路地铜间隔和地脚边界余量", "number": 4, "sha": "65d518c1cccf1d2091673076e46db7d0f2b1c7fc", "guide": "按四个铜层量取分隔和地脚中心到同网矩形边界的最小距离。原始快照四层都是 100 mil 分隔。第二条在内存中将 15 层间隔改成零，保持八区总数不变，应退出 1。这里的距离不含焊盘半径，未重算覆铜实际形状。", "demo": [["scripts/zone_review.py examples/captured/compact", 0], ["scripts/zone_review.py examples/captured/compact --demo-touch", 1]], "tests": 49}, {"title": "只接受指定错接的零间距报错并核对恢复状态", "number": 5, "sha": "f56a0983361820d9141a1680d24fe8c4bb9011f2", "guide": "测试模式下，保存前确认顶层输入线与首个接口地脚发生零间距报错。只接受对应焊盘和孔，另一个错误不能冒充成功。先复核真实撤回证据，再在内存把目标改为另一路，第二条应退出 1。", "demo": [["scripts/fault_review.py examples/captured/compact", 0], ["scripts/fault_review.py examples/captured/compact --demo-wrong-net", 1]], "tests": 54}, {"title": "让负载电容向晶体靠近 40 mil 并实测复查", "number": 6, "sha": "6ac56c2763953bdaddf1e946dea6c9ca01cd9ab4", "guide": "仅在个人布局用 loadYMil 设置负载电容的 Y 坐标，模板试验范围 320 至 380 mil，默认 340。本次用 380 mil。在嘉立创专业版上打开新的测试工程并录制，错接撤回后重开，ERC、DRC、飞线均为零。两次快照的信号线均为 63.40088 mm，四个电容到晶体的实际走线各由 4.99508 缩至 3.97908 mm，直线距离另列。第一条离线复算，后两条基于已启动的 CLI 和新目录复跑。", "demo": [["scripts/load_compare.py", 0], ["scripts/fault_review.py examples/captured/near", 0]], "tests": 57, "manual": [["scripts/load_compare.py", 0], ["scripts/record_live.py --out runs/near --profile references/near.json --challenge", 0], ["scripts/load_compare.py examples/captured/compact runs/near/data", 0]]}, {"title": "按新增过孔、绕行和最差支路差选择栅极方案", "number": 7, "sha": "0b6654c47bf9fe584719bd88dd3102e0eb96e35d", "guide": "依次指定允许新增的全板过孔数量、NTDC 绕行上限和最坏支路长度差，后两者单位为 mm。下面只是示例预算，第一组得到分叉候选，第二组因预算降到一个过孔且首绘差值也超限而待查。省略任一上限也会待查。候选判断写在输出里，命令成功只表示计算完成。", "demo": [["scripts/gate_review.py --vias 2 --detour 1.2 --spread 0.2", 0], ["scripts/gate_review.py --vias 1 --detour 1.2 --spread 0.2", 0]], "tests": 63}, {"title": "逐路检查六组供电与浮地并拦截跨网铜桥", "number": 8, "sha": "064d8df805a23afa0e252450dad373812d99d860", "guide": "合成样例每个 B12 有 5 脚、每个 BGND 有 8 脚，各自只有一个连通组。首条检查 12 网，第二条在内存加入两个地网的互相接触，应退出 1。缺项退出 2。实际摘要若含 GND，再用 --common-pins 指定从独立网表查到的脚数。此命令不直接解析 Gerber。", "demo": [["scripts/domain_review.py examples/domains/six.json", 0], ["scripts/domain_review.py examples/domains/six.json --demo-bridge", 1]], "tests": 72}, {"title": "区分试布推荐与零飞线交付复核", "number": 9, "sha": "38b9234883a5d356cb7a8895eee25337125bfaf7", "guide": "合成的试布方案让飞线从 64 降至 56，可继续布线。换成交付复核时，保存前和重开后都要清零。第二条应回退并退出 1，缺少必要证据退出 2。关闭个人偏好也不会取消零飞线要求。", "demo": [["scripts/trial.py examples/04_partial.json", 0], ["scripts/trial.py examples/04_partial.json --release", 1]], "tests": 75}, {"title": "生成可追溯的本地审板报告并拒绝矛盾证据", "number": 10, "sha": "ed12639d2603efbf18c6f685797736eaa2c9203a", "guide": "第一条只读随库快照，输出含 9 份证据的报告。第二条需先完成第六轮实跑，另核对制造文件和原先的保存摘要，共 12 份输入。遇到导入失败、叠层不符、把布尔值当计数、DRC 原始数值与文字矛盾或同名报告时停止。再次运行请用新的输出名。", "demo": [["scripts/board_report.py --snapshot examples/captured/near --out runs/snapshot.html", 0], ["scripts/board_report.py --run runs/near --out runs/verified.html", 0]], "tests": 83}]
+const repository = 'https://github.com/easypaper-top/pcb-style-transfer/'
+const el = id => document.getElementById(id)
+const video = el('v')
+const key = n => String(n).padStart(2,'0')
+const requested = () => /^(0[1-9]|10|live)$/.test(location.hash.slice(1)) ? location.hash.slice(1) : '01'
+const notice = text => {
+  el('notice').textContent = text
+  el('notice').hidden = !text
+}
+const add = (parent,tag,text,cls) => {
+  const node = document.createElement(tag)
+  if (cls) node.className = cls
+  node.textContent = text
+  parent.append(node)
+  return node
+}
+const controls = rounds.map(r => {
+  const button = add(el('list'),'button','')
+  button.type = 'button'
+  const label = key(r.number)
+  button.dataset.round = label
+  add(button,'span',label,'num')
+  add(button,'span',r.title)
+  button.addEventListener('click',() => select(label,true))
+  return button
+})
+let current
+function select(value,play) {
+  const live = value === 'live'
+  const label = live ? '06' : value
+  const r = rounds.find(item => key(item.number) === label)
+  if (current !== value) {
+    current = value
+    notice('')
+    const src = 'videos/' + value + '.mp4'
+    video.pause()
+    if (live) video.removeAttribute('poster')
+    else video.poster = 'videos/' + value + '.jpg'
+    video.src = src
+    video.setAttribute('aria-label','第 ' + r.number + ' 轮 · ' + (live ? '完整画板实录' : r.title))
+    el('download').href = src
+    el('position').textContent = label + ' / 10'
+    el('title').textContent = label + '　' + r.title
+    el('guide').textContent = r.guide
+    el('mode').textContent = '第 ' + r.number + ' 轮　·　' + (live ? '嘉立创 EDA 完整画板实录' : '终端输出复盘')
+    el('live').setAttribute('aria-pressed',String(live))
+    el('live').textContent = live ? '▶ 返回第 6 轮复盘' : '▶ 第 6 轮完整画板实录'
+    el('tests').textContent = '通过 ' + r.tests + ' 项测试'
+    el('commit').href = repository + 'commit/' + r.sha
+    el('commit').textContent = 'Git ' + r.sha.slice(0,7) + ' ↗'
+    el('source').href = repository + 'tree/' + r.sha
+    el('commands').replaceChildren()
+    for (const [cmd,rc] of (r.manual || r.demo)) {
+      const row = add(el('commands'),'div','','entry')
+      add(row,'code','python3 -B ' + cmd)
+      add(row,'span','预期退出 ' + rc,'status' + (rc ? ' reject' : ''))
+    }
+    let chosen
+    for (const btn of controls) {
+      const active = btn.dataset.round === label
+      btn.setAttribute('aria-current',String(active))
+      if (active) chosen = btn
+    }
+    const box = el('list').getBoundingClientRect()
+    const item = chosen.getBoundingClientRect()
+    if (item.top < box.top || item.bottom > box.bottom)
+      el('list').scrollTop += item.top - box.top - (box.height - item.height)/2
+    document.title = '第 ' + r.number + ' 轮 · ' + r.title + ' · 画板 Skill'
+  }
+  if (play) {
+    if (location.hash !== '#' + value) location.hash = value
+    video.play().catch(error => {
+      if (current === value && error.name !== 'AbortError' && !video.error)
+        notice('请点击播放器中的播放按钮，或下载当前视频。')
+    })
+  }
+}
+el('live').addEventListener('click', () => select(current === 'live' ? '06' : 'live',true))
+window.addEventListener('hashchange', () => select(requested(),false))
+video.addEventListener('error', () => {
+  if (video.error) notice('当前视频加载失败，请检查网络或下载当前视频。')
+})
+video.addEventListener('playing', () => notice(''))
+select(requested(),false)
+</script>
+</body>
+</html>
