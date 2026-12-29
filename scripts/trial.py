@@ -5,6 +5,9 @@ import json
 import math
 from pathlib import Path
 
+from casebook import read_json
+from field_checks import apply, prepare, RULES
+
 DEFAULT = Path(__file__).resolve().parents[1] / "examples" / "style.json"
 
 
@@ -75,7 +78,7 @@ def measure(board, proposal, profile):
             'routing': {'nets': routes, 'action': get(r, 'action', str)}}
 
 
-def evaluate(board, proposal, profile, enabled, release=False):
+def evaluate(board, proposal, profile, enabled, release=False, plan=None):
     blocked, gaps = [], []
     result = {'id': get(proposal, 'id', str), 'blocked': blocked, 'missing': gaps}
 
@@ -133,14 +136,16 @@ def evaluate(board, proposal, profile, enabled, release=False):
     except Missing as exc:
         if enabled:
             gaps.append('风格证据/' + str(exc))
+    apply(plan if plan is not None else prepare(board), proposal, result)
     result['decision'] = '回退' if blocked else '待查' if gaps else '可选'
     return result
 
 
-def run(board, profile, enabled=True, release=False):
+def run(board, profile, enabled=True, release=False, required=()):
     candidates = get(board, 'candidates', list)
     unique([get(c, 'id', str) for c in candidates], '候选编号')
-    results = [evaluate(board, c, profile, enabled, release) for c in candidates]
+    plan = prepare(board, required)
+    results = [evaluate(board, c, profile, enabled, release, plan) for c in candidates]
 
     def rank(row):
         base = [row['ratlines'][1]]
@@ -152,7 +157,8 @@ def run(board, profile, enabled=True, release=False):
     winner = min((row for row in results if row['decision'] == '可选'), key=rank, default=None)
     decision = '推荐' if winner else '待查' if any(row['missing'] and not row['blocked']
                                                 for row in results) else '回退'
-    return {'mode': '离线候选评估', 'purpose': '交付复核' if release else '试布',
+    return {'required_reviews':list(plan.keys),
+            'mode': '离线候选评估', 'purpose': '交付复核' if release else '试布',
             'zero_ratlines': winner['ratlines'][1] == 0 if winner else None,
             'bench_verified': False, 'style_enabled': enabled,
             'decision': decision, 'selected': winner['id'] if winner else None, 'candidates': results}
@@ -171,8 +177,12 @@ def brief(report):
                               '命中 %d/%d' % (m['hits'], m['total'])])
             parts.append('总长 %g mm' % row['length_mm'])
         else:
+            if 'style' in row:
+                parts.append('偏好命中 %d/%d' % (row['style']['hits'],row['style']['total']))
             parts += row['blocked'] + ['缺证据 ' + x for x in row['missing']]
         print('  '.join(parts))
+        for key, detail in row['reviews'].items():
+            print('   ',key,detail['decision'],'· 案例',', '.join(detail['case_ids']))
     print(' '.join(x for x in (report['decision'], report['selected']) if x) + '  /  未修改 PCB')
 
 
@@ -180,7 +190,7 @@ def brief(report):
         print('仅供继续试布，剩余飞线未清零。')
 
 def read(path):
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    return read_json(path)
 
 
 def main():
@@ -190,11 +200,13 @@ def main():
     cli.add_argument('--no-style', action='store_true')
     cli.add_argument('--release', action='store_true',
                      help='交付复核，保存与重开均须零飞线，回退或待查返回非零')
+    cli.add_argument('--require-review', action='append', choices=sorted(RULES), default=[],
+                     help='独立要求某项复核，可重复传入。缺少要求或证据时不推荐')
     cli.add_argument('--json', action='store_true')
     args = cli.parse_args()
     try:
-        report = run(read(args.case), read(args.profile), not args.no_style, args.release)
-    except (OSError, ValueError, OverflowError) as exc:
+        report = run(read(args.case), read(args.profile), not args.no_style, args.release, args.require_review)
+    except (OSError, ValueError, OverflowError, RecursionError) as exc:
         cli.error('输入无效 ' + str(exc))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))

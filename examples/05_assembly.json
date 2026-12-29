@@ -1,0 +1,171 @@
+{
+  "scope": "四层板外部晶振",
+  "roles": {"crystal": "Y9", "load_a": "C81", "load_b": "C82", "osc_in": "CLK_IN", "osc_out": "CLK_OUT"},
+  "before": {
+    "locked_refs": ["J5"],
+    "xy_mm": {"J5": [5, 12]},
+    "ratlines": 1,
+    "copper": ["L2:GND", "L2:ISO_A", "L2:ISO_B", "L3:V_IN"]
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "xy_mm": {"J5": [5, 12], "Y9": [30, 14], "C81": [25, 14], "C82": [32.5, 14]},
+      "paths": {"CLK_IN": {"layers": ["Top", "Bottom"], "vias": 2}, "CLK_OUT": {"layers": ["Top"], "vias": 0}},
+      "length_mm": 100,
+      "ratlines": 0,
+      "copper": ["L2:GND", "L2:ISO_A", "L2:ISO_B", "L3:V_IN"],
+      "return_intact": true,
+      "domains_separate": true,
+      "reopen": {"drc": 0, "erc": 0, "ratlines": 0, "pin_nets_unchanged": true},
+      "reviews": {
+        "access": {
+          "actual_direction": "+x",
+          "moving": [20, 6, 1, 24, 10, 4],
+          "obstacles": [
+            {"id": "C1", "box": [27, 10.5, 0, 30, 13, 3]},
+            {"id": "BRACKET", "box": [28, 7, 5, 30, 9, 8]},
+            {"id": "CASE", "box": [37, 5, -1, 39, 11, 7]}
+          ]
+        },
+        "modes": {
+          "observed": {
+            "LOW": {"R3.1": "rail:IO_LOW", "J2.1": "net:VTREF", "J2.2": "NC", "J2.3": "net:GND"},
+            "HIGH": {"R3.1": "rail:IO_HIGH", "J2.1": "net:VTREF", "J2.2": "NC", "J2.3": "net:GND"}
+          }
+        },
+        "population": {
+          "frame": "normalized",
+          "layout": [
+            {"ref": "C1", "side": "T", "rotation": 0},
+            {"ref": "C2", "side": "B", "rotation": -90},
+            {"ref": "R1", "side": "T", "rotation": 180},
+            {"ref": "R2", "side": "T", "rotation": 0},
+            {"ref": "C81", "side": "T", "rotation": 0},
+            {"ref": "C82", "side": "T", "rotation": 0},
+            {"ref": "Y9", "side": "T", "rotation": 0},
+            {"ref": "J5", "side": "T", "rotation": 0},
+            {"ref": "J2", "side": "T", "rotation": 0},
+            {"ref": "R3", "side": "T", "rotation": 0},
+            {"ref": "P1", "side": "T", "rotation": 0}
+          ],
+          "bom": [
+            {"refs": "C1, C2", "qty": 2},
+            {"refs": "R1", "qty": 1},
+            {"refs": "C81", "qty": 1},
+            {"refs": "C82", "qty": 1},
+            {"refs": "Y9", "qty": 1},
+            {"refs": "J5", "qty": 1},
+            {"refs": "J2", "qty": 1},
+            {"refs": "R3", "qty": 1},
+            {"refs": "P1", "qty": 1}
+          ],
+          "cpl": [
+            {"ref": "C2", "side": "B", "rotation": 270},
+            {"ref": "R2", "side": "T", "rotation": 0},
+            {"ref": "C1", "side": "T", "rotation": 360},
+            {"ref": "R1", "side": "T", "rotation": 180},
+            {"ref": "C81", "side": "T", "rotation": 0},
+            {"ref": "C82", "side": "T", "rotation": 0},
+            {"ref": "Y9", "side": "T", "rotation": 0},
+            {"ref": "J5", "side": "T", "rotation": 0},
+            {"ref": "J2", "side": "T", "rotation": 0},
+            {"ref": "R3", "side": "T", "rotation": 0},
+            {"ref": "P1", "side": "T", "rotation": 0}
+          ]
+        }
+      }
+    },
+    {
+      "id": "B",
+      "xy_mm": {"J5": [5, 12], "Y9": [30, 14], "C81": [28, 14], "C82": [32.5, 14]},
+      "paths": {"CLK_IN": {"layers": ["Top"], "vias": 0}, "CLK_OUT": {"layers": ["Top"], "vias": 0}},
+      "length_mm": 106,
+      "ratlines": 0,
+      "copper": ["L2:GND", "L2:ISO_A", "L2:ISO_B", "L3:V_IN"],
+      "return_intact": true,
+      "domains_separate": true,
+      "reopen": {"drc": 0, "erc": 0, "ratlines": 0, "pin_nets_unchanged": true},
+      "reviews": {
+        "access": {
+          "actual_direction": "+x",
+          "moving": [20, 6, 1, 24, 10, 4],
+          "obstacles": [
+            {"id": "C1", "box": [27, 10.5, 0, 30, 13, 3]},
+            {"id": "BRACKET", "box": [28, 7, 3, 30, 9, 8]},
+            {"id": "CASE", "box": [37, 5, -1, 39, 11, 7]}
+          ]
+        },
+        "modes": {
+          "observed": {
+            "LOW": {"R3.1": "rail:IO_LOW", "J2.1": "net:VTREF", "J2.2": "NC", "J2.3": "net:GND"},
+            "HIGH": {"R3.1": "rail:IO_HIGH", "J2.1": "net:VTREF", "J2.2": "NC", "J2.3": "net:GND"}
+          }
+        },
+        "population": {
+          "frame": "normalized",
+          "layout": [
+            {"ref": "C1", "side": "T", "rotation": 0},
+            {"ref": "C2", "side": "B", "rotation": -90},
+            {"ref": "R1", "side": "T", "rotation": 180},
+            {"ref": "R2", "side": "T", "rotation": 0},
+            {"ref": "C81", "side": "T", "rotation": 0},
+            {"ref": "C82", "side": "T", "rotation": 0},
+            {"ref": "Y9", "side": "T", "rotation": 0},
+            {"ref": "J5", "side": "T", "rotation": 0},
+            {"ref": "J2", "side": "T", "rotation": 0},
+            {"ref": "R3", "side": "T", "rotation": 0},
+            {"ref": "P1", "side": "T", "rotation": 0}
+          ],
+          "bom": [
+            {"refs": "C1, C2", "qty": 2},
+            {"refs": "R1", "qty": 1},
+            {"refs": "C81", "qty": 1},
+            {"refs": "C82", "qty": 1},
+            {"refs": "Y9", "qty": 1},
+            {"refs": "J5", "qty": 1},
+            {"refs": "J2", "qty": 1},
+            {"refs": "R3", "qty": 1},
+            {"refs": "P1", "qty": 1}
+          ],
+          "cpl": [
+            {"ref": "C2", "side": "B", "rotation": 270},
+            {"ref": "R2", "side": "T", "rotation": 0},
+            {"ref": "C1", "side": "T", "rotation": 360},
+            {"ref": "R1", "side": "T", "rotation": 180},
+            {"ref": "C81", "side": "T", "rotation": 0},
+            {"ref": "C82", "side": "T", "rotation": 0},
+            {"ref": "Y9", "side": "T", "rotation": 0},
+            {"ref": "J5", "side": "T", "rotation": 0},
+            {"ref": "J2", "side": "T", "rotation": 0},
+            {"ref": "R3", "side": "T", "rotation": 0},
+            {"ref": "P1", "side": "T", "rotation": 0}
+          ]
+        }
+      }
+    }
+  ],
+  "review_plan": {
+    "access": {
+      "unit": "mm",
+      "part": "P1",
+      "required_direction": "+x",
+      "clearance": 0.5,
+      "travel": 12,
+      "expected": ["C1", "BRACKET", "CASE"]
+    },
+    "modes": {
+      "pins": ["R3.1", "J2.1", "J2.2", "J2.3"],
+      "expected": {
+        "LOW": {"R3.1": "rail:IO_LOW", "J2.1": "net:VTREF", "J2.2": "NC", "J2.3": "net:GND"},
+        "HIGH": {"R3.1": "rail:IO_HIGH", "J2.1": "net:VTREF", "J2.2": "NC", "J2.3": "net:GND"}
+      },
+      "required_modes": ["LOW", "HIGH"]
+    },
+    "population": {
+      "expected_refs": ["C1", "C2", "R1", "R2", "C81", "C82", "Y9", "J5", "J2", "R3", "P1"],
+      "dnp": ["R2"],
+      "cpl_scope": "all"
+    }
+  }
+}

@@ -23,15 +23,16 @@ def assess(data):
     missing, blocked, checked = [], [], []
     if type(data) is not dict:
         data = {}
-    if set(data) - {'pins','expected','observed'}:
+    if set(data) - {'pins','expected','observed','required_modes'}:
         missing.append('有未识别字段')
-    pins = data.get('pins')
-    if type(pins) is not list or not pins or any(not label(p) or
-            not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*\.[A-Za-z0-9_-]+', p) for p in pins):
+    raw = data.get('pins')
+    pins = [p for p in raw if label(p) and
+            re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*\.[A-Za-z0-9_-]+', p)] if isinstance(raw,list) else []
+    if not pins or len(pins) != len(raw):
         missing.append('需要完整的物理脚清单，如 U1.6')
-        pins = []
     if len(set(pins)) != len(pins):
         missing.append('物理脚重复')
+        pins = list(dict.fromkeys(pins))
     expected, observed = data.get('expected'), data.get('observed')
     if type(expected) is not dict or not expected:
         expected = {}
@@ -39,6 +40,22 @@ def assess(data):
     if type(observed) is not dict:
         observed = {}
         missing.append('缺少实读接法')
+    required = data.get('required_modes')
+    if (not isinstance(required, list) or not required or not all(map(label, required))
+            or len(set(required)) != len(required)):
+        missing.append('需要来自工况清单的独立 required_modes')
+    else:
+        for key in sorted(set(required) - expected.keys()):
+            missing.append(key+' 缺少必须工况的要求')
+        for key in sorted(expected.keys() - set(required)):
+            missing.append(key+' 未列入工况清单')
+    # One run describes one immutable physical assembly. Only resolved rails can change.
+    for key, matrix in (('设计要求', expected), ('实读接法', observed)):
+        for pin in pins:
+            values = {row[pin] for row in matrix.values()
+                      if isinstance(row,dict) and endpoint(row.get(pin))}
+            if len(values) > 1 and not all(v.startswith('rail:') for v in values):
+                missing.append(f'{key} {pin} 不同工况的固定接线、空脚或端点口径矛盾')
     for extra in observed.keys() - expected.keys():
         missing.append(f'{extra} 没有对应设计要求')
     for mode, wanted in expected.items():

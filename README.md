@@ -33,13 +33,24 @@ python3 -B scripts/casebook.py 插拔
 python3 -B scripts/casebook.py --stage 铺铜 回流
 ```
 
+## 偏好全中，为什么仍要换一个方案？
+
+[三轮迭代与复核方法](references/field_review.md)给同一组候选加入插头行程、实装清单和供电模式。以下命令可在仓库根目录用 Python 3.8+ 直接复现。
+
+```bash
+python3 -B scripts/trial.py examples/01_choice.json --release
+python3 -B scripts/trial.py examples/05_assembly.json --release --require-review access --require-review population --require-review modes
+```
+
+第一次推荐 B。第二次 B 仍命中 6/6，拔出途中却与支架的包络重叠，改荐 A。把副本中 B 的支架下表面从 3 mm 提到 5 mm，个人偏好才重新影响选择。输入为合成数据，程序不修改 PCB，不代表已验证实物。
+
 ## 九个装配与接线反例
 
 运行 `python3 -B scripts/check_field.py`，预期 9/9 个判定符合预期。程序在内存里改变一项条件，展示同一个场景如何分成通过、回退和待查。均为合成数据，不操作编辑器。
 
 |复核入口|可单独运行的命令|预期观察|
 |---|---|---|
-|[插头行程](references/access_review.md)|`python3 -B scripts/access_review.py examples/field/access.json`|支架在上方，通过。降低支架后会在拔出途中干涉|
+|[插头行程](references/access_review.md)|`python3 -B scripts/access_review.py examples/field/access.json`|支架在上方，通过。降低支架后拔出途中包络重叠|
 |[物料与坐标](references/population.md)|`python3 -B scripts/population.py examples/field/population.json`|全量四位、实装三位，通过。把实装位换成预留位会回退|
 |[供电模式与 NC](references/mode_review.md)|`python3 -B scripts/mode_review.py examples/field/modes.json`|LOW 仍使用高档电源，预期回退并退出 1|
 

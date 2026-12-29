@@ -1,4 +1,5 @@
 {
+  "required_modes": ["LOW", "HIGH"],
   "pins": ["R3.1", "J2.1", "J2.2", "J2.3"],
   "expected": {
     "LOW": {"R3.1":"rail:IO_LOW", "J2.1":"net:VTREF", "J2.2":"NC", "J2.3":"net:GND"},

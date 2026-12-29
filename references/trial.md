@@ -26,3 +26,7 @@
 ## 试布与交付复核
 
 上面的退出码适用于默认试布模式。用 `python3 -B scripts/trial.py examples/04_partial.json` 评估合成的中间步骤，飞线从 64 降到 56，允许推荐继续试布。添加 `--release` 后，候选与重开记录均须为零飞线，且原有硬约束仍适用。推荐返回 0，回退返回 1，待查或输入无效返回 2。即便通过，也只说明输入摘要符合要求，仍需检查真实工程及制造文件。
+
+## 把历史案例用于选板
+
+见[板级要求与候选证据](field_review.md)。带 review_plan 时统一为全部候选执行声明的检查。可使用 `--require-review access`、`--require-review population` 或 `--require-review modes` 独立声明一项或多项。新旧输入都严格拒绝重复 JSON 键和非有限数字。

@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parents[1] / 'examples' / 'field'
 
 def variants():
     path = read_json(HERE/'access.json')
-    for h, label, outcome in [(5,'支架在上方','通过'),(3,'拔出中途干涉','回退'),(None,'支架高度未知','待查')]:
+    for h, label, outcome in [(5,'支架在上方','通过'),(3,'拔出中途包络重叠','回退'),(None,'支架高度未知','待查')]:
         case = copy.deepcopy(path)
         case['obstacles'][1]['box'][2] = h
         yield label, access_review.assess(case), outcome

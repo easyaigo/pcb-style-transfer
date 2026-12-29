@@ -68,3 +68,23 @@ class TestModes(unittest.TestCase):
         for bad in ({}, [], None, dict(pins=[], expected={}, observed={}),
                     dict(self.board, pins=['J2.2','J2.2'], observed={})):
             self.assertEqual(assess(bad)['decision'],'待查')
+
+    def test_missing_same_mode_on_both_sides(self):
+        for key in ('expected','observed'):
+            del self.board[key]['LOW']
+        self.assertEqual(assess(self.board)['decision'],'待查')
+
+    def test_cross_mode_physical_contradictions(self):
+        self.fixed()
+        for pin, change in [('J2.2','net:3V3'),('J2.3','net:1V8'),('R3.1','net:IO_LOW')]:
+            original = self.actual['LOW'][pin]
+            for key in ('expected','observed'):
+                self.board[key]['LOW'][pin] = change
+            self.assertEqual(assess(self.board)['decision'],'待查')
+            for key in ('expected','observed'):
+                self.board[key]['LOW'][pin] = original
+
+    def test_mode_inventory_required(self):
+        self.fixed()
+        for value in (None,[],['HIGH','HIGH'],[{}],['HIGH']):
+            self.assertEqual(assess(dict(self.board, required_modes=value))['decision'],'待查')

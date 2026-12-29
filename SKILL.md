@@ -19,6 +19,8 @@ description: 将个人画板习惯迁移到 PCB 布局、局部布线、分区�
 - 空贴、物料单或贴片朝向先看[位号与坐标口径](references/population.md)，运行 `python3 -B scripts/population.py 文件名`。先确定全量或实装口径，不自动翻面。
 - 电源切换、调试口和封装空脚先看[逐模式核脚](references/mode_review.md)，运行 `python3 -B scripts/mode_review.py 文件名`。不要自造缺失工况或把未知写成 NC。
 
+多个方案一起审时，按[选板复核](references/field_review.md)把不随候选改变的要求放入 review_plan，证据逐个放到 reviews。按本次任务独立指定必查项。三项都要查时用 `python3 -B scripts/trial.py 文件名 --release --require-review access --require-review population --require-review modes`，逐项解释冲突和缺证据的原因。没有这些字段的旧输入仅能复核其已有项目。
+
 只想演练时运行 `python3 -B scripts/check_field.py`。合成预检不等于装配或电气实测。
 
 ## 评审复现

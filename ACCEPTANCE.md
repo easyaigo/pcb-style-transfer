@@ -41,3 +41,14 @@
 - 新板试验。12 月 29 日 380 mil 电容布局的四个电容到晶体支路各 3.97908 mm，四网共 63.40088 mm。22 个通孔、6 网、8 区，重开 ERC、DRC、飞线均为 0。起振与实物尚未验证。
 - 人工取舍。栅极分支比较需要明确预算，混网与缺少独立浮地证据须分开报告。中间试布不能当作零飞线交付。
 - 报告。离线模式仅复算阶段证据，完整模式另核对制造文件。缺失必要输入或已有同名报告时退出非零。
+
+## 三轮案例复核
+
+[复现与证据范围](references/field_review.md)
+
+|验收项|操作与预期|
+|---|---|
+|来源可分辨|运行 `python3 -B scripts/casebook.py --source 公开` 得 13 条带作者原文的记录，改为个人得 6 条|
+|冲突、缺失和通过能区分|运行 `python3 -B scripts/check_field.py` 得 9/9，示例不改写文件|
+|全局要求优先于偏好|运行 `python3 -B scripts/trial.py examples/05_assembly.json --release` 推荐 A，B 因拔出包络与支架重叠被拦截。关闭偏好也不能绕过|
+|整项资料丢失|对旧的 01_choice.json 增加 `--release --require-review access`，应待查并退出 2|
