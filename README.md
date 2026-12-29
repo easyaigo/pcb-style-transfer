@@ -4,13 +4,17 @@
 
 AI Agent 赛道 · 嘉立创 EDA 专业版 CLI · TwinQuartz 实跑与 RevC 八个审板案例
 
-## AI 画完板之后，工程师还要看什么？
+## 总线长没变，为什么还要改板？
 
-**[▶ 观看完整参赛视频与简介](https://easypaper-top.github.io/pcb-style-transfer/)**　05:17 · 1080p · 中文旁白与字幕 · 21 个可跳转章节
+**[▶ 完整参赛视频与简介](https://easypaper-top.github.io/pcb-style-transfer/film/)**　05:57 · 1080p · 中文旁白和字幕 · 26 个章节
 
-从 00:20 看嘉立创 CLI 原速画板，00:56 看错接与恢复，02:07 进入 RevC 八个审板案例。[直接打开 MP4](https://easypaper-top.github.io/pcb-style-transfer/demo.mp4) · [下载字幕](https://easypaper-top.github.io/pcb-style-transfer/demo.srt)
+第六轮把四颗负载电容向晶体移了 40 mil。电容到晶体的走线从 4.99508 缩到 3.97908 mm，**每条短了 20.34%**。接口一侧恰好多走了 1.016 mm，四网合计依然是 63.40088 mm。这个数字描述布线几何，起振表现还要实测。
 
-**[十轮改进视频与对应 Git 提交](https://easypaper-top.github.io/pcb-style-transfer/rounds/)** · [第六轮实机画板](https://easypaper-top.github.io/pcb-style-transfer/rounds/#live) · [十项复现命令](references/iterations.md)
+[00:37 两版布线图](https://easypaper-top.github.io/pcb-style-transfer/film/#t=37.0) · [01:07 原速画板](https://easypaper-top.github.io/pcb-style-transfer/film/#t=67.083) · [01:37 故意错接与恢复](https://easypaper-top.github.io/pcb-style-transfer/film/#t=97.75) · [02:55 双栅极分叉](https://easypaper-top.github.io/pcb-style-transfer/film/#t=175.75) · [04:31 独立浮地](https://easypaper-top.github.io/pcb-style-transfer/film/#t=271.083) · [05:32 复现方法](https://easypaper-top.github.io/pcb-style-transfer/film/#t=332.417)
+
+[亲手切换两版走线](https://easypaper-top.github.io/pcb-style-transfer/film/#compare) · [审板报告](https://easypaper-top.github.io/pcb-style-transfer/film/report.html) · [直接播放 MP4](https://easypaper-top.github.io/pcb-style-transfer/film/demo.mp4) · [下载字幕](https://easypaper-top.github.io/pcb-style-transfer/film/demo.srt) · [旁白全文](https://easypaper-top.github.io/pcb-style-transfer/film/transcript.txt)
+
+[十轮改进视频与对应 Git 提交](https://easypaper-top.github.io/pcb-style-transfer/rounds/) · [第六轮独立原速录像](https://easypaper-top.github.io/pcb-style-transfer/rounds/#live) · [十项复现命令](references/iterations.md)
 
 让 AI 只按驱动网的走线总长选方案，它可能会淘汰多走了 0.10 mm 的分叉版。把串联电阻两侧的线段相加，分别量到两只管子的栅极，却发现两条路径都缩短了，长度差也从 2.62 mm 降到 0.17 mm。为此全板多用了两个过孔。工程师还得看回流、绕行和实测波形，才能决定是否采用这版。
 
