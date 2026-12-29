@@ -20,6 +20,8 @@ AI Agent 赛道 · 嘉立创 EDA 专业版 CLI · TwinQuartz 实跑与 RevC 八�
 
 ## 先在本地跑一遍
 
+需要检查个人参数、复查走线或排查具体报错时，见[逐项复现命令和预期结果](references/iterations.md)。
+
 下载并解压仓库源码，在包含 `SKILL.md` 的根目录打开终端。也可用下面的 Git 命令获取源码。**离线测试只需 Python 3.8 或更新版本**，无需账号、额外 Python 包、模型密钥或 EDA 客户端。以下命令用 Linux 的 `python3`，Windows 可用 `py -3`。
 
 ```bash
@@ -34,7 +36,7 @@ python3 -B scripts/review_cases.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-预期依次看到 `3/3 offline examples passed`、三组嘉立创快照各一行 PASS、八条审板结果及复核建议、30 项测试全部通过。非零退出码表示检查未完成或结果不符。
+预期依次看到 `3/3 offline examples passed`、三组嘉立创快照各一行 PASS、八条审板结果及复核建议、33 项测试全部通过。非零退出码表示检查未完成或结果不符。
 
 ### 八个案例里，哪些数字容易误导决策？
 

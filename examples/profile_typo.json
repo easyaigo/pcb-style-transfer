@@ -1,0 +1,16 @@
+{
+  "style": true,
+  "trackMli": 12,
+  "edgeMil": 25,
+  "splitGapMil": 100,
+  "groups": [
+    {
+      "domain": "A",
+      "center": 400
+    },
+    {
+      "domain": "B",
+      "center": 1200
+    }
+  ]
+}

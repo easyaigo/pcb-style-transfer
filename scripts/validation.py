@@ -13,20 +13,44 @@ def require(ok, msg):
         raise ValueError(msg)
 
 
+def load_profile(path):
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            require(key not in obj, "重复配置键 " + key)
+            obj[key] = value
+        return obj
+    cfg = json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+    validate_profile(cfg, False)
+    return cfg
+
+
 def validate_profile(p, resolved=True):
+    fields = {"style","edgeMil","splitGapMil","trackMil","groups"}
+    require(isinstance(p, dict), "配置须为对象")
+    require(set(p) == fields, "未知或缺失配置项 " + str(sorted(set(p) ^ fields)))
     require(type(p["style"]) is bool, "style must be boolean")
     for key, lo, hi in (("edgeMil", 20, 35), ("splitGapMil", 80, 120), ("trackMil", 10, 16)):
         require(type(p[key]) is int and lo <= p[key] <= hi, f"invalid {key}")
-    require(len(p["groups"]) == 2, "expected two channels")
+    require(isinstance(p["groups"],list) and len(p["groups"]) == 2, "expected two channels")
     refs = []
     for k, g in enumerate(p["groups"]):
+        roles = {"port","crystal","bias","caps"}
+        require(isinstance(g,dict) and {"domain","center"} <= g.keys()
+                and not (g.keys() - roles - {"domain","center"}), "invalid channel fields")
+        for role in roles & g.keys():
+            vals = g[role] if role=="caps" else [g[role]]
+            require(isinstance(vals,list) and len(vals)==(2 if role=="caps" else 1)
+                    and all(isinstance(v,str) and re.fullmatch(r"[A-Z]+[0-9]+",v) for v in vals),
+                    "invalid reference for "+role)
+            refs.extend(vals)
+        require(len(set(refs)) == len(refs), "ambiguous roles")
         require(g["domain"] == "AB"[k], "invalid roles")
         require(type(g["center"]) is int and abs(g["center"] - (400+800*k)) <= 20,
                 "outside header corridor")
         if not resolved:
             continue
-        require(len(g["caps"])==2,"expected two capacitors")
-        refs += [g["port"], g["crystal"], g["bias"], *g["caps"]]
+        require(roles <= g.keys(), "missing component roles")
     if not resolved:
         return
     require(len(set(refs)) == 10 and all(re.fullmatch(r"[A-Z]+[0-9]+", r) for r in refs),

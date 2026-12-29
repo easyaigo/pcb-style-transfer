@@ -19,6 +19,8 @@ description: 将个人画板习惯迁移到 PCB 布局、局部布线、分区�
 
 ## 嘉立创 CLI 实做
 
+先用 `python3 -B scripts/run.py --check-profile --profile references/style.json` 离线预检配置。参数不合法时先纠正，避免创建无效副本。各项复核和异常演示见[分项命令](references/iterations.md)。
+
 适用范围为随附的双通道无源晶体负载板。仅在用户授权新建板时运行。在 Skill 目录执行，输出路径换成工作区内尚不存在的目录。用系统已有的 lceda-pro 或设置 LCEDA_CLI 指向用户已安装的专业版。依赖与失败处理见[运行说明](references/operation.md)。
 
 ```bash

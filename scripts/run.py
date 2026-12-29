@@ -2,7 +2,7 @@
 """Build a new TwinQuartz coupon in a fresh workspace. No pre-existing editor is targeted."""
 import argparse,os,subprocess as sp,sys,base64,tempfile,time,re,json,shutil,hashlib
 from pathlib import Path
-from validation import validate_profile,check_output
+from validation import validate_profile,check_output,load_profile
 HERE=Path(__file__).resolve().parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def tree(path):return {str(f.relative_to(path)):sha(f) for f in sorted(path.rglob('*')) if f.is_file() and not any(x.startswith('.') for x in f.relative_to(path).parts)}
@@ -10,15 +10,17 @@ def save(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
 class Run:
  def __init__(self,args):
     self.args=args; self.start=time.monotonic();self.sid=None
-    self.path=Path(args.out).resolve();self.path.mkdir(parents=True,exist_ok=False)
-    self.logs=self.path/'data';self.logs.mkdir()
-    self.design=self.path/'TwinQuartz';self.project=self.design/'TwinQuartz.eprj3'
+    self.cfg=load_profile(args.profile)
     self.ex=shutil.which(args.cli)
     if not self.ex:raise ValueError('Specify lceda-pro via --cli')
-    self.cfg=json.loads(Path(args.profile).read_text())
-    validate_profile(self.cfg, resolved=False)
     if not args.until:
         import cairo, numpy, cv2  # fail before opening the editor if the copper checker is unavailable
+    self.path=Path(args.out).resolve()
+    if HERE.parent/'assets' in self.path.parents or Path(args.out).is_symlink():
+        raise ValueError('请使用模板目录外的新目录')
+    self.path.mkdir(parents=True,exist_ok=False)
+    self.logs=self.path/'data';self.logs.mkdir()
+    self.design=self.path/'TwinQuartz';self.project=self.design/'TwinQuartz.eprj3'
  def event(self,txt,phase=None,image=None):
     row={'t':round(time.monotonic()-self.start,3),'text':txt}
     if phase:row['phase']=phase
@@ -112,11 +114,22 @@ class Run:
 if __name__=='__main__':
  p=argparse.ArgumentParser()
  p.add_argument('--cli',default=os.environ.get('LCEDA_CLI','lceda-pro'))
- p.add_argument('--out',required=True)
+ p.add_argument('--out')
+ p.add_argument('--check-profile',action='store_true',help='离线核对参数，不启动 EDA 或创建目录')
  p.add_argument('--until',choices=['source','prepare','place','route','pour','verify'])
  p.add_argument('--challenge',action='store_true')
  p.add_argument('--profile',default=str(HERE.parent/'references/style.json'))
- r=Run(p.parse_args())
+ args=p.parse_args()
+ if args.check_profile:
+    if args.until or args.challenge or args.out:p.error('配置预检不能与写板选项并用')
+    try:cfg=load_profile(args.profile)
+    except (ValueError,OSError) as e:p.error(str(e))
+    print('预检通过 · 线宽 {trackMil} mil · 退边 {edgeMil} mil · 分区 {splitGapMil} mil'.format(**cfg))
+    print('接口中心 / mil',' '.join(g['domain']+'='+str(g['center']) for g in cfg['groups']))
+    sys.exit(0)
+ if not args.out:p.error('写板需要 --out')
+ try:r=Run(args)
+ except (OSError,ValueError,ImportError) as e:p.error(str(e))
  try:r.run()
  except Exception as e:
     r.event('中止 · '+str(e)[:150]);raise
