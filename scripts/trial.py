@@ -75,7 +75,7 @@ def measure(board, proposal, profile):
             'routing': {'nets': routes, 'action': get(r, 'action', str)}}
 
 
-def evaluate(board, proposal, profile, enabled):
+def evaluate(board, proposal, profile, enabled, release=False):
     blocked, gaps = [], []
     result = {'id': get(proposal, 'id', str), 'blocked': blocked, 'missing': gaps}
 
@@ -110,6 +110,9 @@ def evaluate(board, proposal, profile, enabled):
             blocked.append('受保护铜区变化')
     except Missing as exc:
         gaps.append(str(exc))
+    if release:
+        check('交付', lambda: get(proposal,'ratlines',int)==0, '保存前仍有飞线')
+        check('交付', lambda: get(get(proposal,'reopen'),'ratlines',int)==0, '重开后仍有飞线')
     check('回流', lambda: get(proposal, 'return_intact', bool), '回流被切断')
     check('独立铜区', lambda: get(proposal, 'domains_separate', bool), '独立铜区混网')
     check('重开复核', lambda: get(get(proposal, 'reopen'), 'drc', int) == 0, '重开 DRC 非零')
@@ -134,10 +137,10 @@ def evaluate(board, proposal, profile, enabled):
     return result
 
 
-def run(board, profile, enabled=True):
+def run(board, profile, enabled=True, release=False):
     candidates = get(board, 'candidates', list)
     unique([get(c, 'id', str) for c in candidates], '候选编号')
-    results = [evaluate(board, c, profile, enabled) for c in candidates]
+    results = [evaluate(board, c, profile, enabled, release) for c in candidates]
 
     def rank(row):
         base = [row['ratlines'][1]]
@@ -149,12 +152,14 @@ def run(board, profile, enabled=True):
     winner = min((row for row in results if row['decision'] == '可选'), key=rank, default=None)
     decision = '推荐' if winner else '待查' if any(row['missing'] and not row['blocked']
                                                 for row in results) else '回退'
-    return {'mode': '合成样例，离线候选评估', 'style_enabled': enabled,
+    return {'mode': '离线候选评估', 'purpose': '交付复核' if release else '试布',
+            'zero_ratlines': winner['ratlines'][1] == 0 if winner else None,
+            'bench_verified': False, 'style_enabled': enabled,
             'decision': decision, 'selected': winner['id'] if winner else None, 'candidates': results}
 
 
 def brief(report):
-    print('合成样例 / 离线评估    个人风格' + ('开启' if report['style_enabled'] else '关闭'))
+    print(report['purpose'] + ' / 离线评估    个人风格' + ('开启' if report['style_enabled'] else '关闭'))
     for row in report['candidates']:
         parts = [row['id'], row['decision']]
         if 'ratlines' in row:
@@ -171,6 +176,9 @@ def brief(report):
     print(' '.join(x for x in (report['decision'], report['selected']) if x) + '  /  未修改 PCB')
 
 
+    if report['zero_ratlines'] is False:
+        print('仅供继续试布，剩余飞线未清零。')
+
 def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 
@@ -180,16 +188,20 @@ def main():
     cli.add_argument('case')
     cli.add_argument('--profile', default=DEFAULT)
     cli.add_argument('--no-style', action='store_true')
+    cli.add_argument('--release', action='store_true',
+                     help='交付复核，保存与重开均须零飞线，回退或待查返回非零')
     cli.add_argument('--json', action='store_true')
     args = cli.parse_args()
     try:
-        report = run(read(args.case), read(args.profile), not args.no_style)
+        report = run(read(args.case), read(args.profile), not args.no_style, args.release)
     except (OSError, ValueError, OverflowError) as exc:
         cli.error('输入无效 ' + str(exc))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
         brief(report)
+    if args.release:
+        raise SystemExit({'推荐':0,'回退':1,'待查':2}[report['decision']])
 
 
 if __name__ == '__main__':

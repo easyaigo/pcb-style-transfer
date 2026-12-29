@@ -74,3 +74,12 @@ python3 -B scripts/gate_review.py --vias 1 --detour 1.2 --spread 0.2
 python3 -B scripts/domain_review.py examples/domains/six.json
 python3 -B scripts/domain_review.py examples/domains/six.json --demo-bridge
 ```
+
+## 09 区分试布推荐与零飞线交付复核
+
+合成的试布方案让飞线从 64 降至 56，可继续布线。换成交付复核时，保存前和重开后都要清零。第二条应回退并退出 1，缺少必要证据退出 2。关闭个人偏好也不会取消零飞线要求。
+
+```bash
+python3 -B scripts/trial.py examples/04_partial.json
+python3 -B scripts/trial.py examples/04_partial.json --release
+```

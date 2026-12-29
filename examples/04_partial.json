@@ -1,0 +1,81 @@
+{
+  "scope": "四层板外部晶振",
+  "roles": {
+    "crystal": "Y9",
+    "load_a": "C81",
+    "load_b": "C82",
+    "osc_in": "CLK_IN",
+    "osc_out": "CLK_OUT"
+  },
+  "before": {
+    "locked_refs": [
+      "J5"
+    ],
+    "xy_mm": {
+      "J5": [
+        5,
+        12
+      ]
+    },
+    "ratlines": 64,
+    "copper": [
+      "L2:GND",
+      "L2:ISO_A",
+      "L2:ISO_B",
+      "L3:V_IN"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "B",
+      "xy_mm": {
+        "J5": [
+          5,
+          12
+        ],
+        "Y9": [
+          30,
+          14
+        ],
+        "C81": [
+          28,
+          14
+        ],
+        "C82": [
+          32.5,
+          14
+        ]
+      },
+      "paths": {
+        "CLK_IN": {
+          "layers": [
+            "Top"
+          ],
+          "vias": 0
+        },
+        "CLK_OUT": {
+          "layers": [
+            "Top"
+          ],
+          "vias": 0
+        }
+      },
+      "length_mm": 106,
+      "ratlines": 56,
+      "copper": [
+        "L2:GND",
+        "L2:ISO_A",
+        "L2:ISO_B",
+        "L3:V_IN"
+      ],
+      "return_intact": true,
+      "domains_separate": true,
+      "reopen": {
+        "drc": 0,
+        "erc": 0,
+        "ratlines": 56,
+        "pin_nets_unchanged": true
+      }
+    }
+  ]
+}

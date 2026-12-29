@@ -25,7 +25,7 @@
 
 1. 运行 `python3 -B scripts/check_examples.py`。预期 3/3，依次检查偏好开关、硬冲突回退、缺少重开记录待查。数据为合成候选。
 2. 运行 `python3 -B scripts/replay.py --json`。复算三组 2026 年 12 月 27 日留存的 CAD 快照。只验证记录，未连接编辑器。
-3. 复算上表八例，再运行 `python3 -B -m unittest discover -s tests -v`。预期 72 项自动化测试通过，其中 8 项对应 RevC 案例。
+3. 复算上表八例，再运行 `python3 -B -m unittest discover -s tests -v`。预期 75 项自动化测试通过，其中 8 项对应 RevC 案例。
 4. 按 [安装与运行步骤](README.md) 运行 CLI。每次创建新的独立副本。在 `data/challenge.json` 查 observed、removed、stable、restored，保存前测试错误必须已经撤销。再用 `scripts/validation.py` 对新输出复核，查看 `verified_gerber` 和 `probes`。
 5. 对照 [演示章节](docs/VIDEO.md)。样板需要外部驱动。电容负载匹配、实际起振、生产和跨模型兼容性均未作为已通过项目。
 
