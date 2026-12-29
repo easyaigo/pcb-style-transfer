@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>总线长没变，为什么还要改板？ · 个人风格绘制迁移skill</title>
-<meta name="description" content="把工程师的布局、布线、铺铜和复查经验写进 Skill。嘉立创 EDA CLI 实录、RevC 八个审板案例与十轮改进。#嘉立创EDA AI生态热身赛">
+<title>AI 选了 B，为什么我改选 A？ · 个人风格绘制迁移skill</title>
+<meta name="description" content="看插头怎样在拔出途中碰上支架。嘉立创 EDA CLI 画板实录、RevC 八例、十轮改进与三轮案例复核。#嘉立创EDA AI生态热身赛">
 <link rel="canonical" href="https://easypaper-top.github.io/pcb-style-transfer/film/">
-<meta property="og:title" content="总线长没变，为什么还要改板？">
-<meta property="og:description" content="四网总长一样，每条电容至晶体的走线却短了 1.016 mm。对照两版真实走线，看一次个人审板经验如何改变 AI 的选择。#嘉立创EDA AI生态热身赛">
+<meta property="og:title" content="AI 选了 B，为什么我改选 A？">
+<meta property="og:description" content="拖动插头、改变支架高度，看看推荐结果怎样改变。再看嘉立创 CLI 怎样在真实走线上省下关键的 1.016 mm。#嘉立创EDA AI生态热身赛">
 <meta property="og:image" content="https://easypaper-top.github.io/pcb-style-transfer/film/cover.png">
 <meta property="og:url" content="https://easypaper-top.github.io/pcb-style-transfer/film/">
 <style>
@@ -30,7 +30,7 @@ header,footer,.links,.resources,.details { font-size:14px }
 header { padding-bottom:16px; border-bottom:1px solid var(--line) }
 .brand { gap:12px; font-weight:700 }
 .brand svg,.tag,.eyebrow { color:var(--mint) }
-.head { margin:26px 0 22px }
+.head { margin:19px 0 18px }
 h1,h2,p { margin:0 }
 h1 { font-size:clamp(30px,3.4vw,49px); letter-spacing:-.035em; line-height:1.34; text-wrap:balance }
 .head p { margin-top:8px; font-size:clamp(15px,1.25vw,18px); color:var(--muted) }
@@ -55,7 +55,7 @@ section,footer { border-top:1px solid var(--line) }
 section { padding:32px 0; scroll-margin-top:12px }
 h2 { font-size:clamp(23px,2.1vw,30px); line-height:1.42; margin-bottom:12px; letter-spacing:-.022em }
 .eyebrow { display:block; font:600 14px/1.6 var(--mono); letter-spacing:.045em; margin-bottom:8px }
-#compare { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:0 clamp(25px,4.2vw,72px); align-items:center }
+#compare,#decision { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:0 clamp(25px,4.2vw,72px); align-items:center }
 #compare p,.about,.replay p,footer { color:var(--muted) }
 #compare strong,.about h2,.about strong { color:var(--ink) }
 #compare .answer { color:var(--mint); white-space:nowrap }
@@ -87,12 +87,41 @@ figcaption { border-top:1px solid var(--line); font-size:14px; color:var(--muted
 code { display:block; padding:10px 14px; margin:8px 0; color:#d7ffef; font:14px/1.6 var(--mono); background:var(--panel); border-radius:5px }
 .resources { margin-top:14px }
 footer { padding:18px 0 }
+#decision .summary { color:var(--muted); margin-bottom:17px }
+#decision .switch { margin:4px 0 13px }
+#decision .field { font-size:14px; font-weight:600; color:var(--muted) }
+#decision .result { display:flex; align-items:center; flex-wrap:wrap; margin-top:18px; gap:8px 20px }
+#winner { color:var(--mint); font-size:26px; line-height:1.35; font-weight:700 }
+#verdict { color:var(--gold); font-size:15px }
+[data-status=通过] #verdict { color:var(--mint) }
+[data-status=回退] #verdict { color:#ffa98e }
+#reason { color:var(--muted); font-size:15px; margin:7px 0 13px; min-height:3.5em }
+#motion text { font-size:27px }
+#motion .label { font:600 30px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif }
+#motion .factor { fill:var(--gold); text-anchor:start }
+#motion .axis { fill:var(--muted) }
+#motion .label.arrow { fill:#052c2c }
+#motion .label.unknown { fill:var(--gold); font-size:40px }
+#motion .ghost { fill:#22403c; stroke:#76a9a0; stroke-dasharray:10 8; stroke-width:2 }
+#motion .ghost-region { fill:url(#ghostGrid);stroke:var(--gold);stroke-width:2;stroke-dasharray:9 8 }
+#decision figure { min-width:0 }
+#decision figure figcaption { padding:13px 19px }
+#decision .travel-label { display:flex; align-items:center; justify-content:space-between; font-size:15px; color:var(--ink); gap:10px }
+#travel { display:block; width:100%; margin:0 0 3px; height:37px; cursor:ew-resize; accent-color:var(--mint) }
+#travelValue { font-family:var(--mono); color:var(--mint) }
+#position { display:block; font-size:14px; color:var(--gold); margin:0 0 6px }
+#decision figure small { font-size:13px; display:block; line-height:1.55 }
 @media (max-width:960px) {
   .stage { grid-template-columns:1fr }
   nav { height:auto }
   .meta { padding:9px 16px }
   #list { max-height:240px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px }
-  #compare { grid-template-columns:1fr; max-width:740px; gap:24px; margin:auto }
+  #compare,#decision { grid-template-columns:1fr; max-width:740px; gap:24px; margin:auto }
+  #decision { gap:0; grid-template-areas:"settings" "diagram" "references" }
+  #decision>div { display:contents }
+  #decision .settings { grid-area:settings }
+  #decision .details { grid-area:references; margin-top:13px }
+  #decision figure { grid-area:diagram }
   .replay { grid-template-columns:1fr }
   .links span { width:100% }
 }
@@ -133,6 +162,12 @@ footer { padding:18px 0 }
   .head {gap:7px}
   .links {font-size:13px}
   .switch {margin:14px 0 10px}
+  #decision .summary { font-size:15px; margin-bottom:10px }
+  #decision .switch { margin:2px 0 7px }
+  #decision .switch button { padding:7px 1px }
+  #decision .result { margin-top:10px }
+  #decision figure figcaption { padding:10px 12px }
+  #reason { margin:4px 0 10px; min-height:0 }
 }
 </style>
 </head>
@@ -150,8 +185,8 @@ footer { padding:18px 0 }
   </header>
   <div class="head">
     <div>
-      <h1>总线长没变，<span>为什么还要改板？</span></h1>
-      <p>四网总长都是 63.40088 mm，电容至晶体的走线却缩短了 <strong style="color:var(--mint)">20.34%</strong>。</p>
+      <h1>AI 选了 B，<span>为什么我改选 A？</span></h1>
+      <p>方案 B 命中全部 6 项偏好。把插头拔到一半，问题才出现。</p>
     </div>
     <a class="source" href="https://github.com/easypaper-top/pcb-style-transfer" target="_blank" rel="noopener">GitHub 源码 ↗</a>
   </div>
@@ -168,13 +203,100 @@ footer { padding:18px 0 }
   <p hidden id="failure" role="alert">浏览器暂时无法播放，试试<a href="demo.mp4" download>下载 MP4</a> 后用本地播放器打开。</p>
   <div class="links">
     <span>中文合成旁白 · 内嵌字幕</span>
-    <button id="jump" type="button">从第六轮对比开始播放 ↗</button>
+    <a href="#decision">动手试试选板 ↓</a>
+    <button id="jump" type="button">播放第六轮对比 ↗</button>
+    <a href="cases.html">检索 19 条案例 ↗</a>
     <a href="#compare">切换两版走线 ↓</a>
     <a href="demo.mp4" download>下载视频 MP4</a>
     <a href="demo.srt" download>下载字幕 SRT</a>
     <a href="简介.txt" target="_blank" rel="noopener">完整简介</a>
     <a href="transcript.txt" target="_blank" rel="noopener">旁白全文</a>
   </div>
+
+  <section id="decision" aria-labelledby="chooseTitle" data-selected="A" data-status="回退">
+    <div>
+      <div class="settings">
+        <span class="eyebrow">互动选板　/　合成案例</span>
+        <h2 id="chooseTitle">把支架抬高 2 mm，还选 A 吗？</h2>
+        <p class="summary">A 命中 3 项偏好，B 命中全部 6 项。A 的支架底面固定为 5 mm。试着切换输入，再拖动 B 的插头。</p>
+        <b class="field" id="modeLabel">参与选板的资料</b>
+        <div class="switch" role="group" aria-labelledby="modeLabel">
+          <button type="button" id="original" aria-pressed="false" aria-controls="outcome">原始输入</button>
+          <button type="button" id="reviewed" aria-pressed="true" aria-controls="outcome">加入三项必查</button>
+        </div>
+        <b class="field" id="heightLabel">方案 B · 支架底面高度</b>
+        <div class="switch" role="group" aria-labelledby="heightLabel">
+          <button id="low" aria-pressed="true" type="button" aria-controls="motion outcome">3 mm</button>
+          <button id="high" aria-pressed="false" type="button" aria-controls="motion outcome">5 mm</button>
+          <button id="missing" aria-pressed="false" type="button" aria-controls="motion outcome">缺失</button>
+        </div>
+        <div id="outcome" role="status" aria-atomic="true">
+          <div class="result"><span id="winner">推荐 A</span><b id="verdict">B · 插拔回退</b></div>
+          <p id="reason">支架比插头顶面低 1 mm，两者在拔出途中重叠。即使起点和终点放得下，也要检查整个行程。</p>
+        </div>
+      </div>
+      <div class="details">
+        <a href="https://github.com/easypaper-top/pcb-style-transfer/blob/main/references/field_review.md" target="_blank" rel="noopener">复现选板过程 ↗</a>
+        <a href="https://github.com/easypaper-top/pcb-style-transfer/blob/main/examples/05_assembly.json" target="_blank" rel="noopener">示例输入 ↗</a>
+        <a href="https://github.com/easypaper-top/pcb-style-transfer/blob/main/references/casebook.md" target="_blank" rel="noopener">19 条案例索引 ↗</a>
+        <a href="choice.json" target="_blank" rel="noopener">五次复跑记录 ↗</a>
+      </div>
+    </div>
+    <figure>
+      <svg id="motion" viewBox="0 0 800 435" aria-labelledby="motionTitle motionDesc" role="img">
+        <title id="motionTitle">方案 B 的插头拔出路径，沿 X 轴的侧视图</title>
+        <desc id="motionDesc">插头顶面高度 4 毫米，拔出行程 12 毫米，支架占据横坐标 28 至 30 毫米的区间。</desc>
+        <defs>
+          <pattern id="motionGrid" width="40" height="40" patternUnits="userSpaceOnUse" y="5">
+            <circle cx="1.75" cy="1.75" r="1.75" fill="#5a9593" opacity=".48"/>
+          </pattern>
+          <pattern id="overlapGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+            <rect width="16" height="16" fill="#f47656"/>
+            <path d="M-4 4L4 -4 M0 16L16 0 M12 20L20 12" fill="none" stroke="#571f0e" stroke-width="4"/>
+          </pattern>
+          <pattern id="ghostGrid" width="15" height="15" patternUnits="userSpaceOnUse">
+            <path d="M-4 4L4 -4 M0 15L15 0 M11 19L19 11" fill="none" stroke="#ffcf80" opacity=".45" stroke-width="3"/>
+          </pattern>
+        </defs>
+        <rect x="80" y="45" width="640" height="320" fill="url(#motionGrid)"/>
+        <g stroke="#6c928e" stroke-width="2" fill="none">
+          <path d="M72 45H80V365H720M72 205H80M72 365H80"/>
+          <path d="M80 365v9m160-9v9m160-9v9m80-9v9m80-9v9m160-9v9"/>
+          <path d="M80 205H720" stroke-dasharray="6 8"/>
+        </g>
+        <g class="axis">
+          <text x="43" y="54">8</text><text x="43" y="214">4</text><text x="43" y="374">0</text>
+          <text x="80" y="407">20</text><text x="240" y="407">24</text><text x="400" y="407">28</text>
+          <text x="480" y="407">30</text><text x="560" y="407">32</text><text x="720" y="407">36</text>
+        </g>
+        <text class="label" x="229" y="86">B　侧视 / mm</text>
+        <text class="label" x="225" y="174">插头顶面 4</text>
+        <rect class="ghost" x="80" y="205" width="640" height="120"/>
+        <g stroke="#91c5b7" stroke-dasharray="6 7" stroke-width="2">
+          <path d="M240 205V325M560 205V325"/>
+        </g>
+        <rect id="bracket" x="400" y="45" width="80" height="200" fill="#e9b566"/>
+        <path d="M480 91h35" fill="none" stroke="#ffcf80" stroke-width="3"/>
+        <text id="bracketLabel" class="label factor" x="532" y="101">支架底面 3</text>
+        <g id="plug" transform="translate(320 205)">
+          <rect width="160" height="120" fill="#75e5c0" rx="2"/>
+          <path d="M21 23h118" fill="none" stroke="#106655" stroke-width="4"/>
+          <text class="label arrow" x="80" y="84">P1 →</text>
+        </g>
+        <rect x="400" id="overlap" y="205" width="80" height="40" fill="url(#overlapGrid)"/>
+        <g id="gap" stroke="#ffcf80" stroke-width="3" fill="none" visibility="hidden">
+          <path d="M480 165h38m-12 0v40m-12 0h25"/>
+          <text class="label factor" x="534" y="188" stroke="none">净距 1</text>
+        </g>
+      </svg>
+      <figcaption>
+        <label class="travel-label" for="travel">拖动插头模拟拔出 <span id="travelValue">6 / 12 mm</span></label>
+        <input type="range" id="travel" min="0" max="12" value="6" step="0.5" aria-describedby="position">
+        <span id="position">当前位置与支架重叠，斜线标出重叠区域。</span>
+        <small>只画出插头和支架的矩形包络。推荐结果由公开脚本预先算出，按完整行程判定，拖动只改变观察位置。实物仍需试装。</small>
+      </figcaption>
+    </figure>
+  </section>
 
   <section id="compare" aria-labelledby="compareTitle" data-state="near">
     <div>
@@ -251,12 +373,12 @@ footer { padding:18px 0 }
 
   <section class="about" id="about" aria-labelledby="aboutTitle">
     <h2 id="aboutTitle">视频简介</h2><p><strong>#嘉立创EDA AI生态热身赛</strong></p>
-    <div class="intro-body"><p>画编码器模拟器 RevC 时，我发现晶体网少了两个过孔，晶体到负载电容的线却从 2.44 mm 增到 4.01 mm。下一次让 AI 画板，我希望它记得先量这段线。</p><p>我把布局、布线、铺铜和复查习惯写成了“个人风格绘制迁移skill”。第六轮用嘉立创 EDA 专业版 CLI 重画 TwinQuartz，保持接口和晶体原位，只把四颗电容移近 40 mil。每条负载支路短了 1.016 mm，接口一侧恰好长了 1.016 mm。只看总长，两次都是 63.40088 mm。</p><p>片中保留 66.5 秒原速操作，包含错接、撤回、重开及制造文件复核。八个 RevC 案例讲解双栅极、调试接口、输入滤波、降压反馈、晶体、主控稳压、六路浮地和安装孔。十轮提交把这些经验中能计算的部分变成参数检查、异常拦截和审板报告。</p><p>能从头自动写板的是 TwinQuartz。其余九轮主要是工具改进和离线验证。RevC 的历史版已有 AI 辅助，公开内容限于局部测量、图示和操作节选。铜桥故障只加在测试副本，六路十二网演示另用合成数据。几何检查无法证明起振、波形或装配性能。</p></div>
+    <div class="intro-body"><p>我把两套布局交给自己的画板助手。B 少打两个过孔，负载电容也摆得近。按我的六条偏好打分，它拿了满分。可是把插头往外拔，走到一半就碰上了支架。</p><p>这次对照用同一个 Skill 复跑两份合成输入。保留原来的几何数据与个人偏好，再加入插拔行程、装配清单和分模式接线三项复核，推荐就从 B 变成了 A。只把 B 的支架底面从 3 mm 抬到 5 mm，程序又选回 B。</p><p>我从自己的 RevB、RevC 和样板记录中整理出 6 条经验，另收录 13 条有作者原文的公开复盘。三轮协作把这些材料分成可检索的案例、能复跑的检查和选板前必须核对的资料。案例能提醒我们问什么，是否适用要看这块板的实际条件。</p><p>第六轮用嘉立创 EDA 专业版 CLI 在新工程中实跑 TwinQuartz。四颗电容各挪动 40 mil，每条电容至晶体的支路缩短 1.016 mm，接口一侧正好多走了同样的长度。四网总长没有变。片中保留 66.5 秒原速操作，记录布局、布线、铺铜、故意错接、撤回和重开复查。</p><p>编码器模拟器 RevC 八例来自既有记录，历史版已有 AI 辅助，公开内容限于局部测量、示意图和命令节选。可自动写板的范围是 TwinQuartz。插拔动画与装配反例采用合成数据。实物试装、起振与波形仍需单独验证。</p></div>
   </section>
   <section class="replay" aria-label="复现与验收">
     <div>
       <h2>核对画板记录与审板案例</h2>
-      <p>第六轮使用嘉立创 EDA 专业版 CLI 在新工程实跑，其余九轮记录离线开发和验证。RevC 八例展示工程判断和风险，未做人与模型的对照试验。</p>
+      <p>第六轮使用嘉立创 EDA 专业版 CLI 在新工程实跑，其余九轮记录离线开发和验证。RevC 八例展示工程判断和风险。新增三轮把个人和公开案例转成合成测试，演示同一个 Skill 在输入改变前后的选择。</p>
       <div class="resources">
         <a href="https://easypaper-top.github.io/pcb-style-transfer/rounds/" target="_blank" rel="noopener">十轮视频与 Git 提交 ↗</a>
         <a href="https://github.com/easypaper-top/pcb-style-transfer/blob/main/references/review_cases.md" target="_blank" rel="noopener">八例详解 ↗</a>
@@ -265,8 +387,8 @@ footer { padding:18px 0 }
     </div>
     <div>
       <h2>离线复算</h2>
-      <p>下载源码后，在仓库根目录用 Python 3.8 或更高版本运行。第一条命令对照两版四条电容支路，第二条输出八例审板建议。</p>
-      <code>python3 -B scripts/load_compare.py<br>python3 -B scripts/review_cases.py</code>
+      <p>下载源码后，在仓库根目录用 Python 3.8 或更高版本运行。依次检索插拔案例，核对九组结果，复算电容支路与八例审板建议。</p>
+      <code>python3 -B scripts/casebook.py 插拔<br>python3 -B scripts/check_field.py<br>python3 -B scripts/load_compare.py<br>python3 -B scripts/review_cases.py</code>
       <div class="resources">
         <a href="https://github.com/easypaper-top/pcb-style-transfer#readme" target="_blank" rel="noopener">安装、测试与 CLI 复现 ↗</a>
         <a href="https://github.com/easypaper-top/pcb-style-transfer/blob/main/references/iterations.md" target="_blank" rel="noopener">十轮命令与预期结果 ↗</a>
@@ -276,14 +398,14 @@ footer { padding:18px 0 }
   <footer><span>嘉立创 EDA 专业版　/　AI Agent 赛道</span><span>TwinQuartz · 编码器模拟器 RevC</span></footer>
 </main>
 <script>
-const chapters = [{"t": 0.0, "name": "总线长没变，为什么还要改板？"}, {"t": 9.167, "name": "案例 05 · 晶体旁的那段线"}, {"t": 25.583, "name": "把返工经验写成规则"}, {"t": 37.0, "name": "第六轮 · 两版布线图对齐"}, {"t": 48.75, "name": "这 1.016 毫米去了哪里？"}, {"t": 67.083, "name": "第六轮 · 新建工程与原理图"}, {"t": 82.75, "name": "布局、布线与分区铺铜"}, {"t": 97.75, "name": "故意错接，验证能否恢复"}, {"t": 113.417, "name": "重开工程，核对制造文件"}, {"t": 133.583, "name": "第 05 轮 · 报错也要验明正身"}, {"t": 144.5, "name": "第 01–04 轮 · 让错误提前暴露"}, {"t": 169.167, "name": "RevC · 八个判断从哪里来"}, {"t": 175.75, "name": "案例 01 · 两只管子的驱动路径"}, {"t": 195.0, "name": "第 07 轮 · 过孔预算会改变结论"}, {"t": 206.667, "name": "案例 02 · 接口保护要量到哪一脚"}, {"t": 222.75, "name": "案例 03 · 输入电容与纹波"}, {"t": 240.917, "name": "案例 04 · 总长掩盖了反馈上臂"}, {"t": 254.583, "name": "案例 06 · 主控稳压脚的专用电容"}, {"t": 271.083, "name": "案例 07 · 六路浮地，网内通还不够"}, {"t": 288.083, "name": "第 08 轮 · 让混接的两边同时报警"}, {"t": 294.583, "name": "案例 08 · 安装孔旁留了多少空间"}, {"t": 308.667, "name": "第 09 轮 · 能继续布，能不能交付？"}, {"t": 321.25, "name": "第 10 轮 · 从结论追回原始证据"}, {"t": 332.417, "name": "复算八例与第六轮，重跑新板"}, {"t": 345.0, "name": "完成范围与实测边界"}, {"t": 352.083, "name": "把这一次的教训留给下一块板"}]
+const chapters = [{"t": 0.0, "name": "AI 选了 B，为什么我改选 A？"}, {"t": 13.5, "name": "插头拔到一半，支架挡住了它"}, {"t": 19.333, "name": "同一对候选，推荐从 B 变成 A"}, {"t": 25.417, "name": "只改一个尺寸，B 又能入选"}, {"t": 32.0, "name": "蜂群第一轮 · 从个人记录找相似返工"}, {"t": 53.083, "name": "从插拔行程到实际走线"}, {"t": 59.667, "name": "案例 05 · 晶体旁的那段线"}, {"t": 75.167, "name": "把返工经验写成规则"}, {"t": 86.583, "name": "第六轮 · 两版布线图对齐"}, {"t": 98.333, "name": "这 1.016 毫米去了哪里？"}, {"t": 116.667, "name": "第六轮 · 新建工程与原理图"}, {"t": 132.333, "name": "布局、布线与分区铺铜"}, {"t": 147.333, "name": "故意错接，验证能否恢复"}, {"t": 163.0, "name": "重开工程，核对制造文件"}, {"t": 183.167, "name": "第 05 轮 · 报错也要验明正身"}, {"t": 194.083, "name": "第 01–04 轮 · 让错误提前暴露"}, {"t": 218.417, "name": "RevC · 八个判断从哪里来"}, {"t": 225.0, "name": "案例 01 · 两只管子的驱动路径"}, {"t": 244.25, "name": "第 07 轮 · 过孔预算会改变结论"}, {"t": 255.917, "name": "案例 02 · 接口保护要量到哪一脚"}, {"t": 272.0, "name": "案例 03 · 输入电容与纹波"}, {"t": 290.167, "name": "案例 04 · 总长掩盖了反馈上臂"}, {"t": 303.833, "name": "案例 06 · 主控稳压脚的专用电容"}, {"t": 320.333, "name": "案例 07 · 六路浮地，网内通还不够"}, {"t": 337.333, "name": "第 08 轮 · 让混接的两边同时报警"}, {"t": 343.833, "name": "同样谈回流，为什么有的板要共地？"}, {"t": 351.583, "name": "案例 08 · 安装孔旁留了多少空间"}, {"t": 365.667, "name": "蜂群第二轮 · 从返工记录写出检查"}, {"t": 386.917, "name": "第 09 轮 · 能继续布，能不能交付？"}, {"t": 399.5, "name": "撤回以后，为什么还要核对几何？"}, {"t": 406.583, "name": "第 10 轮 · 从结论追回原始证据"}, {"t": 418.25, "name": "蜂群第三轮 · 删掉不利资料会怎样？"}, {"t": 431.083, "name": "在自己电脑上重放选板过程"}, {"t": 437.667, "name": "复算八例与第六轮，重跑新板"}, {"t": 450.25, "name": "完成范围与实测边界"}, {"t": 457.333, "name": "留给下一块板的问题"}]
 const parts = chapters.map(({t,name}) => [t,name])
 const byId = id => document.getElementById(id)
 const v = byId('v')
 const list = byId('list')
 const clock = seconds => [Math.floor(seconds / 60), Math.floor(seconds % 60)].map(n => String(n).padStart(2,'0')).join(':')
 byId('count').textContent = '· ' + chapters.length + ' 章'
-const cues = [[4.667, "两版的四条信号线加起来一样长。为什么我还要改？"], [9.167, "我只挪了四颗电容，就让最关心的那段线缩短了两成。"], [15.25, "这个问题，来自我画过的编码器模拟器。晶体网上的两个过孔都去掉了。"], [20.917, "主控到晶体更近了，晶体到电容，却从 2.44 增到 4.01 毫米。"], [25.583, "只奖励少打孔，AI 就可能放过这条变长的支路。"], [32.083, "我把这个教训写进了自己的画板 Skill。先认出每只脚，再量我在意的那段线。"], [37.0, "同一块双路样板，之前的布局已经把总线长缩短了约一成。"], [43.667, "第六轮，我让嘉立创 CLI 再画一版。板框、接口和晶体都不动。"], [48.75, "盯住左边这颗电容。两个焊盘一起向晶体挪了 40 密耳。"], [54.75, "沿着实际走线量，四条负载支路，每条都缩短了 1.016 毫米。"], [60.5, "少掉的长度，正好加到了接口这一侧。总长不变，分配变了。"], [67.083, "这就是我想让 AI 学会的取舍。至于起振有没有改善，得接上驱动再测。"], [72.0, "接下来是第六轮的原速实录。左边是实际命令。"], [75.0, "右边是编辑器返回的图。"], [80.25, "先读原理图。两路晶体各有自己的输入、输出和回流。"], [82.75, "换了位号，怎么认出它们？"], [87.917, "看引脚接到哪个网，再看孔距。先锁住两个接口。"], [93.0, "对齐信号脚，只在顶层走线，避免打孔。"], [97.75, "还剩四条飞线。现在给两路地分区铺铜。"], [102.167, "飞线归零。接下来，我故意把输入接到旁边的地脚。"], [106.083, "我想知道，程序能不能认出这根错线。"], [110.667, "出现一条错误。撤掉测试线，重新铺铜，再检查。"], [113.417, "确认恢复之后，保存并关闭。"], [118.083, "重新打开同一份工程，从硬盘再读一次。"], [124.0, "逐项比对坐标、走线和铜区，避免只看屏幕上的结果。"], [129.583, "再用钻孔、飞针和四层铜图，查两路地有没有碰到一起。"], [133.583, "六个网各自连通，两路地分开了。"], [138.333, "放大看，错线碰到的正是接口的二号地脚，间距为零。"], [144.5, "换一份报错，哪怕间距也是零，只要报错的网不对，测试就不能通过。"], [150.917, "这十轮里，最早的一道检查，在打开工程之前。线宽拼错，直接停下。"], [157.167, "我再把电容的地脚换到另一路。焊盘数没变，程序却能点出错在哪只脚。"], [163.417, "拿掉一段走线，即使飞线统计没更新，沿线找焊盘，也能查出断点。"], [169.167, "铜区还是八块。如果内层的两块地碰了边，逐层量间隔才能发现。"], [175.75, "回到六路编码器。历史版也有 AI 参与，这八个例子讲的是人怎么审板。"], [179.75, "换个问题。两只管子，怎么分这根驱动线？"], [184.75, "这是副本里的实际操作。主干分叉，各走一只电阻。"], [189.917, "只看驱动网，分叉多走了 0.10 毫米，按总长评分就吃亏了。"], [195.0, "算上电阻另一侧，两支长度差从 2.62 降到 0.17 毫米。"], [201.917, "代价是全板多了两个过孔，另一条线也绕远了。实际开关是否同步，还得看波形。"], [206.667, "只允许多打一个孔呢？两版都有一项超限，先都不选。"], [212.167, "再看调试口。只量到保护芯片的三号脚，走线确实变长了。"], [217.667, "四号脚也接同一根信号线。算上它，最近的保护脚反而更近。"], [222.75, "如果漏看泄放电流怎么回地，就可能低估静电冲击时的过压。"], [228.167, "电源入口我就返过工。原先三颗小电容，后来又补了三颗。"], [234.25, "两张图都已经补过。标称容量加到 14.4 微法，工作时还剩多少？"], [240.917, "得按工作电压查曲线，再测输入纹波。数够了六颗，回答不了这个问题。"], [244.667, "看橙色的反馈线，全网长度几乎减半。"], [249.0, "拆成两臂，缩短的主要是下臂，上臂反而变长了。"], [254.583, "绿色是开关节点。取样会不会受干扰，还要看回路和实测噪声。"], [259.75, "给主控摆电容，靠近芯片，和靠近指定的脚，是两回事。"], [265.333, "按稳压脚重新放置，这一支从十四毫米多，缩到了三毫米以内。"], [271.083, "地端怎么回去，电容规格对不对，都关系到上电时能不能稳定工作。"], [278.0, "这是分叉试验的铺铜过程。六路驱动，每一路都要保住自己的浮地。"], [282.083, "左右两张图，每个地网里的八只脚，都是通的。"], [288.083, "可我在制造文件副本上加了一条铜桥。右图两路浮地，已经短到一起。"], [294.583, "第八轮把这条经验做成合成测试。十二个网逐个查，两边都报出了混接。"], [299.417, "还有一类返工，通电之前就会遇到。螺钉拧得进去吗？"], [303.167, "模块整体下移，丝印框让出了孔位。"], [308.667, "丝印代替不了实物。螺钉头、垫片，还有工具，都得有地方放。"], [314.75, "所以我把试布和交付分开。同一个例子，飞线少了八条，可以继续布。"], [321.25, "可它还剩五十六条。交付时，保存和重开都要清零，缺一次也不能放行。"], [326.25, "最后一轮，把这次实跑变成一份能逐项追查的审板报告。"], [332.417, "九份快照可以离线看。要说核过制造文件，就得拿出另外三份证据。"], [338.917, "想自己试一遍？下载公开仓库，用这两行命令，复算第六轮和八个案例。"], [345.0, "要实际画板，先启动嘉立创专业版，检查连接，再指定一个新目录。"], [352.083, "能自动重画的是这块双路样板。编码器公开的是局部测量，实物表现还得上机验证。"], [357.667, "下一次画板，我希望助手还记得，这一毫米，为什么要留给这一边。"]]
+const cues = [[6.667, "AI 选了 B，六条偏好全中。可我只试了一个动作，就改选了 A。"], [13.5, "先看这两个模拟方案。都没有飞线，B 少打两个孔，电容也离晶体更近。"], [19.333, "把插头往外拔。起点、终点都放得下，偏偏走到一半，碰到了支架。"], [25.417, "把这段行程列为必查。同一份程序，偏好没变，这次推荐 A。"], [32.0, "只把 B 的支架底面抬高两毫米。现在留出一毫米空隙，程序又选回了 B。"], [38.833, "这个问题来自我复查过的插座。电气检查通过，我还得给插头和线束留地方。"], [46.083, "另一位作者做徽章，焊好才发现开关挡住了电池。插头和电池，都得查装进去的路。"], [53.083, "第一轮，我们分头整理了六条项目经验和十三条公开复盘，给每条写清适用条件。"], [59.667, "把经验写进画板助手，换块板怎么用？这次，把尺子从插头移到晶体旁边。"], [64.833, "这是我画过的编码器模拟器。晶体网上的两个过孔都去掉了。"], [70.5, "主控到晶体更近了，晶体到电容，却从 2.44 增到 4.01 毫米。"], [75.167, "只奖励少打孔，AI 就可能放过这条变长的支路。"], [81.667, "我把这个教训写进了自己的画板 Skill。先认出每只脚，再量我在意的那段线。"], [86.583, "同一块双路样板，之前的布局已经把总线长缩短了约一成。"], [93.25, "第六轮，我让嘉立创 CLI 再画一版。板框、接口和晶体都不动。"], [98.333, "盯住左边这颗电容。两个焊盘一起向晶体挪了 40 密耳。"], [104.333, "沿着实际走线量，四条负载支路，每条都缩短了 1.016 毫米。"], [110.083, "少掉的长度，正好加到了接口这一侧。总长不变，分配变了。"], [116.667, "这就是我想让 AI 学会的取舍。至于起振有没有改善，得接上驱动再测。"], [121.583, "接下来是第六轮的原速实录。左边是实际命令。"], [124.583, "右边是编辑器返回的图。"], [129.833, "先读原理图。两路晶体各有自己的输入、输出和回流。"], [132.333, "换了位号，怎么认出它们？"], [137.5, "看引脚接到哪个网，再看孔距。先锁住两个接口。"], [142.583, "对齐信号脚，只在顶层走线，避免打孔。"], [147.333, "还剩四条飞线。现在给两路地分区铺铜。"], [151.75, "飞线归零。接下来，我故意把输入接到旁边的地脚。"], [155.667, "我想知道，程序能不能认出这根错线。"], [160.25, "出现一条错误。撤掉测试线，重新铺铜，再检查。"], [163.0, "确认恢复之后，保存并关闭。"], [167.667, "重新打开同一份工程，从硬盘再读一次。"], [173.583, "逐项比对坐标、走线和铜区，避免只看屏幕上的结果。"], [179.167, "再用钻孔、飞针和四层铜图，查两路地有没有碰到一起。"], [183.167, "六个网各自连通，两路地分开了。"], [187.917, "放大看，错线碰到的正是接口的二号地脚，间距为零。"], [194.083, "换一份报错，哪怕间距也是零，只要报错的网不对，测试就不能通过。"], [200.167, "画这块板的十轮改进，从检查参数开始。线宽拼错，直接停下。"], [206.417, "我再把电容的地脚换到另一路。焊盘数没变，程序却能点出错在哪只脚。"], [212.667, "拿掉一段走线，即使飞线统计没更新，沿线找焊盘，也能查出断点。"], [218.417, "铜区还是八块。如果内层的两块地碰了边，逐层量间隔才能发现。"], [225.0, "回到六路编码器。历史版也有 AI 参与，这八个例子讲的是人怎么审板。"], [229.0, "换个问题。两只管子，怎么分这根驱动线？"], [234.0, "这是副本里的实际操作。主干分叉，各走一只电阻。"], [239.167, "只看驱动网，分叉多走了 0.10 毫米，按总长评分就吃亏了。"], [244.25, "算上电阻另一侧，两支长度差从 2.62 降到 0.17 毫米。"], [251.167, "代价是全板多了两个过孔，另一条线也绕远了。实际开关是否同步，还得看波形。"], [255.917, "只允许多打一个孔呢？两版都有一项超限，先都不选。"], [261.417, "再看调试口。只量到保护芯片的三号脚，走线确实变长了。"], [266.917, "四号脚也接同一根信号线。算上它，最近的保护脚反而更近。"], [272.0, "如果漏看泄放电流怎么回地，就可能低估静电冲击时的过压。"], [277.417, "电源入口我就返过工。原先三颗小电容，后来又补了三颗。"], [283.5, "两张图都已经补过。标称容量加到 14.4 微法，工作时还剩多少？"], [290.167, "得按工作电压查曲线，再测输入纹波。数够了六颗，回答不了这个问题。"], [293.917, "看橙色的反馈线，全网长度几乎减半。"], [298.25, "拆成两臂，缩短的主要是下臂，上臂反而变长了。"], [303.833, "绿色是开关节点。取样会不会受干扰，还要看回路和实测噪声。"], [309.0, "给主控摆电容，靠近芯片，和靠近指定的脚，是两回事。"], [314.583, "按稳压脚重新放置，这一支从十四毫米多，缩到了三毫米以内。"], [320.333, "地端怎么回去，电容规格对不对，都关系到上电时能不能稳定工作。"], [327.25, "这是分叉试验的铺铜过程。六路驱动，每一路都要保住自己的浮地。"], [331.333, "左右两张图，每个地网里的八只脚，都是通的。"], [337.333, "可我在制造文件副本上加了一条铜桥。右图两路浮地，已经短到一起。"], [343.833, "第八轮把这条经验做成合成测试。十二个网逐个查，两边都报出了混接。"], [351.583, "换到共地的音频板，作者把供电分开，却保留连续的接地平面。先问清两边该不该相连。"], [356.417, "还有一类返工，通电之前就会遇到。螺钉拧得进去吗？"], [360.167, "模块整体下移，丝印框让出了孔位。"], [365.667, "丝印代替不了实物。螺钉头、垫片，还有工具，都得有地方放。"], [372.833, "还有些麻烦要看装配清单。我的板子留了空贴位，全量坐标里有它，实装清单要去掉。"], [379.75, "我故意调换两个位号。总数没变，程序还是抓到了多装的一颗，和漏装的一颗。"], [386.917, "还有位作者切到了低压模式，上拉却留在高压端。所以我把每种模式单独列出来核对。"], [393.0, "回到交付前的复查。同一份试布结果，飞线少了八条，可以继续布。"], [399.5, "可它还剩五十六条。交付时，保存和重开都要清零，缺一次也不能放行。"], [406.583, "我有一次试布，撤回后飞线回到了六十四条。那根线和那块铜，也回到原处了吗？"], [412.083, "第十轮，把画板实录对应的结果，做成一份能逐项追查的报告。"], [418.25, "九份快照可以离线看。要说核过制造文件，就得拿出另外三份证据。"], [423.583, "再回到开头。删掉支架高度，能让有问题的方案蒙混过关吗？"], [431.083, "三项都指定必查，再逐项拿掉资料。开关个人偏好，合计验证了一千零二十四种组合。"], [437.667, "你可以拿同样的输入复跑。先看两次推荐，再看九组通过、回退和待查。"], [444.167, "想自己试一遍？下载公开仓库，用这两行命令，复算第六轮和八个案例。"], [450.25, "要实际画板，先启动嘉立创专业版，检查连接，再指定一个新目录。"], [457.333, "能自动重画的是这块双路样板。编码器公开的是局部测量，实物表现还得上机验证。"], [462.083, "下次再说按我的习惯画，先让它回答，插头拔得出来吗？"]]
 const caption = byId('caption')
 function showCaption() {
   const at = pendingTime === null ? v.currentTime : pendingTime
@@ -324,13 +446,15 @@ const buttons = parts.map(([start,name]) => {
   b.append(t,document.createTextNode(name))
   b.addEventListener('click', () => {
     seek(start)
-    if (v.getBoundingClientRect().top < 0 || v.getBoundingClientRect().bottom > innerHeight) v.scrollIntoView({block:"center"})
+    if (v.getBoundingClientRect().top < 0 || v.getBoundingClientRect().bottom > innerHeight) v.scrollIntoView({block:'center'})
     v.play().catch(() => { if (v.error) failed() })
   })
   list.appendChild(b)
   return b
 })
-byId('jump').addEventListener('click', () => buttons[3].click())
+const target = chapters.find(ch => ch.name.includes('两版布线图')) || chapters.find(ch => ch.name.includes('第六轮'))
+if (target) byId('jump').addEventListener('click', () => buttons[chapters.indexOf(target)].click())
+else byId('jump').hidden = true
 function metadata() {
   if (!Number.isFinite(v.duration)) return
   byId('duration').textContent = clock(v.duration) + (v.videoHeight ? ' · ' + v.videoHeight + 'p' : '')
@@ -349,6 +473,61 @@ if (v.error) failed()
 fromHash()
 metadata()
 sync()
+
+// Public trial.py --release results, with preference scoring enabled in both inputs.
+// Visualize the full-travel check with a movable plug. Its displayed position is not a scoring input.
+const results = {
+  original: ['B','未检查','原始输入没有插拔、装配清单和分模式接线资料。图中补充的支架高度不参与这次评分。'],
+  low: ['A','回退','支架比插头顶面低 1 mm，两者在拔出途中重叠。即使起点和终点放得下，也要检查整个行程。'],
+  high: ['B','通过','支架与插头相隔 1 mm，达到 0.5 mm 的间距要求。两版的三项复核都通过，命中更多偏好的 B 再次获选。'],
+  missing: ['A','待查','缺少 B 的支架高度，无法判断是否干涉。A 通过三项复核，B 补齐资料后才能参评。']
+}
+const heights = {low:3,high:5,missing:null}
+let mode = 'reviewed'
+let setting = 'low'
+const travel = byId('travel')
+const decision = byId('decision')
+function movePlug() {
+  const mm = Number(travel.value)
+  const left = 20 + mm
+  const right = left + 4
+  const clip = Math.max(left,28)
+  const overlap = Math.max(0,Math.min(right,30)-clip)
+  const gap = Math.max(28-right,left-30,0)
+  byId('plug').setAttribute('transform','translate('+(80+40*mm)+' 205)')
+  byId('overlap').setAttribute('x',80+40*(clip-20))
+  byId('overlap').setAttribute('width',setting==='low' ? 40*overlap : 0)
+  const note = setting==='missing' ? '支架底面高度未知，虚线范围仅标示支架位置。'
+    : setting==='high' ? '支架高出插头顶面 1 mm，全程错开。'
+    : overlap>0 ? '当前位置与支架重叠，斜线标出重叠区域。'
+    : gap===0 ? '当前位置恰好接触，未达到 0.5 mm 间距要求。'
+    : '当前位置避开了支架。试着把行程调到 6 mm。'
+  byId('travelValue').textContent = mm+' / 12 mm'
+  travel.setAttribute('aria-valuetext',mm+' 毫米。'+note)
+  byId('position').textContent = note
+  byId('motionDesc').textContent = '插头顶面高 4 毫米，拔出 '+mm+' 毫米。'+note
+}
+function choose() {
+  const [selected,status,explanation] = results[mode==='original' ? mode : setting]
+  decision.dataset.selected = selected
+  decision.dataset.status = status
+  byId('winner').textContent = '推荐 '+selected
+  byId('verdict').textContent = 'B · 插拔'+status
+  byId('reason').textContent = explanation
+  const z = heights[setting]
+  byId('bracket').setAttribute('height',z===null ? 320 : (8-z)*40)
+  byId('bracket').setAttribute('class',z===null ? 'ghost-region' : '')
+  byId('bracketLabel').textContent = '支架底面 '+(z===null ? '?' : z)
+  byId('gap').setAttribute('visibility',setting==='high' ? 'visible' : 'hidden')
+  for (const key of ['original','reviewed',...Object.keys(heights)]) {
+    byId(key).setAttribute('aria-pressed',String(key===setting || key===mode))
+  }
+  movePlug()
+}
+for (const key of ['original','reviewed']) byId(key).addEventListener('click',()=>{mode=key;choose()})
+for (const key of Object.keys(heights)) byId(key).addEventListener('click',()=>{setting=key;choose()})
+travel.addEventListener('input',movePlug)
+choose()
 
 // examples/captured/{compact,near}/recheck.json, mil. Plot (Y,X) so J5 is on the left.
 // OUT_A mirrors IN_A about X=400. Coordinates beyond Y9 are identical in both layouts.

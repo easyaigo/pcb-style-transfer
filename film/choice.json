@@ -1,0 +1,91 @@
+{
+  "scope": "离线合成候选，原始字段一致。通过与回退仅指给定资料的检查结果，未试装或改板。",
+  "revision": "1558b0e0155fa78aafa33a1a1225e0e67de54d55",
+  "repository": "https://github.com/easypaper-top/pcb-style-transfer",
+  "run_from": "仓库根目录，Linux，Python 3.8 及以上。变体经标准输入传送，不写回工程。",
+  "trials": {
+    "before": {
+      "source": "examples/01_choice.json",
+      "edit": null,
+      "command": "python3 -B scripts/trial.py examples/01_choice.json --release",
+      "exit": 0,
+      "output": "交付复核 / 离线评估    个人风格开启\nA  可选  飞线 1→0  最远 5 mm  过孔 2  命中 3/6  总长 100 mm\nB  可选  飞线 1→0  最远 2.5 mm  过孔 0  命中 6/6  总长 106 mm\n推荐 B  /  未修改 PCB",
+      "selected": "B",
+      "decision": "推荐",
+      "status": {
+        "A": "可选",
+        "B": "可选"
+      }
+    },
+    "after": {
+      "source": "examples/05_assembly.json",
+      "edit": null,
+      "command": "python3 -B scripts/trial.py examples/05_assembly.json --release --require-review access --require-review modes --require-review population",
+      "exit": 0,
+      "output": "交付复核 / 离线评估    个人风格开启\nA  可选  飞线 1→0  最远 5 mm  过孔 2  命中 3/6  总长 100 mm\n    access 通过 · 案例 plug, badge, forest\n    modes 通过 · 案例 nc, debug, benchpod\n    population 通过 · 案例 populate, modelh\nB  回退  飞线 1→0  偏好命中 6/6  access / BRACKET 扫掠包络重叠\n    access 回退 · 案例 plug, badge, forest\n    modes 通过 · 案例 nc, debug, benchpod\n    population 通过 · 案例 populate, modelh\n推荐 A  /  未修改 PCB",
+      "selected": "A",
+      "decision": "推荐",
+      "status": {
+        "A": "可选",
+        "B": "回退"
+      }
+    },
+    "fixed": {
+      "source": "examples/05_assembly.json",
+      "edit": {
+        "candidate": "B",
+        "obstacle": "BRACKET",
+        "pointer": "/candidates/1/reviews/access/obstacles/1/box/2",
+        "before_mm": 3,
+        "after_mm": 5
+      },
+      "command": "python3 -B -c 'import json; d=json.load(open(\"examples/05_assembly.json\",encoding=\"utf-8\")); d[\"candidates\"][1][\"reviews\"][\"access\"][\"obstacles\"][1][\"box\"][2]=5; print(json.dumps(d))' | python3 -B scripts/trial.py /dev/stdin --release --require-review access --require-review modes --require-review population",
+      "exit": 0,
+      "output": "交付复核 / 离线评估    个人风格开启\nA  可选  飞线 1→0  最远 5 mm  过孔 2  命中 3/6  总长 100 mm\n    access 通过 · 案例 plug, badge, forest\n    modes 通过 · 案例 nc, debug, benchpod\n    population 通过 · 案例 populate, modelh\nB  可选  飞线 1→0  最远 2.5 mm  过孔 0  命中 6/6  总长 106 mm\n    access 通过 · 案例 plug, badge, forest\n    modes 通过 · 案例 nc, debug, benchpod\n    population 通过 · 案例 populate, modelh\n推荐 B  /  未修改 PCB",
+      "selected": "B",
+      "decision": "推荐",
+      "status": {
+        "A": "可选",
+        "B": "可选"
+      }
+    },
+    "missing_b": {
+      "source": "examples/05_assembly.json",
+      "edit": {
+        "candidate": "B",
+        "obstacle": "BRACKET",
+        "pointer": "/candidates/1/reviews/access/obstacles/1/box/2",
+        "before_mm": 3,
+        "after_mm": null
+      },
+      "command": "python3 -B -c 'import json; d=json.load(open(\"examples/05_assembly.json\",encoding=\"utf-8\")); d[\"candidates\"][1][\"reviews\"][\"access\"][\"obstacles\"][1][\"box\"][2]=None; print(json.dumps(d))' | python3 -B scripts/trial.py /dev/stdin --release --require-review access --require-review modes --require-review population",
+      "exit": 0,
+      "output": "交付复核 / 离线评估    个人风格开启\nA  可选  飞线 1→0  最远 5 mm  过孔 2  命中 3/6  总长 100 mm\n    access 通过 · 案例 plug, badge, forest\n    modes 通过 · 案例 nc, debug, benchpod\n    population 通过 · 案例 populate, modelh\nB  待查  飞线 1→0  偏好命中 6/6  缺证据 access / BRACKET z 轴边界待补\n    access 待查 · 案例 plug, badge, forest\n    modes 通过 · 案例 nc, debug, benchpod\n    population 通过 · 案例 populate, modelh\n推荐 A  /  未修改 PCB",
+      "selected": "A",
+      "decision": "推荐",
+      "status": {
+        "A": "可选",
+        "B": "待查"
+      }
+    },
+    "missing_a": {
+      "source": "examples/05_assembly.json",
+      "edit": {
+        "candidate": "A",
+        "obstacle": "BRACKET",
+        "pointer": "/candidates/0/reviews/access/obstacles/1/box/2",
+        "before_mm": 5,
+        "after_mm": null
+      },
+      "command": "python3 -B -c 'import json; d=json.load(open(\"examples/05_assembly.json\",encoding=\"utf-8\")); d[\"candidates\"][0][\"reviews\"][\"access\"][\"obstacles\"][1][\"box\"][2]=None; print(json.dumps(d))' | python3 -B scripts/trial.py /dev/stdin --release --require-review access --require-review modes --require-review population",
+      "exit": 2,
+      "output": "交付复核 / 离线评估    个人风格开启\nA  待查  飞线 1→0  偏好命中 3/6  缺证据 access / BRACKET z 轴边界待补\n    access 待查 · 案例 plug, badge, forest\n    modes 通过 · 案例 nc, debug, benchpod\n    population 通过 · 案例 populate, modelh\nB  回退  飞线 1→0  偏好命中 6/6  access / BRACKET 扫掠包络重叠\n    access 回退 · 案例 plug, badge, forest\n    modes 通过 · 案例 nc, debug, benchpod\n    population 通过 · 案例 populate, modelh\n待查  /  未修改 PCB",
+      "selected": null,
+      "decision": "待查",
+      "status": {
+        "A": "待查",
+        "B": "回退"
+      }
+    }
+  }
+}
