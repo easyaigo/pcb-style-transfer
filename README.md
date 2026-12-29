@@ -4,17 +4,21 @@
 
 AI Agent 赛道 · 嘉立创 EDA 专业版 CLI · TwinQuartz 实跑与 RevC 八个审板案例
 
-## 总线长没变，为什么还要改板？
+## AI 选了 B，为什么我改选 A？
 
-**[▶ 完整参赛视频与简介](https://easypaper-top.github.io/pcb-style-transfer/film/)**　05:57 · 1080p · 中文旁白和字幕 · 26 个章节
+**[▶ 完整参赛视频与简介](https://easypaper-top.github.io/pcb-style-transfer/film/)**　07:42 · 1080p · 中文合成旁白与字幕 · 36 个章节
 
-第六轮把四颗负载电容向晶体移了 40 mil。电容到晶体的走线从 4.99508 缩到 3.97908 mm，**每条短了 20.34%**。接口一侧恰好多走了 1.016 mm，四网合计依然是 63.40088 mm。这个数字描述布线几何，起振表现还要实测。
+B 命中全部 6 条画板偏好，A 只命中 3 条。插头在起点和终点都放得下，拔到一半却会撞上 B 的支架。给同一组模拟候选补上装配与接线资料，助手就从 B 改选 A。**把 B 的支架抬高 2 mm，推荐又变了。**
 
-[00:37 两版布线图](https://easypaper-top.github.io/pcb-style-transfer/film/#t=37.0) · [01:07 原速画板](https://easypaper-top.github.io/pcb-style-transfer/film/#t=67.083) · [01:37 故意错接与恢复](https://easypaper-top.github.io/pcb-style-transfer/film/#t=97.75) · [02:55 双栅极分叉](https://easypaper-top.github.io/pcb-style-transfer/film/#t=175.75) · [04:31 独立浮地](https://easypaper-top.github.io/pcb-style-transfer/film/#t=271.083) · [05:32 复现方法](https://easypaper-top.github.io/pcb-style-transfer/film/#t=332.417)
+[拖动插头，亲手改一次选板结果](https://easypaper-top.github.io/pcb-style-transfer/film/#decision) · [搜索 19 条画板经验](https://easypaper-top.github.io/pcb-style-transfer/film/cases.html) · [五次复跑原始输出](https://easypaper-top.github.io/pcb-style-transfer/film/choice.json)
 
-[亲手切换两版走线](https://easypaper-top.github.io/pcb-style-transfer/film/#compare) · [审板报告](https://easypaper-top.github.io/pcb-style-transfer/film/report.html) · [直接播放 MP4](https://easypaper-top.github.io/pcb-style-transfer/film/demo.mp4) · [下载字幕](https://easypaper-top.github.io/pcb-style-transfer/film/demo.srt) · [旁白全文](https://easypaper-top.github.io/pcb-style-transfer/film/transcript.txt)
+[00:19 B 改选 A](https://easypaper-top.github.io/pcb-style-transfer/film/#t=19.333) · [00:32 我的插座与作者的徽章](https://easypaper-top.github.io/pcb-style-transfer/film/#t=32.0) · [01:26 第六轮走线对照](https://easypaper-top.github.io/pcb-style-transfer/film/#t=86.583) · [01:56 原速画板](https://easypaper-top.github.io/pcb-style-transfer/film/#t=116.667) · [03:38 RevC 八例](https://easypaper-top.github.io/pcb-style-transfer/film/#t=218.417) · [06:05 空贴与误装](https://easypaper-top.github.io/pcb-style-transfer/film/#t=365.667) · [06:58 缺资料会怎样](https://easypaper-top.github.io/pcb-style-transfer/film/#t=418.25)
 
-[十轮改进视频与对应 Git 提交](https://easypaper-top.github.io/pcb-style-transfer/rounds/) · [第六轮独立原速录像](https://easypaper-top.github.io/pcb-style-transfer/rounds/#live) · [十项复现命令](references/iterations.md)
+第六轮用嘉立创 EDA 专业版 CLI 实际绘制 TwinQuartz。四颗电容各移近晶体 40 mil，电容至晶体的走线由 4.99508 缩到 3.97908 mm，每条缩短 **20.34%**。接口一侧多走同样的长度，四网合计仍是 63.40088 mm。起振表现还需实测。
+
+[切换两版走线](https://easypaper-top.github.io/pcb-style-transfer/film/#compare) · [审板报告](https://easypaper-top.github.io/pcb-style-transfer/film/report.html) · [十轮视频与对应 Git 提交](https://easypaper-top.github.io/pcb-style-transfer/rounds/) · [第六轮独立原速录像](https://easypaper-top.github.io/pcb-style-transfer/rounds/#live) · [十项复现命令](references/iterations.md)
+
+[直接播放 MP4](https://easypaper-top.github.io/pcb-style-transfer/film/demo.mp4) · [下载字幕](https://easypaper-top.github.io/pcb-style-transfer/film/demo.srt) · [旁白全文](https://easypaper-top.github.io/pcb-style-transfer/film/transcript.txt)
 
 让 AI 只按驱动网的走线总长选方案，它可能会淘汰多走了 0.10 mm 的分叉版。把串联电阻两侧的线段相加，分别量到两只管子的栅极，却发现两条路径都缩短了，长度差也从 2.62 mm 降到 0.17 mm。为此全板多用了两个过孔。工程师还得看回流、绕行和实测波形，才能决定是否采用这版。
 
