@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>总线长没变，为什么还要改板？ · 个人风格绘制迁移skill</title>
+<meta name="description" content="把工程师的布局、布线、铺铜和复查经验写进 Skill。嘉立创 EDA CLI 实录、RevC 八个审板案例与十轮改进。#嘉立创EDA AI生态热身赛">
+<link rel="canonical" href="https://easypaper-top.github.io/pcb-style-transfer/film/">
+<meta property="og:title" content="总线长没变，为什么还要改板？">
+<meta property="og:description" content="四网总长一样，每条电容至晶体的走线却短了 1.016 mm。对照两版真实走线，看一次个人审板经验如何改变 AI 的选择。#嘉立创EDA AI生态热身赛">
+<meta property="og:image" content="https://easypaper-top.github.io/pcb-style-transfer/film/cover.png">
+<meta property="og:url" content="https://easypaper-top.github.io/pcb-style-transfer/film/">
+<style>
+* { box-sizing:border-box }
+:root {
+  --bg:#051a1d; --ink:#edf9f6; --muted:#a9c7c4; --line:#294946; --panel:#0d2b2d;
+  --mint:#75e5c0; --gold:#ffcf80; --mono:ui-monospace,"SFMono-Regular","DejaVu Sans Mono",monospace;
+}
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.75 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif }
+main { width:min(1400px,92%); margin:auto; padding:20px 0 24px }
+a { color:var(--mint); text-decoration-thickness:1px; text-underline-offset:.28em }
+a:hover { color:white }
+:focus-visible { outline:3px solid var(--gold); outline-offset:3px }
+button { font:inherit; background:none; border:none; color:inherit; cursor:pointer }
+button:focus-visible { outline-offset:-3px }
+header,.brand,.head,.links,.meta,.resources,footer,.details { display:flex; align-items:center; flex-wrap:wrap; gap:12px 22px }
+header,.head,.meta,footer { justify-content:space-between }
+header,footer,.links,.resources,.details { font-size:14px }
+header { padding-bottom:16px; border-bottom:1px solid var(--line) }
+.brand { gap:12px; font-weight:700 }
+.brand svg,.tag,.eyebrow { color:var(--mint) }
+.head { margin:26px 0 22px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(30px,3.4vw,49px); letter-spacing:-.035em; line-height:1.34; text-wrap:balance }
+.head p { margin-top:8px; font-size:clamp(15px,1.25vw,18px); color:var(--muted) }
+.source { padding:7px 16px; border:1px solid #448a78; border-radius:7px; font-weight:600; font-size:15px; text-decoration:none }
+.source:hover { background:var(--panel) }
+.stage { display:grid; grid-template-columns:minmax(0,1fr) clamp(290px,25vw,355px); border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden }
+video { width:100%; display:block; aspect-ratio:16/9; background:#000; align-self:center }
+nav { display:flex; flex-direction:column; min-height:100%; height:0 }
+.meta { padding:14px 18px; border-bottom:1px solid var(--line); gap:6px }
+#duration { color:var(--muted); font:14px/1.6 var(--mono) }
+#list { padding:6px; overflow:auto; scrollbar-width:thin; scrollbar-color:#467971 transparent }
+#list button { display:flex; align-items:baseline; gap:14px; width:100%; color:#dbefec; text-align:left; padding:11px 12px; border-radius:6px; font:inherit; font-size:14px; line-height:1.55; overflow-wrap:anywhere }
+#list span { flex:none; font:14px/1.5 var(--mono); color:#95bfbd }
+#list button:hover { background:#173f3e }
+#list [aria-current=true] { background:#194940; color:var(--mint); font-weight:700 }
+#list [aria-current=true] span { color:inherit }
+#failure { color:var(--gold); margin-top:12px }
+.links { color:var(--muted); margin:14px 0 30px }
+.links span { margin-right:auto }
+.links a,.resources a,.details a { white-space:nowrap }
+section,footer { border-top:1px solid var(--line) }
+section { padding:32px 0; scroll-margin-top:12px }
+h2 { font-size:clamp(23px,2.1vw,30px); line-height:1.42; margin-bottom:12px; letter-spacing:-.022em }
+.eyebrow { display:block; font:600 14px/1.6 var(--mono); letter-spacing:.045em; margin-bottom:8px }
+#compare { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:0 clamp(25px,4.2vw,72px); align-items:center }
+#compare p,.about,.replay p,footer { color:var(--muted) }
+#compare strong,.about h2,.about strong { color:var(--ink) }
+#compare .answer { color:var(--mint); white-space:nowrap }
+.switch { display:flex; align-items:center; border:1px solid #416660; background:#081f23; border-radius:9px; padding:4px; gap:4px; margin:21px 0 14px }
+.switch button { padding:9px 2px; flex:1; font-size:15px; font-weight:600; border-radius:5px; color:#c8e0db }
+.switch button:hover { background:#194940 }
+.switch button[aria-pressed=true] { color:var(--bg); background:var(--mint) }
+.switch button[aria-pressed=true]:focus-visible { outline-color:#27615c }
+table { border-collapse:collapse; width:100%; font-size:15px; line-height:1.55 }
+th,td { padding:10px 8px; border-bottom:1px solid var(--line); font-weight:400; text-align:right }
+th:first-child { text-align:left; padding-left:0 }
+thead { font-size:14px; color:var(--muted) }
+td { font-family:var(--mono); color:#bed9d5 }
+[data-state=near] :is(th,td):nth-child(3),[data-state=compact] :is(th,td):nth-child(2) { background:#103733; font-weight:700; color:var(--ink) }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin:0 8px 2px 0; background:var(--trace) }
+.cap { --trace:var(--mint) }
+.port { --trace:var(--gold) }
+.note { font-size:14px; margin:16px 0 12px }
+.details { gap:10px 18px }
+figure { margin:0; border:1px solid #2e5753; border-radius:12px; overflow:hidden; background:#072225 }
+figure svg { display:block; width:100%; background:radial-gradient(ellipse at 50% 56%,#0e3737,transparent 75%) }
+figure text { font-family:var(--mono); font-size:27px; text-anchor:middle; fill:#d8ede7 }
+figcaption { border-top:1px solid var(--line); font-size:14px; color:var(--muted); padding:11px 18px }
+#layoutStatus { color:var(--mint) }
+.about,.replay { font-size:15px; overflow-wrap:anywhere }
+.intro-body { max-width:1100px }
+.intro-body p { margin-top:10px }
+.replay { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:25px 6vw }
+code { display:block; padding:10px 14px; margin:8px 0; color:#d7ffef; font:14px/1.6 var(--mono); background:var(--panel); border-radius:5px }
+.resources { margin-top:14px }
+footer { padding:18px 0 }
+@media (max-width:960px) {
+  .stage { grid-template-columns:1fr }
+  nav { height:auto }
+  .meta { padding:9px 16px }
+  #list { max-height:240px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px }
+  #compare { grid-template-columns:1fr; max-width:740px; gap:24px; margin:auto }
+  .replay { grid-template-columns:1fr }
+  .links span { width:100% }
+}
+@media (max-width:660px) {
+  main { padding-top:14px }
+  .head { margin:20px 0 16px }
+  h1 span { display:block }
+  header,footer { gap:4px 12px }
+  header { padding-bottom:11px }
+  .source { padding:5px 12px; font-size:14px }
+  #list { grid-template-columns:1fr; max-height:216px }
+  .links,.resources,.details { gap:8px 16px }
+  .links { margin-bottom:22px }
+  section { padding:23px 0 }
+  #compare p { font-size:15px }
+  #compare .note,figcaption { font-size:14px }
+  th,td { padding:9px 5px }
+  table,.switch button { font-size:14px }
+  .dot { margin-right:5px }
+  footer { padding-bottom:0 }
+}
+@media (max-width:355px) {
+  table,thead,.switch button { font-size:13px }
+  th,td { padding:8px 3px }
+}
+#jump {color:var(--mint);text-decoration:underline;text-underline-offset:.28em;padding:0}
+#caption {display:none}
+@media(max-width:960px) {
+  #caption {display:flex;align-items:center;justify-content:center;padding:9px 14px;background:#020f13;text-align:center;line-height:1.6;font-size:15px;min-height:67px;font-weight:600}
+  #compare>div {display:contents}
+  #compare {gap:0}
+  #compare figure {grid-row:5;margin:0 0 12px}
+}
+@media(max-width:660px) {
+  .head {margin:14px 0}
+  .head p {margin-top:5px}
+  .source {padding:0;border:0;text-decoration:underline;text-underline-offset:.3em}
+  .head {gap:7px}
+  .links {font-size:13px}
+  .switch {margin:14px 0 10px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="37" height="27" viewBox="0 0 37 27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M1 7h10l4-4h12M1 14h13l4-4h13M1 21h16l4-4h5"/>
+        <circle cx="29" cy="3" r="2"/><circle cx="33" cy="10" r="2"/><circle cx="28" cy="17" r="2"/>
+      </svg>
+      个人风格绘制迁移skill
+    </div>
+    <span class="tag">#嘉立创EDA AI生态热身赛</span>
+  </header>
+  <div class="head">
+    <div>
+      <h1>总线长没变，<span>为什么还要改板？</span></h1>
+      <p>四网总长都是 63.40088 mm，电容至晶体的走线却缩短了 <strong style="color:var(--mint)">20.34%</strong>。</p>
+    </div>
+    <a class="source" href="https://github.com/easypaper-top/pcb-style-transfer" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+  </div>
+  <div class="stage">
+    <video id="v" controls playsinline preload="metadata" poster="cover.png" src="demo.mp4" aria-label="个人风格绘制迁移skill 完整参赛视频，中文合成旁白和字幕">
+      <a href="demo.mp4">打开 MP4 视频</a>
+    </video>
+    <div id="caption" aria-label="同步字幕"></div>
+    <nav aria-label="选择章节并播放">
+      <div class="meta"><b>跳转章节 <span id="count"></span></b><span id="duration"></span></div>
+      <div id="list"></div>
+    </nav>
+  </div>
+  <p hidden id="failure" role="alert">浏览器暂时无法播放，试试<a href="demo.mp4" download>下载 MP4</a> 后用本地播放器打开。</p>
+  <div class="links">
+    <span>中文合成旁白 · 内嵌字幕</span>
+    <button id="jump" type="button">从第六轮对比开始播放 ↗</button>
+    <a href="#compare">切换两版走线 ↓</a>
+    <a href="demo.mp4" download>下载视频 MP4</a>
+    <a href="demo.srt" download>下载字幕 SRT</a>
+    <a href="简介.txt" target="_blank" rel="noopener">完整简介</a>
+    <a href="transcript.txt" target="_blank" rel="noopener">旁白全文</a>
+  </div>
+
+  <section id="compare" aria-labelledby="compareTitle" data-state="near">
+    <div>
+      <span class="eyebrow">第 06 轮　/　TwinQuartz</span>
+      <h2 id="compareTitle">移动 40 mil，哪一段短了？</h2>
+      <p>接口和晶体保持原位。把电容向晶体移近 <strong style="white-space:nowrap">1.016 mm</strong>，四条电容至晶体的走线各缩短 <strong class="answer">20.34%</strong>。接口到电容的走线恰好各增加 1.016 mm，所以只看四网总长，会漏掉这次变化。</p>
+      <div class="switch" role="group" aria-label="切换电容布局并查看实际走线">
+        <button id="compact" aria-pressed="false" type="button" aria-controls="drawing lengths">原布局 · 340 mil</button>
+        <button id="near" aria-pressed="true" type="button" aria-controls="drawing lengths">靠近晶体 · 380 mil</button>
+      </div>
+      <table id="lengths" aria-label="两版实际走线长度，单位毫米">
+        <thead><tr><th scope="col">走线长度 / mm</th><th scope="col">原布局</th><th scope="col">靠近晶体</th></tr></thead>
+        <tbody>
+          <tr class="cap"><th scope="row"><i class="dot"></i>电容至晶体</th><td>4.99508</td><td>3.97908</td></tr>
+          <tr class="port"><th scope="row"><i class="dot"></i>接口至电容</th><td>4.572</td><td>5.588</td></tr>
+          <tr><th scope="row">四网总长</th><td>63.40088</td><td>63.40088</td></tr>
+        </tbody>
+      </table>
+      <p class="note">前两行按每条信号线列出，末行包含四个网络的全部信号线段。这里只比较重开工程后的走线几何，起振和负载匹配仍需实测。</p>
+      <div class="details">
+        <a href="report.html" target="_blank" rel="noopener">第六轮审板报告 ↗</a>
+        <a href="https://easypaper-top.github.io/pcb-style-transfer/rounds/#live" target="_blank" rel="noopener">第六轮原速录像 ↗</a>
+        <a href="https://github.com/easypaper-top/pcb-style-transfer/tree/main/examples/captured" target="_blank" rel="noopener">两版工程快照 ↗</a>
+      </div>
+    </div>
+    <figure>
+      <svg id="drawing" viewBox="0 80 900 640" role="img" aria-labelledby="diagramTitle diagramDesc">
+        <title id="diagramTitle">TwinQuartz A 通道走线对照</title>
+        <desc id="diagramDesc">从左到右依次为接口 J5、电容 C81 和 C82、晶体 Y9 与电阻 R7。金色为接口至电容，青色为电容至晶体。</desc>
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="1.75" cy="1.75" r="1.75" fill="#5a9593" fill-opacity=".4"/></pattern>
+          <g id="pad">
+            <circle r="22" fill="#092025" stroke="#183e40" stroke-width="6"/>
+            <circle r="16" fill="#082226" stroke="#e1bb77" stroke-width="9"/>
+          </g>
+        </defs>
+        <rect x="0" y="80" width="900" height="640" fill="url(#grid)"/>
+        <g fill="none" stroke="#91b6b0" stroke-width="3">
+          <rect x="116" y="256" width="88" height="288" rx="9"/>
+          <rect x="484" y="256" width="102" height="288" rx="51"/>
+          <rect x="499" y="271" width="72" height="258" rx="36" stroke-width="2" opacity=".65"/>
+          <rect x="729" y="303" width="62" height="194" rx="7"/>
+        </g>
+        <g fill="none" stroke="#759b9a" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M535 304 H620 L674 250 H760 M535 496 H620 L674 550 H760"/>
+          <path id="leftTrace" stroke="#ffcf80" d="M160 300 H380 M160 500 H380"/>
+          <path id="rightTrace" stroke="#75e5c0" d="M380 300 H455 L459 304 H535 M380 500 H455 L459 496 H535"/>
+        </g>
+        <g id="capacitors" transform="translate(380 0)">
+          <g fill="#153e3c" stroke="#9fc6be" stroke-width="3">
+            <rect x="-34" y="168" width="68" height="164" rx="9"/>
+            <rect x="-34" y="468" width="68" height="164" rx="9"/>
+          </g>
+          <use href="#pad" y="200"/><use href="#pad" y="300"/>
+          <use href="#pad" y="500"/><use href="#pad" y="600"/>
+          <text y="146">C81</text><text y="675">C82</text>
+        </g>
+        <g>
+          <use href="#pad" x="160" y="300"/><use href="#pad" x="160" y="400"/><use href="#pad" x="160" y="500"/>
+          <use href="#pad" x="535" y="304"/><use href="#pad" x="535" y="496"/>
+          <use href="#pad" x="760" y="250"/><use href="#pad" x="760" y="550"/>
+        </g>
+        <text x="160" y="228">J5</text><text x="535" y="228">Y9</text><text x="760" y="194">R7</text>
+        <text x="160" y="596">接口</text><text x="535" y="596">晶体</text><text x="760" y="609">电阻</text>
+        <text x="51" y="309" style="font-size:23px">IN_A</text><text x="51" y="509" style="font-size:23px">OUT_A</text>
+        <text id="leftLength" x="265" y="411" style="fill:#ffcf80">5.588</text>
+        <text id="rightLength" x="408" y="411" style="fill:#75e5c0">3.97908</text>
+        <g fill="none" stroke="#96b2ae" stroke-width="3"><path d="M681 664v-14m0 7h100m0 7v-14"/></g>
+        <text x="731" y="693" style="font-size:22px">100 mil</text>
+      </svg>
+      <figcaption><span id="layoutStatus" role="status">电容 Y = 380 mil</span>　A 通道按公开快照坐标横向绘制。线长单位为 mm，元件外框和焊盘仅作示意，省略地铜。</figcaption>
+    </figure>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">视频简介</h2><p><strong>#嘉立创EDA AI生态热身赛</strong></p>
+    <div class="intro-body"><p>画编码器模拟器 RevC 时，我发现晶体网少了两个过孔，晶体到负载电容的线却从 2.44 mm 增到 4.01 mm。下一次让 AI 画板，我希望它记得先量这段线。</p><p>我把布局、布线、铺铜和复查习惯写成了“个人风格绘制迁移skill”。第六轮用嘉立创 EDA 专业版 CLI 重画 TwinQuartz，保持接口和晶体原位，只把四颗电容移近 40 mil。每条负载支路短了 1.016 mm，接口一侧恰好长了 1.016 mm。只看总长，两次都是 63.40088 mm。</p><p>片中保留 66.5 秒原速操作，包含错接、撤回、重开及制造文件复核。八个 RevC 案例讲解双栅极、调试接口、输入滤波、降压反馈、晶体、主控稳压、六路浮地和安装孔。十轮提交把这些经验中能计算的部分变成参数检查、异常拦截和审板报告。</p><p>能从头自动写板的是 TwinQuartz。其余九轮主要是工具改进和离线验证。RevC 的历史版已有 AI 辅助，公开内容限于局部测量、图示和操作节选。铜桥故障只加在测试副本，六路十二网演示另用合成数据。几何检查无法证明起振、波形或装配性能。</p></div>
+  </section>
+  <section class="replay" aria-label="复现与验收">
+    <div>
+      <h2>核对画板记录与审板案例</h2>
+      <p>第六轮使用嘉立创 EDA 专业版 CLI 在新工程实跑，其余九轮记录离线开发和验证。RevC 八例展示工程判断和风险，未做人与模型的对照试验。</p>
+      <div class="resources">
+        <a href="https://easypaper-top.github.io/pcb-style-transfer/rounds/" target="_blank" rel="noopener">十轮视频与 Git 提交 ↗</a>
+        <a href="https://github.com/easypaper-top/pcb-style-transfer/blob/main/references/review_cases.md" target="_blank" rel="noopener">八例详解 ↗</a>
+        <a href="https://github.com/easypaper-top/pcb-style-transfer/blob/main/ACCEPTANCE.md" target="_blank" rel="noopener">目标验收表 ↗</a>
+      </div>
+    </div>
+    <div>
+      <h2>离线复算</h2>
+      <p>下载源码后，在仓库根目录用 Python 3.8 或更高版本运行。第一条命令对照两版四条电容支路，第二条输出八例审板建议。</p>
+      <code>python3 -B scripts/load_compare.py<br>python3 -B scripts/review_cases.py</code>
+      <div class="resources">
+        <a href="https://github.com/easypaper-top/pcb-style-transfer#readme" target="_blank" rel="noopener">安装、测试与 CLI 复现 ↗</a>
+        <a href="https://github.com/easypaper-top/pcb-style-transfer/blob/main/references/iterations.md" target="_blank" rel="noopener">十轮命令与预期结果 ↗</a>
+      </div>
+    </div>
+  </section>
+  <footer><span>嘉立创 EDA 专业版　/　AI Agent 赛道</span><span>TwinQuartz · 编码器模拟器 RevC</span></footer>
+</main>
+<script>
+const chapters = [{"t": 0.0, "name": "总线长没变，为什么还要改板？"}, {"t": 9.167, "name": "案例 05 · 晶体旁的那段线"}, {"t": 25.583, "name": "把返工经验写成规则"}, {"t": 37.0, "name": "第六轮 · 两版布线图对齐"}, {"t": 48.75, "name": "这 1.016 毫米去了哪里？"}, {"t": 67.083, "name": "第六轮 · 新建工程与原理图"}, {"t": 82.75, "name": "布局、布线与分区铺铜"}, {"t": 97.75, "name": "故意错接，验证能否恢复"}, {"t": 113.417, "name": "重开工程，核对制造文件"}, {"t": 133.583, "name": "第 05 轮 · 报错也要验明正身"}, {"t": 144.5, "name": "第 01–04 轮 · 让错误提前暴露"}, {"t": 169.167, "name": "RevC · 八个判断从哪里来"}, {"t": 175.75, "name": "案例 01 · 两只管子的驱动路径"}, {"t": 195.0, "name": "第 07 轮 · 过孔预算会改变结论"}, {"t": 206.667, "name": "案例 02 · 接口保护要量到哪一脚"}, {"t": 222.75, "name": "案例 03 · 输入电容与纹波"}, {"t": 240.917, "name": "案例 04 · 总长掩盖了反馈上臂"}, {"t": 254.583, "name": "案例 06 · 主控稳压脚的专用电容"}, {"t": 271.083, "name": "案例 07 · 六路浮地，网内通还不够"}, {"t": 288.083, "name": "第 08 轮 · 让混接的两边同时报警"}, {"t": 294.583, "name": "案例 08 · 安装孔旁留了多少空间"}, {"t": 308.667, "name": "第 09 轮 · 能继续布，能不能交付？"}, {"t": 321.25, "name": "第 10 轮 · 从结论追回原始证据"}, {"t": 332.417, "name": "复算八例与第六轮，重跑新板"}, {"t": 345.0, "name": "完成范围与实测边界"}, {"t": 352.083, "name": "把这一次的教训留给下一块板"}]
+const parts = chapters.map(({t,name}) => [t,name])
+const byId = id => document.getElementById(id)
+const v = byId('v')
+const list = byId('list')
+const clock = seconds => [Math.floor(seconds / 60), Math.floor(seconds % 60)].map(n => String(n).padStart(2,'0')).join(':')
+byId('count').textContent = '· ' + chapters.length + ' 章'
+const cues = [[4.667, "两版的四条信号线加起来一样长。为什么我还要改？"], [9.167, "我只挪了四颗电容，就让最关心的那段线缩短了两成。"], [15.25, "这个问题，来自我画过的编码器模拟器。晶体网上的两个过孔都去掉了。"], [20.917, "主控到晶体更近了，晶体到电容，却从 2.44 增到 4.01 毫米。"], [25.583, "只奖励少打孔，AI 就可能放过这条变长的支路。"], [32.083, "我把这个教训写进了自己的画板 Skill。先认出每只脚，再量我在意的那段线。"], [37.0, "同一块双路样板，之前的布局已经把总线长缩短了约一成。"], [43.667, "第六轮，我让嘉立创 CLI 再画一版。板框、接口和晶体都不动。"], [48.75, "盯住左边这颗电容。两个焊盘一起向晶体挪了 40 密耳。"], [54.75, "沿着实际走线量，四条负载支路，每条都缩短了 1.016 毫米。"], [60.5, "少掉的长度，正好加到了接口这一侧。总长不变，分配变了。"], [67.083, "这就是我想让 AI 学会的取舍。至于起振有没有改善，得接上驱动再测。"], [72.0, "接下来是第六轮的原速实录。左边是实际命令。"], [75.0, "右边是编辑器返回的图。"], [80.25, "先读原理图。两路晶体各有自己的输入、输出和回流。"], [82.75, "换了位号，怎么认出它们？"], [87.917, "看引脚接到哪个网，再看孔距。先锁住两个接口。"], [93.0, "对齐信号脚，只在顶层走线，避免打孔。"], [97.75, "还剩四条飞线。现在给两路地分区铺铜。"], [102.167, "飞线归零。接下来，我故意把输入接到旁边的地脚。"], [106.083, "我想知道，程序能不能认出这根错线。"], [110.667, "出现一条错误。撤掉测试线，重新铺铜，再检查。"], [113.417, "确认恢复之后，保存并关闭。"], [118.083, "重新打开同一份工程，从硬盘再读一次。"], [124.0, "逐项比对坐标、走线和铜区，避免只看屏幕上的结果。"], [129.583, "再用钻孔、飞针和四层铜图，查两路地有没有碰到一起。"], [133.583, "六个网各自连通，两路地分开了。"], [138.333, "放大看，错线碰到的正是接口的二号地脚，间距为零。"], [144.5, "换一份报错，哪怕间距也是零，只要报错的网不对，测试就不能通过。"], [150.917, "这十轮里，最早的一道检查，在打开工程之前。线宽拼错，直接停下。"], [157.167, "我再把电容的地脚换到另一路。焊盘数没变，程序却能点出错在哪只脚。"], [163.417, "拿掉一段走线，即使飞线统计没更新，沿线找焊盘，也能查出断点。"], [169.167, "铜区还是八块。如果内层的两块地碰了边，逐层量间隔才能发现。"], [175.75, "回到六路编码器。历史版也有 AI 参与，这八个例子讲的是人怎么审板。"], [179.75, "换个问题。两只管子，怎么分这根驱动线？"], [184.75, "这是副本里的实际操作。主干分叉，各走一只电阻。"], [189.917, "只看驱动网，分叉多走了 0.10 毫米，按总长评分就吃亏了。"], [195.0, "算上电阻另一侧，两支长度差从 2.62 降到 0.17 毫米。"], [201.917, "代价是全板多了两个过孔，另一条线也绕远了。实际开关是否同步，还得看波形。"], [206.667, "只允许多打一个孔呢？两版都有一项超限，先都不选。"], [212.167, "再看调试口。只量到保护芯片的三号脚，走线确实变长了。"], [217.667, "四号脚也接同一根信号线。算上它，最近的保护脚反而更近。"], [222.75, "如果漏看泄放电流怎么回地，就可能低估静电冲击时的过压。"], [228.167, "电源入口我就返过工。原先三颗小电容，后来又补了三颗。"], [234.25, "两张图都已经补过。标称容量加到 14.4 微法，工作时还剩多少？"], [240.917, "得按工作电压查曲线，再测输入纹波。数够了六颗，回答不了这个问题。"], [244.667, "看橙色的反馈线，全网长度几乎减半。"], [249.0, "拆成两臂，缩短的主要是下臂，上臂反而变长了。"], [254.583, "绿色是开关节点。取样会不会受干扰，还要看回路和实测噪声。"], [259.75, "给主控摆电容，靠近芯片，和靠近指定的脚，是两回事。"], [265.333, "按稳压脚重新放置，这一支从十四毫米多，缩到了三毫米以内。"], [271.083, "地端怎么回去，电容规格对不对，都关系到上电时能不能稳定工作。"], [278.0, "这是分叉试验的铺铜过程。六路驱动，每一路都要保住自己的浮地。"], [282.083, "左右两张图，每个地网里的八只脚，都是通的。"], [288.083, "可我在制造文件副本上加了一条铜桥。右图两路浮地，已经短到一起。"], [294.583, "第八轮把这条经验做成合成测试。十二个网逐个查，两边都报出了混接。"], [299.417, "还有一类返工，通电之前就会遇到。螺钉拧得进去吗？"], [303.167, "模块整体下移，丝印框让出了孔位。"], [308.667, "丝印代替不了实物。螺钉头、垫片，还有工具，都得有地方放。"], [314.75, "所以我把试布和交付分开。同一个例子，飞线少了八条，可以继续布。"], [321.25, "可它还剩五十六条。交付时，保存和重开都要清零，缺一次也不能放行。"], [326.25, "最后一轮，把这次实跑变成一份能逐项追查的审板报告。"], [332.417, "九份快照可以离线看。要说核过制造文件，就得拿出另外三份证据。"], [338.917, "想自己试一遍？下载公开仓库，用这两行命令，复算第六轮和八个案例。"], [345.0, "要实际画板，先启动嘉立创专业版，检查连接，再指定一个新目录。"], [352.083, "能自动重画的是这块双路样板。编码器公开的是局部测量，实物表现还得上机验证。"], [357.667, "下一次画板，我希望助手还记得，这一毫米，为什么要留给这一边。"]]
+const caption = byId('caption')
+function showCaption() {
+  const at = pendingTime === null ? v.currentTime : pendingTime
+  const cue = cues.find(c => c[0] > at + .001)
+  const value = (cue || cues[cues.length-1])[1]
+  if (caption.textContent !== value) caption.textContent = value
+}
+let selected = -1
+let pendingTime = null
+function failed() { byId('failure').hidden = false }
+function sync() {
+  showCaption()
+  let index = 0
+  const time = pendingTime === null ? v.currentTime : pendingTime
+  while (index+1 < parts.length && time + 0.001 >= parts[index+1][0]) index++
+  if (selected === index || !buttons.length) return
+  selected = index
+  buttons.forEach((b,i) => b.setAttribute('aria-current',String(i === index)))
+  const active = buttons[index].getBoundingClientRect()
+  const box = list.getBoundingClientRect()
+  if (active.top < box.top || active.bottom > box.bottom)
+    list.scrollTop += active.top - box.top - (box.height - active.height)/2
+}
+function seek(start) {
+  if (v.readyState && Number.isFinite(v.duration)) {
+    pendingTime = null
+    v.currentTime = Math.max(0,Math.min(v.duration,start))
+  } else {
+    pendingTime = start
+  }
+  sync()
+}
+const buttons = parts.map(([start,name]) => {
+  const b = document.createElement('button')
+  const t = document.createElement('span')
+  b.type = 'button'
+  t.textContent = clock(start)
+  b.append(t,document.createTextNode(name))
+  b.addEventListener('click', () => {
+    seek(start)
+    if (v.getBoundingClientRect().top < 0 || v.getBoundingClientRect().bottom > innerHeight) v.scrollIntoView({block:"center"})
+    v.play().catch(() => { if (v.error) failed() })
+  })
+  list.appendChild(b)
+  return b
+})
+byId('jump').addEventListener('click', () => buttons[3].click())
+function metadata() {
+  if (!Number.isFinite(v.duration)) return
+  byId('duration').textContent = clock(v.duration) + (v.videoHeight ? ' · ' + v.videoHeight + 'p' : '')
+  if (pendingTime !== null) seek(pendingTime)
+}
+function fromHash() {
+  const match = /^#t=(\d+(?:\.\d+)?)s?$/.exec(location.hash)
+  if (match) seek(Number(match[1]))
+}
+v.addEventListener('timeupdate',sync)
+v.addEventListener('seeked',sync)
+v.addEventListener('loadedmetadata',metadata)
+v.addEventListener('error',failed)
+window.addEventListener('hashchange',fromHash)
+if (v.error) failed()
+fromHash()
+metadata()
+sync()
+
+// examples/captured/{compact,near}/recheck.json, mil. Plot (Y,X) so J5 is on the left.
+// OUT_A mirrors IN_A about X=400. Coordinates beyond Y9 are identical in both layouts.
+const snapshots = {
+  compact: [[300,160],[300,340],[300,435],[304,439],[304,535]],
+  near:    [[300,160],[300,380],[300,455],[304,459],[304,535]]
+}
+function route(points) {
+  return [x => x, x => 800-x].map(f =>
+    'M' + points.map(([x,y]) => y + ' ' + f(x)).join(' L')
+  ).join(' ')
+}
+function lengthMM(points) {
+  return 0.0254 * points.slice(1).reduce((sum,[x,y],i) =>
+    sum + Math.hypot(x-points[i][0], y-points[i][1]), 0)
+}
+function compare(key) {
+  const coords = snapshots[key]
+  const y = coords[1][1]
+  const left = coords.slice(0,2)
+  const right = coords.slice(1)
+  const l = lengthMM(left).toFixed(3)
+  const r = lengthMM(right).toFixed(5)
+  byId('compare').dataset.state = key
+  for (const option of Object.keys(snapshots)) byId(option).setAttribute('aria-pressed',String(option === key))
+  byId('capacitors').setAttribute('transform','translate(' + y + ' 0)')
+  byId('leftTrace').setAttribute('d',route(left))
+  byId('rightTrace').setAttribute('d',route(right))
+  byId('leftLength').textContent = l
+  byId('rightLength').textContent = r
+  byId('layoutStatus').textContent = '电容 Y = ' + y + ' mil'
+  byId('layoutStatus').setAttribute('aria-label','电容 Y = ' + y + ' mil，接口至电容 ' + l + ' 毫米，电容至晶体 ' + r + ' 毫米。')
+}
+for (const key of Object.keys(snapshots)) byId(key).addEventListener('click',() => compare(key))
+compare('near')
+</script>
+</body>
+</html>
