@@ -1,0 +1,30 @@
+{
+  "style": true,
+  "trackMil": 14,
+  "edgeMil": 30,
+  "splitGapMil": 110,
+  "groups": [
+    {
+      "domain": "A",
+      "center": 410,
+      "port": "J5",
+      "crystal": "Y9",
+      "bias": "R7",
+      "caps": [
+        "C81",
+        "C82"
+      ]
+    },
+    {
+      "domain": "B",
+      "center": 1190,
+      "port": "J6",
+      "crystal": "Y10",
+      "bias": "R8",
+      "caps": [
+        "C83",
+        "C84"
+      ]
+    }
+  ]
+}

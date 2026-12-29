@@ -1,0 +1,449 @@
+{
+  "msg": "10 个元件 · 22 焊盘 · 6 网 · 16 条飞线",
+  "layout": {
+    "C81": {
+      "x": 417.68500000000023,
+      "y": -538.2204000000008,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "IN_A",
+          367.7,
+          -538.2
+        ],
+        [
+          "2",
+          "GND_A",
+          467.7,
+          -538.2
+        ]
+      ]
+    },
+    "C82": {
+      "x": 1084.0550000000005,
+      "y": -538.2204000000013,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "OUT_A",
+          1034.1,
+          -538.2
+        ],
+        [
+          "2",
+          "GND_A",
+          1134.1,
+          -538.2
+        ]
+      ]
+    },
+    "C83": {
+      "x": 1575.4250000000002,
+      "y": -538.2204000000017,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "IN_B",
+          1525.4,
+          -538.2
+        ],
+        [
+          "2",
+          "GND_B",
+          1625.4,
+          -538.2
+        ]
+      ]
+    },
+    "C84": {
+      "x": 2241.7949999999996,
+      "y": -538.2204000000011,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "OUT_B",
+          2191.8,
+          -538.2
+        ],
+        [
+          "2",
+          "GND_B",
+          2291.8,
+          -538.2
+        ]
+      ]
+    },
+    "J5": {
+      "x": 150.99999999999994,
+      "y": -413.5354000000011,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "IN_A",
+          51,
+          -413.5
+        ],
+        [
+          "2",
+          "GND_A",
+          151,
+          -413.5
+        ],
+        [
+          "3",
+          "OUT_A",
+          251,
+          -413.5
+        ]
+      ]
+    },
+    "J6": {
+      "x": 1308.7400000000007,
+      "y": -413.53540000000066,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "IN_B",
+          1208.7,
+          -413.5
+        ],
+        [
+          "2",
+          "GND_B",
+          1308.7,
+          -413.5
+        ],
+        [
+          "3",
+          "OUT_B",
+          1408.7,
+          -413.5
+        ]
+      ]
+    },
+    "R7": {
+      "x": 750.3699999999998,
+      "y": -248.85039999999975,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "IN_A",
+          600.4,
+          -248.9
+        ],
+        [
+          "2",
+          "OUT_A",
+          900.4,
+          -248.9
+        ]
+      ]
+    },
+    "R8": {
+      "x": 1908.1100000000004,
+      "y": -248.85039999999998,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "IN_B",
+          1758.1,
+          -248.9
+        ],
+        [
+          "2",
+          "OUT_B",
+          2058.1,
+          -248.9
+        ]
+      ]
+    },
+    "Y9": {
+      "x": 750.3699999999994,
+      "y": -413.53540000000095,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "IN_A",
+          654.4,
+          -413.5
+        ],
+        [
+          "2",
+          "OUT_A",
+          846.4,
+          -413.5
+        ]
+      ]
+    },
+    "Y10": {
+      "x": 1908.1100000000001,
+      "y": -413.53540000000066,
+      "angle": 0,
+      "fixed": false,
+      "pins": [
+        [
+          "1",
+          "IN_B",
+          1812.1,
+          -413.5
+        ],
+        [
+          "2",
+          "OUT_B",
+          2004.1,
+          -413.5
+        ]
+      ]
+    }
+  },
+  "count": 10,
+  "ratlines": 16,
+  "nets": {
+    "IN_A": [
+      "Y9.1",
+      "R7.1",
+      "C81.1",
+      "J5.1"
+    ],
+    "OUT_A": [
+      "Y9.2",
+      "R7.2",
+      "C82.1",
+      "J5.3"
+    ],
+    "GND_A": [
+      "C81.2",
+      "C82.2",
+      "J5.2"
+    ],
+    "IN_B": [
+      "Y10.1",
+      "R8.1",
+      "C83.1",
+      "J6.1"
+    ],
+    "OUT_B": [
+      "Y10.2",
+      "R8.2",
+      "C84.1",
+      "J6.3"
+    ],
+    "GND_B": [
+      "C83.2",
+      "C84.2",
+      "J6.2"
+    ]
+  },
+  "imported": true,
+  "groups": [
+    {
+      "domain": "A",
+      "center": 400,
+      "port": "J5",
+      "crystal": "Y9",
+      "bias": "R7",
+      "caps": [
+        "C81",
+        "C82"
+      ]
+    },
+    {
+      "domain": "B",
+      "center": 1200,
+      "port": "J6",
+      "crystal": "Y10",
+      "bias": "R8",
+      "caps": [
+        "C83",
+        "C84"
+      ]
+    }
+  ],
+  "layers": [
+    1,
+    2,
+    15,
+    16
+  ],
+  "stackup": {
+    "layers": [
+      {
+        "layerId": 3,
+        "layerName": "Top Silkscreen Layer",
+        "layerType": "TOP_SILK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1
+      },
+      {
+        "layerId": 7,
+        "layerName": "Top Paste Mask Layer",
+        "layerType": "TOP_PASTE_MASK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 2
+      },
+      {
+        "layerId": 5,
+        "layerName": "Top Solder Mask Layer",
+        "layerType": "TOP_SOLDER_MASK",
+        "kind": "other",
+        "material": "",
+        "thickness": 0.394,
+        "permittivity": 3.3,
+        "lossTangent": 0.02,
+        "isKeepIsland": true,
+        "zIndex": 3
+      },
+      {
+        "layerId": 1,
+        "layerName": "Top Layer",
+        "layerType": "TOP",
+        "kind": "copper",
+        "material": null,
+        "thickness": 1.379,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1000
+      },
+      {
+        "layerId": 361,
+        "layerName": "Dielectric1",
+        "layerType": "SUBSTRATE",
+        "kind": "dielectric",
+        "material": "FR4",
+        "thickness": 8.283,
+        "permittivity": 4.5,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1001
+      },
+      {
+        "layerId": 15,
+        "layerName": "Inner1",
+        "layerType": "SIGNAL",
+        "kind": "copper",
+        "material": "Cu",
+        "thickness": 0.598,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1002
+      },
+      {
+        "layerId": 362,
+        "layerName": "Dielectric2",
+        "layerType": "SUBSTRATE",
+        "kind": "dielectric",
+        "material": "FR4",
+        "thickness": 41.929,
+        "permittivity": 4.5,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1003
+      },
+      {
+        "layerId": 16,
+        "layerName": "Inner2",
+        "layerType": "SIGNAL",
+        "kind": "copper",
+        "material": "Cu",
+        "thickness": 0.598,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1004
+      },
+      {
+        "layerId": 363,
+        "layerName": "Dielectric3",
+        "layerType": "SUBSTRATE",
+        "kind": "dielectric",
+        "material": "FR4",
+        "thickness": 8.283,
+        "permittivity": 4.5,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1005
+      },
+      {
+        "layerId": 2,
+        "layerName": "Bottom Layer",
+        "layerType": "BOTTOM",
+        "kind": "copper",
+        "material": null,
+        "thickness": 1.3779999999999997,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 9000
+      },
+      {
+        "layerId": 6,
+        "layerName": "Bottom Solder Mask Layer",
+        "layerType": "BOT_SOLDER_MASK",
+        "kind": "other",
+        "material": "",
+        "thickness": 0.394,
+        "permittivity": 3.3,
+        "lossTangent": 0.02,
+        "isKeepIsland": true,
+        "zIndex": 10000
+      },
+      {
+        "layerId": 8,
+        "layerName": "Bottom Paste Mask Layer",
+        "layerType": "BOT_PASTE_MASK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 10001
+      },
+      {
+        "layerId": 4,
+        "layerName": "Bottom Silkscreen Layer",
+        "layerType": "BOT_SILK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 10002
+      }
+    ],
+    "totalThickness": 63.236,
+    "unit": "mil"
+  },
+  "error": null
+}
