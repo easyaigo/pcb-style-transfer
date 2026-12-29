@@ -2,25 +2,52 @@
 
 #嘉立创EDA AI生态热身赛
 
-AI Agent 赛道 · 嘉立创 EDA 专业版 CLI · TwinQuartz 四层双路无源晶体负载板
+AI Agent 赛道 · 嘉立创 EDA 专业版 CLI · TwinQuartz 实跑与 RevC 八个审板案例
+
+## AI 画完板之后，工程师还要看什么？
+
+让 AI 只按驱动网的走线总长选方案，它可能会淘汰多走了 0.10 mm 的分叉版。把串联电阻两侧的线段相加，分别量到两只管子的栅极，却发现两条路径都缩短了，长度差也从 2.62 mm 降到 0.17 mm。为此全板多用了两个过孔。工程师还得看回流、绕行和实测波形，才能决定是否采用这版。
 
 换一块板，位号变了，接口仍要固定，晶体负载电容还要看实际引脚，两个地也得分开。这个 Skill 把这些习惯写成可以检查的规则。Agent 读取角色和偏好，脚本调用嘉立创 CLI，在独立副本里布局、局部布线、铺铜、保存并重开复查。
 
-**[目标验收表](ACCEPTANCE.md)** · [Skill 入口](SKILL.md) · [实跑与参数](references/operation.md) · [习惯的来源与例外](references/preferences.md) · [演示章节与说明](docs/VIDEO.md)
+**[目标验收表](ACCEPTANCE.md)** · [演示章节与说明](docs/VIDEO.md) · [八例数据与审板依据](references/review_cases.md) · [Skill 入口](SKILL.md) · [实跑与参数](references/operation.md) · [习惯的来源与例外](references/preferences.md)
 
 ![同一原理图与板框的两次布局实测](docs/comparison.png)
 
 ## 先在本地跑一遍
 
-下载并解压仓库源码，或克隆本仓库。在包含 `SKILL.md` 的根目录打开终端。**离线测试只需 Python 3.8 或更新版本**，无需账号、额外 Python 包、模型密钥或 EDA 客户端。以下命令用 Linux 的 `python3`，Windows 可用 `py -3`。
+下载并解压仓库源码，在包含 `SKILL.md` 的根目录打开终端。也可用下面的 Git 命令获取源码。**离线测试只需 Python 3.8 或更新版本**，无需账号、额外 Python 包、模型密钥或 EDA 客户端。以下命令用 Linux 的 `python3`，Windows 可用 `py -3`。
+
+```bash
+git clone https://github.com/easypaper-top/pcb-style-transfer.git
+cd pcb-style-transfer
+```
 
 ```bash
 python3 -B scripts/check_examples.py
 python3 -B scripts/replay.py
+python3 -B scripts/review_cases.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-第一条应输出 `3/3 offline examples passed`。第二条复算三组真实的嘉立创历史快照，输出三行 PASS。第三条执行 22 项测试。非零退出码表示检查未完成或结果不符。
+预期依次看到 `3/3 offline examples passed`、三组嘉立创快照各一行 PASS、八条审板结果及复核建议、30 项测试全部通过。非零退出码表示检查未完成或结果不符。
+
+### 八个案例里，哪些数字容易误导决策？
+
+运行 `python3 -B scripts/review_cases.py --json` 可查看分支明细和差值。下表摘自[编码器模拟器 RevC 测量摘要](examples/review/measurements.json)，各例比较的版本和计算口径见[案例详解](references/review_cases.md)。
+
+|案例|单看一个数字容易漏掉什么|工程师再查什么|
+|---|---|---|
+|01 双栅极|第 2 路驱动网稍长，但改为分叉后六路中最大的两支长度差从 2.74 降至 0.17 mm|逐支量到栅极，检查源极回流和开关波形|
+|02 接口保护|只量到 U9.3 多了 1.22 mm，计入同网 U9.4 后最近保护脚从 15.60 缩至 12.83 mm|同时检查两个焊盘及静电泄放回路|
+|03 输入滤波|历史修正把标称容量从 0.3 加到 14.4 µF，工作偏压下的有效值仍未知|核对器件曲线和输入纹波|
+|04 降压反馈|全网缩短约 4.67 mm，上臂反而增长约 0.59 mm|分开量两臂，复核开关节点与取样回路|
+|05 晶体负载|过孔从 2 减到 0，晶体到电容却从 2.44 增至 4.01 mm|连同主控一起核对三端、负载和起振|
+|06 主控稳压|电容靠近芯片仍可能离目标脚很远，VCAP2 路径从 14.48 缩至 2.90 mm|按稳压脚找对应电容，复核回流和启动|
+|07 独立浮地|人为加铜桥后，两路各自内部仍连通，跨网检查才发现混接|逐路检查独立参考和公共回线，拦截故障副本|
+|08 安装孔|孔边到丝印包围盒从 −1.60 变为 2.84 mm，仍无法确认能拧紧螺钉|核对器件本体、垫片和工具空间|
+
+历史版已有 AI 辅助。八例用于复算工程测量摘要和说明人工审板判断，未做人与模型的对照试验。第 7 例只对制造文件的测试副本注入故障，输出“混网拦截”符合预期。仓库不含 RevC 原工程，命令不会改板或调用编辑器。`bench_verified` 为 `false`，表示尚无实物测试结论。可实际写板并从头复跑的是下文的 TwinQuartz。
 
 ### 三个可单独运行的决策案例
 

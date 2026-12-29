@@ -10,11 +10,23 @@
 |04　保存与复查|四层与网表保持，原生 ERC、DRC、飞线均零，重开几何一致。四层铜图、钻孔和飞针数据未发现混网|通过。重开 0 / 0 / 0，22 个镀通孔、6 网通过导出文件检查|[保存](examples/captured/compact/verify.json) · [重开](examples/captured/compact/recheck.json) · [导出数据复核代码](scripts/coppercheck.py)|
 |附加　故障恢复|错误被原生 DRC 捕获，删除临时线后重铺，恢复到试验前状态|通过。错线产生 1 组错误，清除后 0 组。只适用于本次测试线|[故障与恢复](examples/captured/compact/challenge.json) · [代码](scripts/challenge.js)|
 
+## 另验 RevC 八例的离线复算
+
+使用[局部测量摘要](examples/review/measurements.json)，从仓库根目录运行 `python3 -B scripts/review_cases.py --json`。预期 `cases` 长度为 8，`bench_verified` 为 `false`。详见[数据来源和逐例口径](references/review_cases.md)。本命令只检查复算逻辑，不会重绘 RevC、向工程注入故障或开展台架试验。
+
+|核查对象|随库数据的预期结果|
+|---|---|
+|双栅极、接口保护|六路最大支路长度差约 2.74 → 0.17 mm。最近保护脚由 U9.3 变为 U9.4|
+|输入滤波、降压反馈|标称容量 0.3 → 14.4 µF，有效值留空。上臂变长、下臂变短|
+|晶体负载、主控稳压|晶体网过孔清零，负载支路变长。两条 VCAP 路径均缩短|
+|独立浮地、安装孔|参考文件两路摘要未见异常，铜桥副本混网拦截。孔边与丝印包围盒的名义间隔由负转正|
+
 ## 评审复现清单
 
 1. 运行 `python3 -B scripts/check_examples.py`。预期 3/3，依次检查偏好开关、硬冲突回退、缺少重开记录待查。数据为合成候选。
 2. 运行 `python3 -B scripts/replay.py --json`。复算三组 2026 年 12 月 27 日留存的 CAD 快照。只验证记录，未连接编辑器。
-3. 按 [安装与运行步骤](README.md) 运行 CLI。每次创建新的独立副本。在 `data/challenge.json` 查 observed、removed、stable、restored，保存前测试错误必须已经撤销。再用 `scripts/validation.py` 对新输出复核，查看 `verified_gerber` 和 `probes`。
-4. 对照 [演示章节](docs/VIDEO.md)。样板需要外部驱动。电容负载匹配、实际起振、生产和跨模型兼容性均未作为已通过项目。
+3. 复算上表八例，再运行 `python3 -B -m unittest discover -s tests -v`。预期 30 项自动化测试通过，其中 8 项对应 RevC 案例。
+4. 按 [安装与运行步骤](README.md) 运行 CLI。每次创建新的独立副本。在 `data/challenge.json` 查 observed、removed、stable、restored，保存前测试错误必须已经撤销。再用 `scripts/validation.py` 对新输出复核，查看 `verified_gerber` 和 `probes`。
+5. 对照 [演示章节](docs/VIDEO.md)。样板需要外部驱动。电容负载匹配、实际起振、生产和跨模型兼容性均未作为已通过项目。
 
 [各次复跑的摘要和环境](docs/run-results.json)只保留与验收相关的数值，铜图验证须以新导出的文件重跑。工具使用两种栅格精度，不证明加工间距、绝缘等级或电磁兼容性。

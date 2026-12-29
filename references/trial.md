@@ -8,9 +8,10 @@
 | `python3 scripts/trial.py examples/01_choice.json` | 推荐 B | 106 mm，但两颗电容离晶振最远 2.5 mm，两根晶振网全在顶层，过孔为零 |
 | `python3 scripts/trial.py examples/02_reject.json` | 回退 | C 移动锁定的 J5，飞线从 1 增至 2，独立铜区混网 |
 | `python3 scripts/trial.py examples/03_review.json` | 待查 | D 缺少重开后的 DRC 结果 |
-| `python3 -B -m unittest discover -s tests -v` | 22 项通过 | 覆盖位号变化、偏好开关、规则冲突、字段缺漏、跨板条件、命令输出和真实运行快照 |
 
 终端退出码 0 仅表示成功完成评估，推荐、回退、待查都须读取具体判定。候选编号冲突、输入不合法等由命令行报错并返回 2。脚本只在本地读取 JSON，不连接客户端。所有候选、线长、飞线和重开记录均为合成输入。输出“回退”是处置建议，没有执行撤销、移动器件、布线、铺铜或保存。
+
+另行运行 `python3 -B -m unittest discover -s tests -v` 可检查全仓库 30 项自动化测试。除合成数据的位号变化、偏好开关、规则冲突等检查外，还覆盖 TwinQuartz 运行快照和 [RevC 八例](review_cases.md)的离线复算。
 
 ## 把习惯带到另一块板
 

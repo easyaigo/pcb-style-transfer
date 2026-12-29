@@ -1,6 +1,6 @@
 ---
 name: pcb-style-transfer
-description: 将个人画板习惯迁移到 PCB 布局、局部布线、分区铺铜和复查。适用于嘉立创 EDA 专业版 CLI 新建双路无源晶体负载板、录制流程、验证 Gerber 铜图、比较偏好开关，以及在其他板上离线评估用户提供的候选快照。
+description: 将个人画板习惯迁移到 PCB 布局、局部布线、分区铺铜和复查。适用于嘉立创 EDA 专业版 CLI 新建双路无源晶体负载板、录制流程、验证 Gerber 铜图、比较偏好开关、复算 RevC 八个审板案例，以及在其他板上离线评估用户提供的候选快照。
 ---
 
 # 个人风格绘制迁移
@@ -9,7 +9,13 @@ description: 将个人画板习惯迁移到 PCB 布局、局部布线、分区�
 
 ## 评审复现
 
-先看[四项目标验收表](ACCEPTANCE.md)。只要求自测或离线试用时运行 `python3 -B scripts/check_examples.py` 和 `python3 -B scripts/replay.py`。前者验证合成候选决策，后者核对三次嘉立创运行留下的快照。汇报时分清本次调用与历史证据，离线复核不产生新工程，也不重跑设计规则检查。
+先看[四项目标验收表](ACCEPTANCE.md)。只要求自测或离线试用时，依次运行 `python3 -B scripts/check_examples.py`、`python3 -B scripts/replay.py` 和 `python3 -B scripts/review_cases.py`。分别验证三组合成候选、三次 TwinQuartz 运行的快照和八个 RevC 审板案例。汇报时分清本次调用与历史证据，离线复核不产生新工程，也不重跑设计规则检查。
+
+## 人工审板八例
+
+用户询问自动布线与人工审板的区别时，先读[案例依据](references/review_cases.md)，用 `python3 -B scripts/review_cases.py --json` 查看各版本测量值。针对问题说明自动评分可能遗漏的对象、实算变化、代价和待验证风险。双栅极逐支相加串阻前后的线长，接口保护核对同网两脚，电源区分标称与有效容量并分开量反馈两臂。晶体负载检查三端，主控稳压按 VCAP 引脚核对。独立浮地既查内部连通也查混网，孔边丝印仅作机械预警。
+
+第 7 例预期拦截带铜桥的制造文件副本。不要将故障注入当作原板缺陷，不要把 `bench_verified: false` 的几何复算写成实物测试。仓库只提供 RevC 局部测量摘要，不含可据此重绘的工程。
 
 ## 嘉立创 CLI 实做
 
