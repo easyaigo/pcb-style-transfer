@@ -1,0 +1,17 @@
+{
+  "source": "synthetic",
+  "domains": {
+    "B12_1": {"pins": 5, "copper_groups": 1, "other_net_names": []},
+    "BGND_1": {"pins": 8, "copper_groups": 1, "other_net_names": []},
+    "B12_2": {"pins": 5, "copper_groups": 1, "other_net_names": []},
+    "BGND_2": {"pins": 8, "copper_groups": 1, "other_net_names": []},
+    "B12_3": {"pins": 5, "copper_groups": 1, "other_net_names": []},
+    "BGND_3": {"pins": 8, "copper_groups": 1, "other_net_names": []},
+    "B12_4": {"pins": 5, "copper_groups": 1, "other_net_names": []},
+    "BGND_4": {"pins": 8, "copper_groups": 1, "other_net_names": []},
+    "B12_5": {"pins": 5, "copper_groups": 1, "other_net_names": []},
+    "BGND_5": {"pins": 8, "copper_groups": 1, "other_net_names": []},
+    "B12_6": {"pins": 5, "copper_groups": 1, "other_net_names": []},
+    "BGND_6": {"pins": 8, "copper_groups": 1, "other_net_names": []}
+  }
+}

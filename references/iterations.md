@@ -65,3 +65,12 @@ python3 -B scripts/load_compare.py examples/captured/compact runs/near/data
 python3 -B scripts/gate_review.py --vias 2 --detour 1.2 --spread 0.2
 python3 -B scripts/gate_review.py --vias 1 --detour 1.2 --spread 0.2
 ```
+
+## 08 逐路检查六组供电与浮地并拦截跨网铜桥
+
+合成样例每个 B12 有 5 脚、每个 BGND 有 8 脚，各自只有一个连通组。首条检查 12 网，第二条在内存加入两个地网的互相接触，应退出 1。缺项退出 2。实际摘要若含 GND，再用 --common-pins 指定从独立网表查到的脚数。此命令不直接解析 Gerber。
+
+```bash
+python3 -B scripts/domain_review.py examples/domains/six.json
+python3 -B scripts/domain_review.py examples/domains/six.json --demo-bridge
+```

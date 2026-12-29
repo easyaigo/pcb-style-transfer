@@ -19,6 +19,8 @@ description: 将个人画板习惯迁移到 PCB 布局、局部布线、分区�
 
 第 7 例预期拦截带铜桥的制造文件副本。不要将故障注入当作原板缺陷，不要把 `bench_verified: false` 的几何复算写成实物测试。仓库只提供 RevC 局部测量摘要，不含可据此重绘的工程。
 
+如有相同六路结构的连通摘要，用 `python3 -B scripts/domain_review.py 文件名 --json` 核对 12 网。另含 GND 时用 `--common-pins` 指定独立网表上的公共地脚数。区分缺项与混网，逐条报告异常，不把这组脚数推广到其他板型。
+
 ## 嘉立创 CLI 实做
 
 若要缩短电容至晶体这一段，比较默认配置与 `references/near.json`。运行 `python3 -B scripts/load_compare.py` 分别报告四个网的总长和每条局部支路长度。调整间距后仍要核对丝印、器件本体空间和实物起振。
