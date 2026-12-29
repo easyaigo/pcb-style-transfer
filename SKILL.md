@@ -42,6 +42,10 @@ python3 -B scripts/compare.py runs/wide runs/compact
 3. 两组地分别在四层建立铜区，重铺后核对飞线、铜区、锁位、布线、层叠和 DRC。保存后关闭自建会话并另开复验。比较重开前后几何与网络，导出 Gerber，检查四层铜图、飞针和钻孔。
 4. 仅当返回码为 0 且生成 summary.json、data/copper.json 时报告完整通过。仅复查已有输出时运行 `python3 -B scripts/validation.py 运行目录`，它只复算该次保存的证据，不会刷新编辑器状态。缺项写明待查。
 
+## 生成可复核的板图报告
+
+用户需要走线或复查清单时，运行 `python3 -B scripts/board_report.py --run 实际运行目录 --out 新报告.html`。目录须含原工程副本、保存和重开证据、制造文件及摘要。若只有阶段快照，改用 `--snapshot 快照目录`，明确说明没有复算 Gerber。两种模式均不会操作编辑器，遇到输入冲突或已有同名报告即停止。
+
 ## 其他工程
 
 仅比较试布时可保留部分飞线。问到交付或出板时给 `scripts/trial.py` 加 `--release`，检查候选与重开各自的飞线计数。拒绝和缺证据的结果都不得作为通过。

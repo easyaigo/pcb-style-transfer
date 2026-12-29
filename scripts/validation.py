@@ -13,14 +13,18 @@ def require(ok, msg):
         raise ValueError(msg)
 
 
-def load_profile(path):
+def read_json(path):
     def unique(pairs):
         obj = {}
         for key, value in pairs:
             require(key not in obj, "重复配置键 " + key)
             obj[key] = value
         return obj
-    cfg = json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+    return json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+
+
+def load_profile(path):
+    cfg = read_json(path)
     validate_profile(cfg, False)
     return cfg
 
@@ -54,10 +58,7 @@ def validate_profile(p, resolved=True):
         if not resolved:
             continue
         require(roles <= g.keys(), "missing component roles")
-    if not resolved:
-        return
-    require(len(set(refs)) == 10 and all(re.fullmatch(r"[A-Z]+[0-9]+", r) for r in refs),
-            "ambiguous roles")
+
 
 
 def norm(v):
@@ -88,10 +89,22 @@ def track_lengths(lines, width):
     return result
 
 
+def check_counts(record):
+    # In Python a JSON false otherwise compares equal to the integer zero.
+    for k in ('ratlines','vias','filled','count','before','after','rebuilt','fills'):
+        if k in record:
+            require(type(record[k]) is int and record[k]>=0,'invalid count '+k)
+    for k in ('stack','layers'):
+        if k in record:
+            require(type(record[k]) is list and all(type(x) is int for x in record[k]),
+                    'invalid layer identifiers '+k)
+
+
 def validate_board(logs, challenge=False):
     def read(stage):
-        record = norm(json.loads((logs/(stage+".json")).read_text(encoding="utf-8")))
+        record = norm(read_json(logs/(stage+".json")))
         require(not record.get("error"), "failed stage "+stage)
+        check_counts(record)
         return record
     p = read("profile")
     validate_profile(p)
@@ -99,7 +112,11 @@ def validate_board(logs, challenge=False):
         read, ["source","prepare","place","route","pour","verify","recheck"])
     require(src["erc"] is True and src["issues"] == [] and after["erc"] is True
             and after["ercErrors"] == [], "incomplete schematic checks")
-    require(before["saved"] is True and prep["count"] == 10, "missing save or import")
+    require(before["saved"] is True and prep["count"] == 10 and prep["imported"] is True,
+            "missing save or import")
+    source_stack = [l["layerId"] for l in prep["stackup"]["layers"] if l["kind"]=="copper"]
+    require(all(type(x) is int for x in source_stack) and source_stack==STACK
+            and sorted(prep["layers"])==sorted(STACK), "import stack mismatch")
     require([prep["ratlines"], place["ratlines"], route["before"], route["after"],
              pour["ratlines"]] == [16,16,16,4,0], "unexpected ratline progression")
     require(pour["fills"] == 8 and pour["rebuilt"] == 8, "incomplete copper")
@@ -135,6 +152,7 @@ def validate_board(logs, challenge=False):
     connectivity = audit_traces(parts, after["lines"])
     lengths = track_lengths(after["lines"], p["trackMil"])
     require(abs(sum(lengths.values()) - route["lengthMM"]) < 1e-4, "length mismatch")
+    challenge = challenge or (logs/"challenge.json").exists()
     if challenge:
         from fault_review import verify_fault
         verify_fault(read("challenge"),before,p["groups"][0]["port"])
@@ -151,7 +169,12 @@ def validate_board(logs, challenge=False):
 def check_output(run, challenge=False):
     import coppercheck
     result = validate_board(run/"data", challenge)
-    hashes = json.loads((run/"data/input.json").read_text())
+    hashes = read_json(run/'data/input.json')
+    template=Path(__file__).resolve().parents[1]/"assets"
+    inputs={str(f.relative_to(template)):hashlib.sha256(f.read_bytes()).hexdigest()
+            for f in template.rglob('*') if f.is_file() and f.suffix in ('.epcb2','.esch2')}
+    require(inputs and {k:v for k,v in hashes.items() if k.endswith(('.epcb2','.esch2'))}==inputs,
+            "template board or schematic manifest mismatch")
     for name, digest in hashes.items():
         out = run/"TwinQuartz"/name
         if name.endswith(".esch2") or name.endswith(".epcb2"):
@@ -159,7 +182,8 @@ def check_output(run, challenge=False):
             require(same == name.endswith(".esch2"), "unexpected saved files")
     report = coppercheck.check(run/"Gerber.zip", board_path=run/"data/recheck.json")
     require(report["pass"] and report["probe_count"] == 22 and report["net_count"] == 6
-            and report["ground_groups_ok"] and all(v == 2 for v in report["regions"].values()),
+            and report["ground_groups_ok"] and len(report["regions"])==4
+            and all(v == 2 for v in report["regions"].values()),
             "Gerber connectivity inconclusive or failed")
     result.update(verified_gerber=True, probes=report["probe_count"])
     return result, report

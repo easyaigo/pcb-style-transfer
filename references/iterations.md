@@ -83,3 +83,12 @@ python3 -B scripts/domain_review.py examples/domains/six.json --demo-bridge
 python3 -B scripts/trial.py examples/04_partial.json
 python3 -B scripts/trial.py examples/04_partial.json --release
 ```
+
+## 10 生成可追溯的本地审板报告并拒绝矛盾证据
+
+第一条只读随库快照，输出含 9 份证据的报告。第二条需先完成第六轮实跑，另核对制造文件和原先的保存摘要，共 12 份输入。遇到导入失败、叠层不符、把布尔值当计数、DRC 原始数值与文字矛盾或同名报告时停止。再次运行请用新的输出名。
+
+```bash
+python3 -B scripts/board_report.py --snapshot examples/captured/near --out runs/snapshot.html
+python3 -B scripts/board_report.py --run runs/near --out runs/verified.html
+```

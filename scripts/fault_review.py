@@ -1,9 +1,11 @@
 """Check the exact intended TwinQuartz fault, not just the presence of DRC errors."""
 import argparse,json
 from pathlib import Path
-from validation import norm,require
+from validation import norm,require,check_counts
 
 def verify_fault(test,before,port):
+    check_counts(before)
+    check_counts(test['restored'])
     require(test['expectedPair']==['IN_A','GND_A'],'wrong fault pair')
     seen=test['observed']
     require(seen['drc'] is False and seen['issues'] and test['removed'] is True
@@ -14,12 +16,17 @@ def verify_fault(test,before,port):
         for kind in group['list']:
             require(bool(kind['list']),'empty DRC issue')
             for item in kind['list']:
+                raw=item['explanation']['errData']
+                require(type(raw['minDistance']) in (float,int) and raw['minDistance']==0
+                        and all(type(v) is int for v in raw['layerIds']) and 1 in raw['layerIds'],
+                        '原始间距或层号异常')
                 objects={item[k]['typeName']:item[k]['suffix'] for k in ('obj1','obj2')}
                 pad=objects.get('TH Pad',objects.get('Hole'))
                 require(item['errorType']=='Clearance Error' and item['layer']=='Top Layer'
                         and objects.get('Track','').startswith('(IN_A): ')
                         and pad=='(GND_A): '+port+'_2'
-                        and item['explanation']['param']['minDistance']=='0mil',
+                        and item['explanation']['param']['minDistance']=='0mil'
+                        and all(raw[o+'Suffix']==item[o]['suffix'] for o in ('obj1','obj2')),
                         '目标不符 · 需要 IN_A 到 GND_A 的 '+port+'.2 顶层零间距错误')
                 count+=int('TH Pad' in objects)
     require(count>0,'missing target pad')

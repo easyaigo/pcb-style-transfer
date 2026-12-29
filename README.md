@@ -10,6 +10,8 @@ AI Agent 赛道 · 嘉立创 EDA 专业版 CLI · TwinQuartz 实跑与 RevC 八�
 
 从 00:20 看嘉立创 CLI 原速画板，00:56 看错接与恢复，02:07 进入 RevC 八个审板案例。[直接打开 MP4](https://easypaper-top.github.io/pcb-style-transfer/demo.mp4) · [下载字幕](https://easypaper-top.github.io/pcb-style-transfer/demo.srt)
 
+**[十轮改进视频与对应 Git 提交](https://easypaper-top.github.io/pcb-style-transfer/rounds/)** · [第六轮实机画板](https://easypaper-top.github.io/pcb-style-transfer/rounds/#live) · [十项复现命令](references/iterations.md)
+
 让 AI 只按驱动网的走线总长选方案，它可能会淘汰多走了 0.10 mm 的分叉版。把串联电阻两侧的线段相加，分别量到两只管子的栅极，却发现两条路径都缩短了，长度差也从 2.62 mm 降到 0.17 mm。为此全板多用了两个过孔。工程师还得看回流、绕行和实测波形，才能决定是否采用这版。
 
 换一块板，位号变了，接口仍要固定，晶体负载电容还要看实际引脚，两个地也得分开。这个 Skill 把这些习惯写成可以检查的规则。Agent 读取角色和偏好，脚本调用嘉立创 CLI，在独立副本里布局、局部布线、铺铜、保存并重开复查。
@@ -36,7 +38,7 @@ python3 -B scripts/review_cases.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-预期依次看到 `3/3 offline examples passed`、三组嘉立创快照各一行 PASS、八条审板结果及复核建议、75 项测试全部通过。非零退出码表示检查未完成或结果不符。
+预期依次看到 `3/3 offline examples passed`、三组嘉立创快照各一行 PASS、八条审板结果及复核建议、83 项测试全部通过。非零退出码表示检查未完成或结果不符。
 
 ### 八个案例里，哪些数字容易误导决策？
 
@@ -67,15 +69,31 @@ python3 -B -m unittest discover -s tests -v
 
 这些命令不会修改 PCB。回退是评估建议。真实写板时如何撤销错误见下方故障试验。[候选数据格式与位号迁移](references/trial.md)
 
-### 三组真实工程数据也能离线复核
+### 四组真实工程数据都能离线复核
 
-[随库快照](examples/captured)取自 2026 年 12 月 27 日三次独立操作，保留坐标、线路、铺铜、原生检查结果和故障现场数据。验证器会从线段重算长度，核对层、锁位、铜区以及重开前后的一致性。此步骤不调用编辑器，不重新执行原生 ERC、DRC 或 Gerber 检查。
+[随库快照](examples/captured)取自 2026 年 12 月 27 日三次独立操作和 12 月 29 日的电容位置试验，保留坐标、线路、铺铜、原生检查结果和故障现场数据。验证器会从线段重算长度，核对层、锁位、铜区以及重开前后的一致性。此步骤不调用编辑器，不重新执行原生 ERC、DRC 或 Gerber 检查。
 
 |样板|命令|预期结果|
 |---|---|---|
 |宽松布局|`python3 -B scripts/replay.py wide`|36 段，70.97602 mm，重开后 ERC、DRC、飞线为 0|
 |个人偏好与故障恢复|`python3 -B scripts/replay.py compact`|28 段，63.40088 mm，`detected_and_removed`|
 |调整参数|`python3 -B scripts/replay.py custom`|14 mil 线宽，110 mil 分区间隔，28 段，63.40088 mm|
+|电容靠近晶体| `python3 -B scripts/load_compare.py` |四条电容支路各缩短 1.016 mm，四网总长不变|
+
+### 从工程快照生成审板报告
+
+```bash
+python3 -B scripts/board_report.py --snapshot examples/captured/near --out runs/near-snapshot.html
+```
+
+报告包括按焊盘重绘的顶层走线、四个网的长度、每层两区间隔、撤回检查和输入文件指纹。输出使用新文件名，原有报告不会覆盖。若要核对制造文件，请在配置好下文的专业版和 Python 环境后运行两条命令。
+
+```bash
+python3 -B scripts/record_live.py --out runs/near --profile references/near.json --challenge
+python3 -B scripts/board_report.py --run runs/near --out runs/near-checked.html
+```
+
+`--run` 会读取本次保存证据，重算 Gerber、钻孔及飞针数据。两种方式都只验证数字文件，不表示起振或量产性能已经过实测。
 
 ## 安装 Skill 与真实写板
 
