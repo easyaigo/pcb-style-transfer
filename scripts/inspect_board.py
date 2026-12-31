@@ -31,7 +31,7 @@ def erc_findings(d):
         for issue in page['issues']:
             key = json.dumps(issue, sort_keys=True, ensure_ascii=False)
             parts = issue.get('primitives', [])
-            if not parts or not all(p.get('sheet') and p.get('primitiveId') for p in parts):
+            if not parts or not all(p and p.get('sheet') and p.get('primitiveId') for p in parts):
                 key = (n, key)
             seen[key] = issue
     return list(seen.values())

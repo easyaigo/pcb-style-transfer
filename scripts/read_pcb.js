@@ -29,7 +29,21 @@ if (choices.length !== 1) {
 const erc = [];
 for (const page of await eda.dmt_Schematic.getAllSchematicPagesInfo()) {
   await activate(page);
-  erc.push({name: page.name || page.title, ...await checks(eda.sch_Drc)});
+  const response = await checks(eda.sch_Drc);
+  const ids = new Set(response.issues.flatMap(m => (m.primitives || []).map(o => o.primitiveId)));
+  const items = [];
+  if (ids.size) {
+    for (const c of await eda.sch_PrimitiveComponent.getAll()) {
+      const primitiveId = c.getState_PrimitiveId();
+      if (!ids.has(primitiveId)) continue;
+      const item = {primitiveId};
+      for (const k of ['Designator', 'ManufacturerId', 'SupplierId']) {
+        if (typeof c['getState_' + k] === 'function') item[k] = c['getState_' + k]();
+      }
+      items.push(item);
+    }
+  }
+  erc.push({name: page.name || page.title, uuid: page.uuid, items, ...response});
 }
 await activate(choices[0]);
 const layout = Object.create(null), warnings = new Set();

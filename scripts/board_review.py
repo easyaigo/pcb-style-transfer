@@ -8,18 +8,42 @@ from floating_review import floating_review
 from pin_review import Board, pin_cards, signal_review, describe
 
 
+def erc_evidence(d, issue):
+    messages, names = [], []
+    for p in issue.get('primitives') or []:
+        if not p:
+            continue
+        name = str(p.get('name') or '').split('(')[0]
+        pages = [page for page in d['erc'] if p.get('sheet') and page.get('uuid') == p['sheet']]
+        found = [(page.get('name'), c) for page in pages for c in page.get('items', [])
+                 if p.get('primitiveId') and c.get('primitiveId') == p['primitiveId']]
+        c = None
+        if len(found) == 1:
+            page, c = found[0]
+            name = c.get('Designator') or name
+            messages.append('原理图「%s」页 %s，%s / %s。' %
+                            (page, name, c.get('ManufacturerId') or '待核', c.get('SupplierId') or '待核'))
+        if name:
+            names.append(str(name))
+        pcb = d['layout'].get(name)
+        if pcb:
+            messages.append('同位号 PCB 侧 %s / %s。' %
+                            (pcb.get('ManufacturerId') or '待核', pcb.get('SupplierId') or '待核'))
+            keys = ('ManufacturerId', 'SupplierId')
+            if c and all(c.get(k) and pcb.get(k) for k in keys):
+                messages.append('两侧型号与编号一致，仍需复核规则。' if all(c[k] == pcb[k] for k in keys)
+                                else '两侧显示值不同，请先核实替代料和同步状态。')
+    return names, ''.join(messages) or '请在副本中定位原始提示。'
+
+
 def build_review(d, erc):
     review = mounting(d)
     review['native'] = {'erc': erc, 'drc': d['issues'], 'ratlines': d['ratlines']}
     for issue in erc:
-        names = [p.get('name', '').split('(')[0] for p in issue.get('primitives', [])]
-        matched = [(n, d['layout'][n]) for n in names if n in d['layout']]
-        parts = '，'.join('%s %s %s' % (n, c.get('ManufacturerId', ''), c.get('SupplierId', ''))
-                          for n, c in matched)
+        names, evidence = erc_evidence(d, issue)
         review['cards'].append(dict(level='原生 ERC',
             title=' '.join([str(issue.get('rule', '未分类')), *names]),
-            proof='原理图返回 %s。' % issue.get('type', '未知类型') +
-                  ('按位号查到 PCB 侧 ' + parts + '。' if parts else '器件需在原理图中定位。'),
+            proof='原理图返回 %s。' % issue.get('type', '未知类型') + evidence,
             trap='把跨页重复提示算成多处故障，或者因为 PCB DRC 通过就忽略原理图。',
             action='在副本中定位该规则，核原理图器件属性、封装、采购编号与实装清单。仅凭规则代码不能断言选错料或接反。'))
     b = Board(d)
