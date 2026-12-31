@@ -60,6 +60,8 @@ class Inspection(Run):
         if self.source.suffix.lower() != '.eprj2' or not self.source.is_file():
             raise ValueError('仅接受本机单文件 .eprj2，不读取在线工程或拆分文件夹')
         self.key = args.pcb
+        self.comparison = getattr(args, 'compare', None)
+        self.label = getattr(args, 'label', '对照版')
         self.path = Path(args.out).expanduser().resolve()
         if HERE.parent in self.path.parents or Path(args.out).expanduser().is_symlink():
             raise ValueError('请在 Skill 和代码仓库外新建私有输出目录')
@@ -95,7 +97,7 @@ class Inspection(Run):
             summary = counts(d)
             save(self.path / 'board.json', d)
             save(self.path / 'summary.json', summary)
-            publish_local(self.path, d, erc_findings(d))
+            publish_local(self.path, d, erc_findings(d), self.comparison, self.label)
             record['complete'] = True
         finally:
             try:
@@ -116,6 +118,8 @@ def main():
     parser.add_argument('--source', required=True, help='已保存的本机 .eprj2')
     parser.add_argument('--out', required=True, help='尚不存在的私有结果目录')
     parser.add_argument('--pcb', help='多 PCB 时指定唯一板名或 UUID')
+    parser.add_argument('--compare', help='可选，同一引脚网络的另一版 board.json')
+    parser.add_argument('--label', default='对照版', help='对照快照的来源名称')
     parser.add_argument('--cli', default=os.getenv('LCEDA_CLI', 'lceda-pro'))
     try:
         Inspection(parser.parse_args()).audit()
