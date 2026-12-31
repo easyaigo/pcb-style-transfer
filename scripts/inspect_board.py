@@ -9,6 +9,7 @@ import shutil
 import sys
 import time
 
+from board_review import publish_local
 from run import HERE, Run, save, sha
 
 
@@ -94,6 +95,7 @@ class Inspection(Run):
             summary = counts(d)
             save(self.path / 'board.json', d)
             save(self.path / 'summary.json', summary)
+            publish_local(self.path, d, erc_findings(d))
             record['complete'] = True
         finally:
             try:

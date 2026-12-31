@@ -1,0 +1,31 @@
+"""Offline review of an isolated inspect_board snapshot."""
+from mount_review import mounting
+from run import save
+
+
+def build_review(d, erc):
+    review = mounting(d)
+    review['native'] = {'erc': erc, 'drc': d['issues'], 'ratlines': d['ratlines']}
+    for issue in erc:
+        names = [p.get('name', '').split('(')[0] for p in issue.get('primitives', [])]
+        matched = [(n, d['layout'][n]) for n in names if n in d['layout']]
+        parts = '，'.join('%s %s %s' % (n, c.get('ManufacturerId', ''), c.get('SupplierId', ''))
+                          for n, c in matched)
+        review['cards'].append(dict(level='原生 ERC',
+            title=' '.join([str(issue.get('rule', '未分类')), *names]),
+            proof='原理图返回 %s。' % issue.get('type', '未知类型') +
+                  ('按位号查到 PCB 侧 ' + parts + '。' if parts else '器件需在原理图中定位。'),
+            trap='把跨页重复提示算成多处故障，或者因为 PCB DRC 通过就忽略原理图。',
+            action='在副本中定位该规则，核原理图器件属性、封装、采购编号与实装清单。仅凭规则代码不能断言选错料或接反。'))
+    return review
+
+
+def publish_local(path, d, erc):
+    review = build_review(d, erc)
+    save(path / 'review.json', review)
+    for card in review['cards']:
+        print('【%s】%s' % (card['level'], card['title']))
+        print(card['proof'])
+        print('AI 若只看单项　' + card['trap'])
+        print('工程师下一步　' + card['action'])
+    print('结果只用于复查。没有命中不代表无冲突，详见', path / 'review.json')
