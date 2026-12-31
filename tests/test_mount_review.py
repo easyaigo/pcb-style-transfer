@@ -44,3 +44,25 @@ class MountTests(unittest.TestCase):
         self.h.update(Metallization=False, Hole=['SLOT', 100, 200])
         self.assertEqual(mounting(self.d)['other_holes'], 1)
         self.assertFalse(mounting(self.d)['cards'])
+
+    def test_same_hole_and_group_translation(self):
+        from copy import deepcopy
+        from placement_delta import hole_change
+        self.c.update(X=150, Y=0, Rotation=0)
+        self.d['layout']['U42'] = dict(X=0, Y=40, Layer=1, Rotation=0, pins=[])
+        other = deepcopy(self.d)
+        c = other['layout']['PS8']
+        c.pop('ManufacturerId')
+        for item in [c, other['layout']['U42']] + c['pins']:
+            item['Y'] -= 200
+        card = mounting(self.d)['cards'][0]
+        m = hole_change(self.d, other, card)
+        self.assertAlmostEqual(m['other'] - m['current'], 5.08)
+        self.assertLess(m['current'], 0)
+        self.assertGreater(m['other'], 0)
+        self.assertEqual(m['companions'], ['U42'])
+        c['ManufacturerId'] = 'another part'
+        self.assertIsNone(hole_change(self.d, other, card))
+        c.pop('ManufacturerId')
+        other['pads'][0]['X'] += 10
+        self.assertIsNone(hole_change(self.d, other, card))

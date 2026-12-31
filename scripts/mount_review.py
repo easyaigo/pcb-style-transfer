@@ -5,7 +5,7 @@ MM = 0.0254
 YLP = 'https://www.ylptec.com/data/upload/image/20261104/1793796163513825.pdf#page=4'
 
 
-def module_projection(c, h):
+def module_frame(c, h):
     # YLPTEC B0312S-1WR3, A2.1 p4. Only the strip *between* the end pins.
     # The longitudinal offset of pin 1 is not dimensioned. No symmetry assumption.
     if (c.get('SupplierId') != 'C22751367' or c.get('ManufacturerId') != 'B0312S-1WR3'
@@ -26,8 +26,15 @@ def module_projection(c, h):
         x, y = project(p)
         if abs(y) > 0.02 or abs(x - (int(i)-1)*2.54) > 0.02 or p['Layer'] != 12:
             return
-    x, y = project(h)
-    if 0 <= x <= length*MM and -.7 <= y <= 5.3:
+    return project(h)
+
+
+def module_projection(c, h):
+    coord = module_frame(c, h)
+    if coord is None:
+        return
+    x, y = coord
+    if 0 <= x <= 7.62 and -.7 <= y <= 5.3:
         return x, y
 
 

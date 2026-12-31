@@ -66,6 +66,17 @@ def comparison(c):
     result = table(h, [('显式铜线段合计 / mm', distance(a['lines_mm']), distance(z['lines_mm']),
                         '%+.2f' % (z['lines_mm']-a['lines_mm'])),
                        ('过孔 / 个', a['vias'], z['vias'], '%+d' % (z['vias']-a['vias']))])
+    for h in c.get('holes', []):
+        result += '<h3>' + e(h['ref']) + ' · 同一非金属化圆孔</h3>'
+        result += table(['针排法向 / mm', '本次原板', c['label']],
+                        [('壳体标称远边到裸孔近边', distance(h['current']), distance(h['other']))])
+        result += ('<p>负值为投影重叠，正值为该方向的裸孔间隙。对照版模块位移 X %+.2f、Y %+.2f mm。' %
+                   (h['dx_mm'], h['dy_mm']))
+        if h['companions']:
+            result += '同位移且朝向未变的器件有 ' + e('、'.join(h['companions'])) + '。'
+        if h['same_sku_assumption']:
+            result += '旧快照缺厂商型号，按相同采购编号、针排和装配面假设同一外壳。'
+        result += '尚未计入螺帽、垫圈、装配公差或工具空间。</p>'
     rows = sorted(c['distances'], key=lambda m: m['other']-m['current'])
     if rows:
         choices = [rows[0], rows[-1]] if len(rows) > 1 else rows
