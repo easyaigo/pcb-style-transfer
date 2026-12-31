@@ -60,6 +60,7 @@ class Inspection(Run):
         if self.source.suffix.lower() != '.eprj2' or not self.source.is_file():
             raise ValueError('仅接受本机单文件 .eprj2，不读取在线工程或拆分文件夹')
         self.key = args.pcb
+        self.grid = getattr(args, 'grid_4mil', False)
         self.comparison = getattr(args, 'compare', None)
         self.label = getattr(args, 'label', '对照版')
         self.path = Path(args.out).expanduser().resolve()
@@ -98,7 +99,7 @@ class Inspection(Run):
             save(self.path / 'board.json', d)
             save(self.path / 'summary.json', summary)
             publish_local(self.path, d, erc_findings(d), summary, self.source.stem,
-                          self.comparison, self.label)
+                          self.comparison, self.label, self.grid)
             record['complete'] = True
         finally:
             try:
@@ -119,6 +120,7 @@ def main():
     parser.add_argument('--source', required=True, help='已保存的本机 .eprj2')
     parser.add_argument('--out', required=True, help='尚不存在的私有结果目录')
     parser.add_argument('--pcb', help='多 PCB 时指定唯一板名或 UUID')
+    parser.add_argument('--grid-4mil', action='store_true', help='仅对确认使用 4 mil 网格的板补偿真实焊盘内的端点偏差')
     parser.add_argument('--compare', help='可选，同一引脚网络的另一版 board.json')
     parser.add_argument('--label', default='对照版', help='对照快照的来源名称')
     parser.add_argument('--cli', default=os.getenv('LCEDA_CLI', 'lceda-pro'))

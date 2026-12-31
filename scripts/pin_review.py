@@ -10,7 +10,14 @@ ESD = 'https://www.st.com/resource/en/datasheet/usblc6-2.pdf'
 
 
 class Board:
-    def __init__(self, snapshot):
+    def __init__(self, snapshot, grid=False):
+        self.grid = grid
+        if grid:
+            lines = snapshot['lines']
+            if not lines or any(abs((line[i]-lines[0][i % 2 + 2])/4 -
+                                    round((line[i]-lines[0][i % 2 + 2])/4)) > 1e-6
+                                for line in lines for i in range(2, 6)):
+                raise ValueError('非空线段的端点未对齐同一 4 mil 网格，不能进行网格补偿')
         self.d = snapshot
         self.parts = snapshot['layout']
         self.routes = Routes(snapshot)
@@ -44,7 +51,7 @@ class Board:
                       and self.parts[k.rsplit('.', 1)[0]].get('AddIntoBom') is True)
 
     def measure(self, a, b):
-        return dict(src=a, dst=b, **self.routes.path(a, b))
+        return dict(src=a, dst=b, **self.routes.path(a, b, grid=self.grid))
 
     def only(self, alias, family):
         hits = self.targets(alias, family)
@@ -53,6 +60,8 @@ class Board:
 
 def describe(row):
     ends = row['src'] + ' → ' + row['dst']
+    if row.get('mode') == 'grid_terminal':
+        ends += '（含端点补偿 %.3f mm）' % row['added_mm']
     if row['path_mm'] is not None:
         return '%s 直距 %.2f，走线 %.2f mm，%d 孔' % (
             ends, row['direct_mm'], row['path_mm'], row['vias'])

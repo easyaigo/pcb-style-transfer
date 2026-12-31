@@ -170,6 +170,8 @@ def render(d, r, stats, name):
     if d['issues'] or d['ratlines'] or not d['passed']:
         out.append('<p class="alert">先处理 PCB 原生检查与飞线，再判断布局取舍。</p><pre>' +
                    e(json.dumps(d['issues'], ensure_ascii=False, indent=2)) + '</pre>')
+    if r.get('grid_4mil'):
+        out.append('<p>4 mil 网格模式。仅在常规路径缺失时补偿被测两端，限真实焊盘内的唯一最近点，每端最多 3 mil。支路合计包含补偿。逐端偏差见 review.json。</p>')
     for warning in d['warnings']:
         out.append('<p class="alert">' + e(warning) + '</p>')
     out.append('<p>优先核实装配和原生提示。布局建议用于安排下一步检查。图和测量值来自板上数据。AI 栏描述只追求一个指标时可能发生的误判。</p><div class="grid">')
@@ -189,9 +191,10 @@ def render(d, r, stats, name):
     out.append('<section id="paths"><h2>两端网络 · %d / %d 对量到显式路径</h2>' %
                (signals['measured'], len(rows)))
     out.append('<p>按走线长于直距的差额排序。空值表示证据不足，不能推断断路。</p>')
-    out.append(table(['网络', '焊盘', '直距 / mm', '走线 / mm', '换层过孔'],
+    out.append(table(['网络', '焊盘', '直距 / mm', '走线 / mm', '换层过孔', '网格补偿 / mm'],
                      [(m['net'], m['src']+' → '+m['dst'], distance(m['direct_mm']),
-                       distance(m['path_mm']), '待核' if m['vias'] is None else m['vias']) for m in rows]))
+                       distance(m['path_mm']), '待核' if m['vias'] is None else m['vias'],
+                       '%.3f' % m['added_mm'] if m.get('mode') == 'grid_terminal' else '—') for m in rows]))
     out.append('</section><footer>只读复查 · 运行状态及原件指纹以同目录 integrity.json 为准。'
                '显式路径按同网铜层直线中心线计算。图中高亮包含同网分支。未计入铺铜、孔深、弧线和线宽搭接。'
                '现场装配、信号完整性和量产验收需另行验证。</footer></main></html>')

@@ -7,6 +7,11 @@ lines: [net,layer,x1,y1,x2,y2,width]。vias: [net,x,y,hole,diameter] 指通孔�
 layout[ref]["pins"] 使用 PadNumber, Net, X, Y, Layer。层 12 跨层须有
 Metallization=true。仅焊盘中心允许 0.15 mil 的读数偏差，计入路径长度。
 
+仅对已知按 4 mil 网格布线的快照，可用 path(src, dst, grid=True) 复测。
+先求普通路径。仅普通图无解时，才尝试端点局部补偿。mode 为 grid_terminal
+时，trace_mm 是两落点间显式路径，added_mm 为两端补偿和，path_mm 是总估算。
+terminals 逐脚给出落点、层、中心偏差和量法。程序不自行断言板子的网格。
+
 不推断铺铜、线宽搭接、圆弧、器件内部或整块焊盘的导通关系。
 no_explicit_path 仅表示图中证据不足，不能据此判定断路或替代 DRC。
 """
@@ -17,6 +22,7 @@ import math
 
 MM = 0.0254
 PAD_SNAP = 0.15
+GRID_LIMIT = 3.0  # mil；4 mil 方格中心到最近格点最多约 2.83 mil
 DIGITS = 6  # mil，统一交点坐标的数值精度
 SCALE = 10 ** DIGITS
 
@@ -68,8 +74,12 @@ def _connect(graph, a, b, vias=0):
         graph[b].append((a, length, vias))
 
 
-def _split_layer(graph, layer, segments, terminals):
+def _split_layer(graph, layer, segments, terminals, extra=()):
     cuts = [{a, b} for a, b in segments]
+    # Supplemental terminals split only their own segment. They are never
+    # snap targets, physical through-holes or new edges between tracks.
+    for i, q in extra:
+        cuts[i].add(q)
     # Sweep in X so unrelated parts of a large net need no pairwise tests.
     active = []
     for i, (a, b) in sorted(enumerate(segments), key=lambda row: row[1][0]):
@@ -122,6 +132,35 @@ def _shortest(graph, start, target):
     return None, None
 
 
+def _grid_radius(shape):
+    """旋转不改变内切圆。拒绝尺寸未知、自定义或未支持的形状。"""
+    if (not isinstance(shape, (list, tuple)) or len(shape) < 3
+            or shape[0] not in ('RECT', 'OVAL', 'ELLIPSE')
+            or not all(_number(v) and v > 0 for v in shape[1:3])):
+        return 0
+    return min(GRID_LIMIT, min(shape[1:3])/2)
+
+
+def _terminal(center, layer, segments, radius):
+    """同一层仅取唯一最近点。分叉处同一个坐标的多个命中合为一个。"""
+    candidates = defaultdict(list)
+    for index, (a, b) in enumerate(segments):
+        q = _project(center, a, b)
+        if math.dist(center, q) <= radius:
+            candidates[q].append(index)
+    if not candidates:
+        return None
+    distance = min(math.dist(center, q) for q in candidates)
+    nearest = [q for q in candidates if math.dist(center, q) <= distance + 1e-5]
+    if len(nearest) != 1:
+        return None
+    q = nearest[0]
+    kind = 'endpoint' if any(q in segments[i] for i in candidates[q]) else 'projection'
+    gap = round(distance, 5)
+    report = dict(layer=layer, xy_mil=q, gap_mil=gap, gap_mm=round(gap*MM, 5), kind=kind)
+    return (layer, q), candidates[q], report
+
+
 class Routes:
     """按网络延迟构图。路径不存在或引脚无法唯一识别时，path_mm 和 vias 为空。"""
 
@@ -135,6 +174,7 @@ class Routes:
             raise ValueError("请按物理顺序提供不重复的铜层 ID")
         self.layers = tuple(layers)
         self.pins = defaultdict(list)
+        self._radii = {}
         self._segments = defaultdict(lambda: defaultdict(list))
         self._contacts = defaultdict(list)
         self._graphs = {}
@@ -153,6 +193,7 @@ class Routes:
                       and ('Hole' not in pin or pin['Hole'])):
                     allowed = self.layers
                 self.pins[alias].append((net, p, allowed))
+                self._radii[alias] = _grid_radius(pin.get('Pad'))
                 if net and allowed:
                     self._contacts[net].append((p, allowed, 0))
                 elif net:
@@ -184,7 +225,7 @@ class Routes:
                 allowed = self.layers[start:end+1]
             self._contacts[net].append((_point(x, y), allowed, 1))
 
-    def _build(self, net):
+    def _build(self, net, extra=None):
         graph = defaultdict(list)
         terminals = defaultdict(dict)
         for p, allowed, count in self._contacts[net]:
@@ -194,10 +235,11 @@ class Routes:
             for a, b in combinations(allowed, 2):
                 _connect(graph, (a, p), (b, p), count)
         for layer, segments in self._segments[net].items():
-            _split_layer(graph, layer, segments, terminals[layer])
+            _split_layer(graph, layer, segments, terminals[layer],
+                         extra.get(layer, ()) if extra else ())
         return graph
 
-    def path(self, src, dst):
+    def _strict(self, src, dst):
         """给定两个 '位号.焊盘号'，不跨网络相加。空值表示待查。"""
         out = dict(net=None, direct_mm=None, path_mm=None, vias=None, status='missing_pin')
         ends = [self.pins.get(k) for k in (src, dst)]
@@ -219,3 +261,53 @@ class Routes:
         if length is None:
             return dict(out, status='unknown_layer' if net in self._unknown else 'no_explicit_path')
         return dict(out, path_mm=length, vias=count, status='ok')
+
+    def path(self, src, dst, *, grid=False):
+        """普通模式原样返回。grid=True 额外返回量法、逐端补偿和原始线长。"""
+        if type(grid) is not bool:
+            raise TypeError("grid 必须是布尔值")
+        out = self._strict(src, dst)
+        if not grid:
+            return out
+        strict = out['status'] == 'ok'
+        out.update(mode='original_graph' if strict else out['status'],
+                   trace_mm=out['path_mm'], added_mm=0.0 if strict else None, terminals=None)
+        if out['status'] != 'no_explicit_path':
+            return out
+        net = out['net']
+        nodes, cuts, reports = {}, defaultdict(list), {}
+        for key in (src, dst):
+            _, center, layers = self.pins[key][0]
+            radius = self._radii[key]
+            if not radius:
+                return dict(out, mode='no_unique_terminal')
+            nodes[key] = []
+            for layer in layers:
+                hit = _terminal(center, layer, self._segments[net].get(layer, ()), radius)
+                if hit:
+                    node, indices, evidence = hit
+                    nodes[key].append(node)
+                    reports[key, node] = evidence
+                    cuts[layer].extend((i, node[1]) for i in indices)
+            if not nodes[key]:
+                return dict(out, mode='no_unique_terminal')
+
+        # Keep the strict cache intact. Both correction distances are added
+        # outside the graph, so a third pin cannot become an implicit bridge.
+        graph = self._build(net, cuts)
+        best = None
+        for a in nodes[src]:
+            for b in nodes[dst]:
+                trace, count = _shortest(graph, a, b)
+                if trace is None:
+                    continue
+                x, y = reports[src, a], reports[dst, b]
+                extra = (x['gap_mil'] + y['gap_mil']) * MM
+                total = round(trace + extra, 5)
+                if total < out['direct_mm'] - .00002:
+                    continue
+                if best is None or (total, count) < (best['path_mm'], best['vias']):
+                    best = dict(out, mode='grid_terminal', status='ok', path_mm=total,
+                                trace_mm=trace, added_mm=round(extra, 5), vias=count,
+                                terminals={src: x, dst: y})
+        return best if best is not None else out
