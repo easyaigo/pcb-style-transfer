@@ -33,7 +33,7 @@
 
 ## 十轮改进复核
 
-见[分项复现命令](references/iterations.md)和[每轮实测与 Git 记录](https://easypaper-top.github.io/pcb-style-transfer/rounds/)。负向示例的预期行为是拦截。
+见[分项复现命令](references/iterations.md)和[每轮实测与 Git 记录](https://easyaigo.github.io/pcb-style-transfer/rounds/)。负向示例的预期行为是拦截。
 
 - 输入和布局。重复键、参数拼写错误、错接和焊盘错位都要被拒绝。
 - 布线和铜区。断段、悬空、中心线跨网相交、两侧地铜相触均应被拒绝。几何检查不能代替原生 DRC 和制造文件复核。

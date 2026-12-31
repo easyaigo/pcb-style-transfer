@@ -4,7 +4,7 @@
 
 ## 第一轮　找到相近的历史问题
 
-[首次提交](https://github.com/easypaper-top/pcb-style-transfer/commit/47dcba02ab5444403d7fa1553d263dbb3e68efe7)记录 6 条本项目经验和 13 条外部作者复盘，归档版本通过 90 项测试。个人项目记录、作者观察与公开合成测试分开保存。运行以下命令并按[来源索引](casebook.md)核对适用条件。
+[首次提交](https://github.com/easyaigo/pcb-style-transfer/commit/47dcba02ab5444403d7fa1553d263dbb3e68efe7)记录 6 条本项目经验和 13 条外部作者复盘，归档版本通过 90 项测试。个人项目记录、作者观察与公开合成测试分开保存。运行以下命令并按[来源索引](casebook.md)核对适用条件。
 
 ```bash
 python3 -B scripts/casebook.py 插拔
@@ -15,7 +15,7 @@ python3 -B scripts/casebook.py --stage 铺铜 回流
 
 ## 第二轮　用反例检查判断
 
-[第二次提交](https://github.com/easypaper-top/pcb-style-transfer/commit/68e77677177f1ea95ce118a1b302d35d81a16f15)归档版本通过 127 项测试。插头在起点和终点均无重叠，走到中间仍可能碰到支架。独立测试还发现，缺少行程不能掩盖起点已出现的冲突，CPL 错位也不能被另一项资料缺失掩盖。这些情形均有回归测试。
+[第二次提交](https://github.com/easyaigo/pcb-style-transfer/commit/68e77677177f1ea95ce118a1b302d35d81a16f15)归档版本通过 127 项测试。插头在起点和终点均无重叠，走到中间仍可能碰到支架。独立测试还发现，缺少行程不能掩盖起点已出现的冲突，CPL 错位也不能被另一项资料缺失掩盖。这些情形均有回归测试。
 
 ```bash
 python3 -B scripts/check_field.py
