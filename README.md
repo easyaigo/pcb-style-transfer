@@ -18,6 +18,27 @@
 
 **EasyAI** · AI Agent 赛道 · 参赛项目「个人风格绘制迁移skill」
 
+## 试一次，插头能拔出来吗？
+
+下载仓库后，在包含 `SKILL.md` 的目录运行下面一行。只用 Python 3.8+，无需 EDA 或模型密钥，不写入 PCB。
+
+```bash
+python3 -B scripts/try_board.py
+```
+
+同一份[合成装配数据](examples/05_assembly.json)，只改 B 方案的支架底面高度。P1 插头顶面在 4 mm，本例要求净距至少 0.50 mm。
+
+|支架底面|如果只看有没有碰到|复查后怎么选|
+|---|---|---|
+|3.00 mm|起点和终点都放得下|拔出 4 至 10 mm 之间会接触或重叠，选 A|
+|4.49 mm|已经有缝|还差 0.01 mm，选 A|
+|4.50 mm|已有 0.50 mm 净距|两版均可选，按个人偏好选 B|
+|未知|没法判断|B 待查，资料完整的 A 仍可选|
+
+加 `--height 4.50 --no-style` 可看到关闭偏好后改选总线更短的 A。加 `--height unknown` 可单独试缺资料。这个数值只适用于本例，未计装配公差。
+
+**用自己的尺寸**　复制 [插拔样例](examples/field/access.json)，按[填表说明](references/access_review.md)录入插头、邻件、方向、行程和余量。运行 `python3 -B scripts/access_review.py 我的插头.json`，结果会指出具体邻件和干涉区段。缺高度请填 `null`。
+
 ## AI 选了 B，为什么我改选 A？
 
 **[▶ 完整参赛视频与简介](https://easyaigo.github.io/pcb-style-transfer/film/)**　07:42 · 1080p · 中文合成旁白与字幕 · 36 个章节
