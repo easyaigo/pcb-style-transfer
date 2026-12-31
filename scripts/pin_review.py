@@ -68,6 +68,20 @@ def card(title, rows, trap, action, reference, level='布局复核'):
                 trap=trap, action=action, reference=reference)
 
 
+def lead_side(b, ref, key):
+    """Closest side of the pad array, in the board view with +Y upwards."""
+    pads = b.parts[ref]['pins']
+    x, y = b.pad[key]['X'], b.pad[key]['Y']
+    edges = [(abs(x-min(p['X'] for p in pads)), '左'),
+             (abs(x-max(p['X'] for p in pads)), '右'),
+             (abs(y-min(p['Y'] for p in pads)), '下'),
+             (abs(y-max(p['Y'] for p in pads)), '上')]
+    best, second = sorted(edges)[:2]
+    if second[0] - best[0] < 1:
+        return '该脚所在边'
+    return ref + ' 的' + best[1] + '边（板图 Y 轴向上）'
+
+
 def pin_cards(b):
     cards = []
     for u in b.find('STM32F407ZGT6TR', 'C1340481'):
@@ -79,9 +93,10 @@ def pin_cards(b):
             ref = cap['dst'].rsplit('.', 1)[0]
             cards.append(card(ref + ' 与 ' + a + ' 的 VCAP 通路', [cap],
                 '按电容排得整齐或离芯片中心近来打分，看不见真正的供电引脚。',
-                '先试把 ' + ref + ' 放到 ' + a + ' 所在边的管脚外侧，信号端朝向该脚。'
+                '先试把 ' + ref + ' 放到 ' + lead_side(b, u, a) + '的管脚外侧，电容端朝向 ' + a + '。'
                 '连同接地端一起缩短，检查附近走线和焊接间距，实测上电与负载变化时的电压。',
                 ST))
+            cards[-1]['risk'] = '供电支路与返回路径过长可能增加寄生电感，增加瞬态压降。没有实测数据，不能认定已经复位。'
         for name, pair in [('高速晶体', ('23', '24')), ('低速晶体', ('8', '9'))]:
             ends = [u + '.' + i for i in pair]
             crystals = [b.only(a, '(?:X|Y)') for a in ends]
@@ -95,6 +110,7 @@ def pin_cards(b):
                 '晶体中心贴着 MCU 就判优，漏掉负载电容支路绕行和换层。',
                 '以两只振荡脚为起点，先排晶体，再让对应负载电容的信号焊盘朝向各自晶体脚。'
                 '优先同层短接并检查回流，改后复算寄生电容并验证起振。', ST + '#page=103'))
+            cards[-1]['risk'] = '绕行和换层可能改变寄生参数，减少起振裕量。线长不能直接换算成起振成败。'
     for u in b.find('TPS54160DGQR', 'C13530'):
         ph = u + '.10'
         diode, coil, boot = b.only(ph, 'D'), b.only(ph, 'L'), b.only(u + '.1', 'C')
@@ -104,12 +120,14 @@ def pin_cards(b):
                 '只要电感离芯片近就接受，忽略 PH 铜区、续流二极管和自举电容绕线。',
                 '把电感的 PH 端朝向 ' + ph + '，保留二极管的短回路，优先让自举电容跨在 1、10 脚一侧。'
                 '同时核对 VIN 输入旁路和 GND 回流，测开关尖峰。', TI))
+            cards[-1]['risk'] = '开关节点面积过大或回路电感偏高时，可能增加辐射和振铃。'
         fb = u + '.7'
         resistors = [b.measure(fb, p) for p in b.targets(fb, 'R')]
         if len(resistors) == 2:
             cards.append(card(u + ' · 反馈分压中点', resistors,
                 '只量电阻到芯片的直线距离，看不出反馈支路绕行。',
                 '让两只分压电阻的中点焊盘相向，靠近 ' + fb + ' 汇合。避开 PH 与电感，再测纹波和负载阶跃。', TI))
+            cards[-1]['risk'] = '如果反馈支路与开关节点长距离并行，耦合噪声可能扰动稳压。需另查相邻铜和实测纹波。'
     for u in b.find('USBLC6-2SC6', 'C7519'):
         for i, j in [('1', '6'), ('3', '4')]:
             a, z = u + '.' + i, u + '.' + j
@@ -121,6 +139,7 @@ def pin_cards(b):
                 '保护器件已在同一网络，就以为外来脉冲一定先经过保护。',
                 '把 ' + u + ' 优先放在连接器出线处，入口先到保护焊盘，再去主控。'
                 '检查地脚就近泄放和实际铜箔分叉，短路径本身不能证明防护有效。', ESD))
+            cards[-1]['risk'] = '入口到保护点之间的线段仍可能向邻线耦合瞬态干扰。'
     return cards
 
 

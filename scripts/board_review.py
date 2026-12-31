@@ -1,6 +1,7 @@
 """Offline review of an isolated inspect_board snapshot."""
 from mount_review import mounting
 from run import save
+from review_html import render
 from validation import read_json
 from placement_delta import compare
 from floating_review import floating_review
@@ -29,12 +30,13 @@ def build_review(d, erc):
     return review
 
 
-def publish_local(path, d, erc, comparison=None, label="对照版"):
+def publish_local(path, d, erc, summary, name, comparison=None, label="对照版"):
     review = build_review(d, erc)
     if comparison:
         review['comparison'] = compare(d, read_json(comparison), review['cards'], label)
         print('已核对同一组位号、引脚与网络。对照两版的焊盘直距、铜线段合计和过孔数。')
     save(path / 'review.json', review)
+    (path / 'review.html').write_text(render(d, review, summary, name), encoding='utf-8')
     for card in review['cards']:
         print('【%s】%s' % (card['level'], card['title']))
         print(card['proof'])
@@ -42,4 +44,4 @@ def publish_local(path, d, erc, comparison=None, label="对照版"):
         print('工程师下一步　' + card['action'])
     for row in review['signals']['extra_length_examples']:
         print('两端网络绕行抽查　' + describe(row))
-    print('结果只用于复查。没有命中不代表无冲突，详见', path / 'review.json')
+    print('结果只用于复查。没有命中不代表无冲突，详见', path / 'review.html')

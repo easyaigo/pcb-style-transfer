@@ -59,6 +59,7 @@ def mounting(d):
                          '针排两侧壳体分别伸出 0.70 和 5.30 mm。' % (ref, x, y))
                 cards.append(dict(level='优先复核', title=ref + ' 可能挡住穿板安装孔',
                     proof=proof, pins=pins, hole=h, reference=YLP,
+                    risk='若此处要穿板紧固，可能无法装入螺钉，或在拧紧时挤压模块。',
                     trap='只查铜到孔的间距，漏掉模块本体和从上方落下的螺钉、工具。',
                     action='先核实孔用途。若要穿螺钉，先锁孔与垫圈、工具禁布区，再把模块向远离孔的一侧挪，连同旁路和相邻器件一起复排。核对实装方向、公差、离板高度和装配顺序后再试装。'))
             else:

@@ -97,5 +97,6 @@ def floating_review(b):
                     '不要给短支路绕蛇形线。用本路源极作参考复核两支栅源波形。', TI_GATE)
         item['proof'] = ('两支显式线段分别合计 %.2f 和 %.2f mm，相差 %.2f mm。'
                          '不计电阻本体、回流和孔深。' % (a['total_mm'], z['total_mm'], difference(ch))) + item['proof']
+        item['risk'] = '不对称的回路阻抗可能引起不同的过冲和振铃。仅凭毫米差无法判断开关时序或故障。'
         cards.append(item)
     return channels, cards

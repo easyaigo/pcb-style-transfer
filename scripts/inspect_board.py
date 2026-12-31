@@ -97,7 +97,8 @@ class Inspection(Run):
             summary = counts(d)
             save(self.path / 'board.json', d)
             save(self.path / 'summary.json', summary)
-            publish_local(self.path, d, erc_findings(d), self.comparison, self.label)
+            publish_local(self.path, d, erc_findings(d), summary, self.source.stem,
+                          self.comparison, self.label)
             record['complete'] = True
         finally:
             try:
