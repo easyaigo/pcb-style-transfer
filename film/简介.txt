@@ -14,12 +14,12 @@ AI 选了 B，为什么我改选 A？｜个人画板经验与嘉立创 EDA CLI �
 
 编码器模拟器 RevC 八例来自既有记录，历史版已有 AI 辅助，公开内容限于局部测量、示意图和命令节选。可自动写板的范围是 TwinQuartz。插拔动画与装配反例采用合成数据。实物试装、起振与波形仍需单独验证。
 
-播放页  https://easypaper-top.github.io/pcb-style-transfer/film/
-GitHub  https://github.com/easypaper-top/pcb-style-transfer
-十轮记录  https://easypaper-top.github.io/pcb-style-transfer/rounds/
-互动选板  https://easypaper-top.github.io/pcb-style-transfer/film/#decision
-案例检索  https://easypaper-top.github.io/pcb-style-transfer/film/cases.html
-五次选板复跑  https://easypaper-top.github.io/pcb-style-transfer/film/choice.json
+播放页  https://easyaigo.github.io/pcb-style-transfer/film/
+GitHub  https://github.com/easyaigo/pcb-style-transfer
+十轮记录  https://easyaigo.github.io/pcb-style-transfer/rounds/
+互动选板  https://easyaigo.github.io/pcb-style-transfer/film/#decision
+案例检索  https://easyaigo.github.io/pcb-style-transfer/film/cases.html
+五次选板复跑  https://easyaigo.github.io/pcb-style-transfer/film/choice.json
 
 00:00  AI 选了 B，为什么我改选 A？
 00:13  插头拔到一半，支架挡住了它

@@ -1,7 +1,7 @@
 {
   "scope": "离线合成候选，原始字段一致。通过与回退仅指给定资料的检查结果，未试装或改板。",
   "revision": "1558b0e0155fa78aafa33a1a1225e0e67de54d55",
-  "repository": "https://github.com/easypaper-top/pcb-style-transfer",
+  "repository": "https://github.com/easyaigo/pcb-style-transfer",
   "run_from": "仓库根目录，Linux，Python 3.8 及以上。变体经标准输入传送，不写回工程。",
   "trials": {
     "before": {
