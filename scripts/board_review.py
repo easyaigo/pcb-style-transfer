@@ -1,6 +1,7 @@
 """Offline review of an isolated inspect_board snapshot."""
 from mount_review import mounting
 from run import save
+from pin_review import Board, pin_cards, signal_review, describe
 
 
 def build_review(d, erc):
@@ -17,6 +18,9 @@ def build_review(d, erc):
                   ('按位号查到 PCB 侧 ' + parts + '。' if parts else '器件需在原理图中定位。'),
             trap='把跨页重复提示算成多处故障，或者因为 PCB DRC 通过就忽略原理图。',
             action='在副本中定位该规则，核原理图器件属性、封装、采购编号与实装清单。仅凭规则代码不能断言选错料或接反。'))
+    b = Board(d)
+    review['signals'] = signal_review(b)
+    review['cards'].extend(pin_cards(b))
     return review
 
 
@@ -28,4 +32,6 @@ def publish_local(path, d, erc):
         print(card['proof'])
         print('AI 若只看单项　' + card['trap'])
         print('工程师下一步　' + card['action'])
+    for row in review['signals']['extra_length_examples']:
+        print('两端网络绕行抽查　' + describe(row))
     print('结果只用于复查。没有命中不代表无冲突，详见', path / 'review.json')
