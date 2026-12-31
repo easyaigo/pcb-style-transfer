@@ -40,6 +40,8 @@ description: 在嘉立创 EDA 改版或复核 AI 画板时复用个人经验。�
 
 ## 复测公开板文件
 
+先查[公开板复测库](references/public_boards.md)，运行 `python3 -B scripts/public_boards.py 关键词`。从改版原因里提炼下一块板要问的问题，找一个相反或不适用的案例。新 KiCad 板的 USB-C 支路用 `python3 -B scripts/public_boards.py --cc 文件.kicad_pcb` 重新找，禁止套用旧位号。
+
 遇到公开 KiCad 工程或作者改版，先确认来源、提交和硬件许可。在本地运行 `python3 -B scripts/open_layout.py 文件.kicad_pcb --pair U1.44 C9.1`，可重复添加本板的焊盘对。只读板文件，不加载项目脚本。保留警告和缺测。计数含机械封装和锡膏图形，阻焊仅统计板级实心图形。路径只覆盖直线段和可识别的贯通过孔，未处理铺铜、圆弧或焊盘宽度。用作者注明的量法核对，分开报告板上几何、作者判断和实物测试。
 
 ## 先查相似案例

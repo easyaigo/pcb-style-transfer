@@ -6,6 +6,8 @@
 
 **[拖动插头试一试](https://easyaigo.github.io/pcb-style-transfer/film/#decision)** · [看实际画板](https://easyaigo.github.io/pcb-style-transfer/film/#t=116.667) · [完整视频](https://easyaigo.github.io/pcb-style-transfer/film/) · [验收表](ACCEPTANCE.md)
 
+**[从 17 份公开 PCB 学改版](references/public_boards.md)**　为什么两版 R5、R6 同名却不能照搬？先用 `python3 -B scripts/public_boards.py USB-C` 看作者改了什么，再在另一块板用触点找出两条支路。
+
 |你现在遇到什么问题|给它什么|它会交给你什么|
 |---|---|---|
 |我自己的板子能直接查吗|本机已保存的 .eprj2 和嘉立创专业版 CLI|[复制并读取原板](references/inspect_board.md)，自动取器件、引脚、走线、过孔、铺铜与 ERC/DRC/飞线，无需手填表格|

@@ -1,0 +1,2659 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "title": "Twonkie · 手焊时烙铁伸得进去吗",
+      "files": [
+        "tw19before",
+        "tw19after"
+      ],
+      "license": "CC BY 4.0 · Joachim Fenkes",
+      "kind": "作者改版",
+      "account": "作者为改善维护口手焊，加长 J3 焊盘并调整邻件位置。",
+      "fact": "J3 的 1–5 脚各由 0.45×1.30 改成 0.45×2.00 mm。背面 FB1、C1 的封装原点分别移动 0.6858、0.3302 mm。",
+      "action": "先问手焊、返修或回流焊。围绕插座逐面核对烙铁方向、外壳遮挡和邻件高度。留出放入和抽出的空间。",
+      "limit": "位移不等于焊接净空。不同连接器的焊盘不能照抄。",
+      "evidence": "https://github.com/dojoe/Twonkie/commit/19779a015da6d2b8ef29c63b966230e75f4c4a6e"
+    },
+    {
+      "title": "Twonkie · 采样电阻旋转后还要追脚号",
+      "files": [
+        "tw2fbefore",
+        "tw2fafter"
+      ],
+      "license": "CC BY 4.0 · Joachim Fenkes",
+      "kind": "评审后改版",
+      "account": "作者按评审意见更改电流流向，旋转 R28 并挪动 C9。",
+      "fact": "R28 从 180° 变到 −90°，2/3 脚的 VRBUS 正负网也互换。C9.1 到 U1.6 中心直距 3.685→1.505 mm。",
+      "action": "把大电流端和感测端分开标注。按连接和器件资料重新判断正负端，再比较两条感测线。",
+      "limit": "旧版部分中心线路径缺测，不能据此证明改后压降或精度改善。",
+      "evidence": "https://github.com/dojoe/Twonkie/commit/2f76a030b8f94d91601cd53cc64468e0b43442a1"
+    },
+    {
+      "title": "USB-C · 四个同名屏蔽脚只改了两个",
+      "files": [
+        "usb0",
+        "usb1"
+      ],
+      "license": "Unlicense",
+      "kind": "作者两次打样",
+      "account": "作者记录首批高速接口脚位有误，修改后第二批验证通过。",
+      "fact": "P1 四个 S1 里两枚中心移动 1.44 mm，尺寸从 0.80×1.40 改为 0.95×1.80 mm。另两枚保持原尺寸和位置。",
+      "action": "先按实购物料的机械图对准基准，再逐个比较同号脚、定位柱、槽孔及板边。不能用脚号作唯一键。",
+      "limit": "多处同时变化，无法把第二次成功只归给这两枚焊盘。USB 2.0 缺定位孔是另一个案例。",
+      "evidence": "https://github.com/jenschr/USB-C-Connectors/blob/6525e55a1f1ddc363e8e2e90b5322b41c78ad0b7/README.md"
+    },
+    {
+      "title": "ASAC 飞控 · 同位号换了职责",
+      "files": [
+        "fc-a",
+        "fc-b"
+      ],
+      "license": "GPL-3.0（仓库）",
+      "kind": "两版设计",
+      "account": "作者换用 USB-C、改变 IMU 与装配安排。",
+      "fact": "A 版 R5/R6 为 2.2k，连接 +3.3V 与 SDA0/SCL0。B 版 J10 的 A5、B5 分别经背面 R6、R5（各 5.11k）接 GND。原 USB 位号 J3 已属于电池接口。",
+      "action": "迁移 USB-C 经验先认 A5/B5 以及本接口地网，重新追踪两个支路。再查实装和设备角色。",
+      "limit": "同一项目不同版可能连电路拓扑都不同。不能按位号比较改版优劣。",
+      "evidence": "https://github.com/victorhook/asac-fc/commit/001b00c07f9cdc7c43556fd7d00410ef903619a9"
+    },
+    {
+      "title": "Perdican · 换一位作者验证 USB-C",
+      "files": [
+        "perdican"
+      ],
+      "license": "MIT（README）",
+      "kind": "独立项目复核",
+      "account": "作者公开了带 IMU 的 STM32 开发板。下述接法来自板文件。",
+      "fact": "USB-C1 的 A5 经 R2、B5 经 R1 到 GND，各标称 5.1k。接口和电阻位号均与 ASAC B 不同。",
+      "action": "从触点找地网电阻。将两个分支、共网、信息不足和歧义分开记录。",
+      "limit": "本例只确认网络声明。存在端口控制器、不同角色或空贴时，不能据此判漏件。",
+      "evidence": "https://github.com/Gabouin/perdican/blob/b11cc6e8f62889fa7b4b2eb302201418d848a0cc/README.md"
+    },
+    {
+      "title": "ReflowController · 跑完布线还要看阻焊",
+      "files": [
+        "reflow0",
+        "reflow1"
+      ],
+      "license": "CERN-OHL-S-2.0",
+      "kind": "作者改版",
+      "account": "作者提交说明指出漏做阻焊处理。",
+      "fact": "板级实心图形 F.Mask 7→9、B.Mask 3→5，焊盘、直线段和过孔数量均不变。",
+      "action": "复查改版时单独叠看两面阻焊和制造输出。按需要露铜的位置逐个核实。",
+      "limit": "这里只数显式实心图形，不能由个数推算开窗面积或制造良率。",
+      "evidence": "https://github.com/Cuprum77/ReflowController/commit/e268236af3fcd00c4f52a6fc8d3aabbbb9de8781"
+    },
+    {
+      "title": "HackroDevX · 换晶体后为什么要回看电容",
+      "files": [
+        "hackro"
+      ],
+      "license": "MIT",
+      "kind": "作者逐日设计记录",
+      "account": "作者换用不同晶体，重新选择负载电容。日记中初选 15 pF，后改为 33 pF。",
+      "fact": "C15、C16 标称均为 33 pF。XIN 同网包含 U1.20、Y1.3、C15.2。另一侧 R3 隔开 XOUT 与 C16.2。",
+      "action": "换晶体时重新核对负载参数、板级寄生和引脚方向。先确认是否隔着串联电阻，再决定能否比较三条同网路径。",
+      "limit": "初值来自日记，只有终版 PCB 读数。禁止把 33 pF 或某种脚号当作其他板的默认值。",
+      "evidence": "https://github.com/SunritHazra/HackroDevX/blob/20a3d6c411486cc234130f97e8a82fbdfee560ac/JOURNAL.md"
+    },
+    {
+      "title": "RGBW · 四路布局一致是否就能推断纹波",
+      "files": [
+        "rgbw"
+      ],
+      "license": "MIT",
+      "kind": "作者装板记录",
+      "account": "作者计算四路输入电容量时采用 200 mV 纹波目标，并另记一次绿灯故障。",
+      "fact": "U4 至 U7 的 8 脚与对应 C7、C9、C11、C13 的 1 脚中心距均为 2.555 mm，四对都缺少完整显式路径。",
+      "action": "先在每个通道核对输入脚和电容，再看铺铜、回流和负载。最后在一致工况下逐路测量。",
+      "limit": "纹波目标没有变成测量值。无法将绿灯故障归因于电容摆放。",
+      "evidence": "https://github.com/mikelawrence/RPi-HAT-RGBW-LED-Controller/blob/abe3cb7cc524fa7c5fbe725591ec8e5f3d8d563c/README.md"
+    },
+    {
+      "title": "Eurorack PMOD · 网名没变，模拟电源来源变了",
+      "files": [
+        "pmod3",
+        "pmod5"
+      ],
+      "license": "CERN-OHL-S-2.0",
+      "kind": "项目版本说明",
+      "account": "项目报告 R3.5 增加独立模拟稳压，噪声和直流跟踪有改善。",
+      "fact": "U1.18 两版都叫 +3.3VA。U8 从 LM4040DBZ-3 参考源变为 AZ1117-3.3，U1.21 从 /vref/+3V0_AREF 变为 +3.3VA。",
+      "action": "从敏感引脚回溯供电和参考源，画出新旧网络的分叉，查相邻负载和测试条件。",
+      "limit": "作者描述定性效果，本次没有噪声实测。多个电路同改，不能单独量化稳压器贡献。",
+      "evidence": "https://github.com/apfaudio/eurorack-pmod/blob/ddb9aa92fab7f74783f7ed3bf248eec56a6ceb00/README.md"
+    },
+    {
+      "title": "TPA3255 · 不要从成板照片推断热故障",
+      "files": [
+        "amp"
+      ],
+      "license": "MIT",
+      "kind": "作者台架记录",
+      "account": "作者在风量较小条件下记录过热，另讨论输出端高频支路。",
+      "fact": "C18、C19 各为 1 nF，分别接 OUTA2 和 OUTB2 到 GND。U1 输出侧还有不同网名 OUTA、OUTB。",
+      "action": "对照滤波前后节点、实装和气流条件。记录测试负载、散热器和时长后再讨论热问题。",
+      "limit": "输入功率和输出功率需分开。板上有焊盘不能证明实装，电容位置也无法解释过热根因。",
+      "evidence": "https://github.com/EliMattingly22/TPA3255_ClassD_PBTL/blob/fbc7ea718d1118b2f24aa0f4442c11519b8c21fe/README.md"
+    },
+    {
+      "title": "ProbeLab · 贴得近为何仍然绕远",
+      "files": [
+        "probelab"
+      ],
+      "license": "CERN-OHL-S-2.0",
+      "kind": "自动布线对照，未打样",
+      "account": "作者在 USB 布线与多颗旁路电容之间取舍。C9 的直距和走线记录为 2.24 和 5.23 mm，C3 为 1.35 和 1.11 mm。",
+      "fact": "按焊盘中心复测 12 对。U1.44 到 C9.1 直距 2.240、显式路径 5.245 mm。U1.22 到 C3.1 为 1.351、1.424 mm。",
+      "action": "并列直距和走线路径，改完后重算被挤开的邻路。对照原作者量法，保留不一致项。",
+      "limit": "作者可按走线接触焊盘处起算，本工具按中心求路，数值未全部吻合。该板未上电，不算个人手绘实测。",
+      "evidence": "https://github.com/enkhbold470/probelab/blob/535cac645eb81ab726189648d1dc41728df02992/README.md"
+    }
+  ],
+  "boards": {
+    "amp": {
+      "repo": "EliMattingly22/TPA3255_ClassD_PBTL",
+      "commit": "fbc7ea718d1118b2f24aa0f4442c11519b8c21fe",
+      "path": "TPA3255PBTL.kicad_pcb",
+      "sha256": "d1487fef5422a2ab1b803504c43e2537ff9e85aaeca9411d63489da8d755eec3",
+      "bytes": 2213162,
+      "spec": {
+        "inspect": {
+          "C18": [
+            "1",
+            "2"
+          ],
+          "C19": [
+            "1",
+            "2"
+          ],
+          "U1": [
+            "27",
+            "28",
+            "32",
+            "39"
+          ]
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20240108,
+          "footprints": 140,
+          "pads": 408,
+          "segments": 671,
+          "vias": 164,
+          "through": 164,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [],
+        "warnings": [],
+        "parts": {
+          "C18": {
+            "side": "F",
+            "value": "1n",
+            "angle": 180.0,
+            "footprint": "Capacitor_SMD:C_0805_2012Metric",
+            "x": 162.05,
+            "y": 92.75,
+            "pads": [
+              [
+                "1",
+                "OUTA2",
+                [
+                  1.0,
+                  1.45
+                ],
+                163.0,
+                92.75
+              ],
+              [
+                "2",
+                "GND",
+                [
+                  1.0,
+                  1.45
+                ],
+                161.1,
+                92.75
+              ]
+            ]
+          },
+          "C19": {
+            "side": "F",
+            "value": "1n",
+            "angle": 0.0,
+            "footprint": "Capacitor_SMD:C_0805_2012Metric",
+            "x": 162.0,
+            "y": 120.5,
+            "pads": [
+              [
+                "1",
+                "GND",
+                [
+                  1.0,
+                  1.45
+                ],
+                161.05,
+                120.5
+              ],
+              [
+                "2",
+                "OUTB2",
+                [
+                  1.0,
+                  1.45
+                ],
+                162.95,
+                120.5
+              ]
+            ]
+          },
+          "U1": {
+            "side": "F",
+            "value": "TPA3255DDV",
+            "angle": 0.0,
+            "footprint": "Eli_Lib:SOP63P810X120-44N",
+            "x": 129.2,
+            "y": 85.9,
+            "pads": [
+              [
+                "27",
+                "OUTB",
+                [
+                  1.57,
+                  0.38
+                ],
+                132.92,
+                90.0275
+              ],
+              [
+                "28",
+                "OUTB",
+                [
+                  1.57,
+                  0.38
+                ],
+                132.92,
+                89.3925
+              ],
+              [
+                "32",
+                "OUTA",
+                [
+                  1.57,
+                  0.38
+                ],
+                132.92,
+                86.8525
+              ],
+              [
+                "39",
+                "OUTA",
+                [
+                  1.57,
+                  0.38
+                ],
+                132.92,
+                82.4075
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "fc-a": {
+      "repo": "victorhook/asac-fc",
+      "commit": "22b7a665cd4420f75209fa2bdba9e0889cea2e9c",
+      "path": "kicad/asac-fc-rev-a/asac-fc-rev-a.kicad_pcb",
+      "sha256": "a4988258904efc8fd570aac8da421914d8c03cafed6e330b1f49ed02d096eb73",
+      "bytes": 1237154,
+      "spec": {
+        "inspect": {
+          "J3": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "R5": [
+            "1",
+            "2"
+          ],
+          "R6": [
+            "1",
+            "2"
+          ],
+          "Y1": [
+            "1",
+            "3"
+          ]
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20211014,
+          "footprints": 119,
+          "pads": 326,
+          "segments": 711,
+          "vias": 148,
+          "through": 148,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [],
+        "warnings": [
+          "重复位号 kibuzzard-6408FD3E，已保留全部实例",
+          "重复位号 kibuzzard-6408FA74，已保留全部实例",
+          "重复位号 kibuzzard-6408FD22，已保留全部实例",
+          "存在无铜层或无法确认唯一铜层的焊盘",
+          "重复位号 kibuzzard-6408FA6D，已保留全部实例",
+          "重复位号 kibuzzard-64091195，已保留全部实例",
+          "重复位号 kibuzzard-640910AE，已保留全部实例"
+        ],
+        "parts": {
+          "J3": {
+            "side": "F",
+            "value": "USB3075-30-A",
+            "angle": -90.0,
+            "footprint": "Custom:USB3075-30-A_No_silk",
+            "x": 110.1875,
+            "y": 116.375,
+            "pads": [
+              [
+                "1",
+                "/VBUS",
+                [
+                  0.4,
+                  1.4
+                ],
+                110.1875,
+                116.375
+              ],
+              [
+                "2",
+                "/USB-",
+                [
+                  0.4,
+                  1.4
+                ],
+                110.1875,
+                117.025
+              ],
+              [
+                "3",
+                "/USB+",
+                [
+                  0.4,
+                  1.4
+                ],
+                110.1875,
+                117.675
+              ],
+              [
+                "4",
+                "unconnected-(J3-Pad4)",
+                [
+                  0.4,
+                  1.4
+                ],
+                110.1875,
+                118.325
+              ]
+            ]
+          },
+          "R5": {
+            "side": "F",
+            "value": "2.2k",
+            "angle": 90.0,
+            "footprint": "Resistor_SMD:R_0402_1005Metric",
+            "x": 129.57,
+            "y": 113.22,
+            "pads": [
+              [
+                "1",
+                "+3.3V",
+                [
+                  0.54,
+                  0.64
+                ],
+                129.57,
+                113.73
+              ],
+              [
+                "2",
+                "/SDA0",
+                [
+                  0.54,
+                  0.64
+                ],
+                129.57,
+                112.71
+              ]
+            ]
+          },
+          "R6": {
+            "side": "F",
+            "value": "2.2k",
+            "angle": -90.0,
+            "footprint": "Resistor_SMD:R_0402_1005Metric",
+            "x": 129.6,
+            "y": 111.175,
+            "pads": [
+              [
+                "1",
+                "+3.3V",
+                [
+                  0.54,
+                  0.64
+                ],
+                129.6,
+                110.665
+              ],
+              [
+                "2",
+                "/SCL0",
+                [
+                  0.54,
+                  0.64
+                ],
+                129.6,
+                111.685
+              ]
+            ]
+          },
+          "Y1": {
+            "side": "F",
+            "value": "Crystal_GND24",
+            "angle": 180.0,
+            "footprint": "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm",
+            "x": 117.72,
+            "y": 110.78,
+            "pads": [
+              [
+                "1",
+                "/XIN",
+                [
+                  0.9,
+                  0.8
+                ],
+                118.42,
+                110.23
+              ],
+              [
+                "3",
+                "Net-(C2-Pad1)",
+                [
+                  0.9,
+                  0.8
+                ],
+                117.02,
+                111.33
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "fc-b": {
+      "repo": "victorhook/asac-fc",
+      "commit": "22b7a665cd4420f75209fa2bdba9e0889cea2e9c",
+      "path": "kicad/asac-fc-rev-b/asac-fc-rev-b.kicad_pcb",
+      "sha256": "07dc97f0588fe707620cc3fc362a2140624a232cbaae72e9904125f76b52b035",
+      "bytes": 1342929,
+      "spec": {
+        "inspect": {
+          "J3": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "R5": [
+            "1",
+            "2"
+          ],
+          "R6": [
+            "1",
+            "2"
+          ],
+          "Y1": [
+            "1",
+            "3"
+          ]
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20211014,
+          "footprints": 80,
+          "pads": 316,
+          "segments": 728,
+          "vias": 130,
+          "through": 130,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "J10",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "two_branches",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "Net-(J10-PadA5)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R6",
+                  "value": "5.11k",
+                  "net": "Net-(J10-PadA5)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "Net-(J10-PadB5)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R5",
+                  "value": "5.11k",
+                  "net": "Net-(J10-PadB5)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "notes": []
+          }
+        ],
+        "warnings": [
+          "存在无铜层或无法确认唯一铜层的焊盘",
+          "重复位号 kibuzzard-647F096A，已保留全部实例",
+          "重复位号 kibuzzard-647F0971，已保留全部实例",
+          "重复位号 kibuzzard-647F08DD，已保留全部实例",
+          "重复位号 kibuzzard-647F08EC，已保留全部实例"
+        ],
+        "parts": {
+          "J3": {
+            "side": "F",
+            "value": "Conn_01x04",
+            "angle": 90.0,
+            "footprint": "Custom:Conn_01x04_fpv",
+            "x": 111.58,
+            "y": 104.0,
+            "pads": [
+              [
+                "1",
+                "/VBAT",
+                [
+                  1.75,
+                  1.0
+                ],
+                111.58,
+                104.0
+              ],
+              [
+                "2",
+                "/VBAT",
+                [
+                  1.75,
+                  1.0
+                ],
+                113.08,
+                104.0
+              ],
+              [
+                "3",
+                "GND",
+                [
+                  1.75,
+                  1.0
+                ],
+                114.58,
+                104.0
+              ],
+              [
+                "4",
+                "GND",
+                [
+                  1.75,
+                  1.0
+                ],
+                116.08,
+                104.0
+              ]
+            ]
+          },
+          "R5": {
+            "side": "B",
+            "value": "5.11k",
+            "angle": -90.0,
+            "footprint": "Resistor_SMD:R_0402_1005Metric",
+            "x": 115.74,
+            "y": 123.71,
+            "pads": [
+              [
+                "1",
+                "Net-(J10-PadB5)",
+                [
+                  0.54,
+                  0.64
+                ],
+                115.74,
+                123.2
+              ],
+              [
+                "2",
+                "GND",
+                [
+                  0.54,
+                  0.64
+                ],
+                115.74,
+                124.22
+              ]
+            ]
+          },
+          "R6": {
+            "side": "B",
+            "value": "5.11k",
+            "angle": -90.0,
+            "footprint": "Resistor_SMD:R_0402_1005Metric",
+            "x": 114.72,
+            "y": 123.68,
+            "pads": [
+              [
+                "1",
+                "Net-(J10-PadA5)",
+                [
+                  0.54,
+                  0.64
+                ],
+                114.72,
+                123.17
+              ],
+              [
+                "2",
+                "GND",
+                [
+                  0.54,
+                  0.64
+                ],
+                114.72,
+                124.19
+              ]
+            ]
+          },
+          "Y1": {
+            "side": "F",
+            "value": "CM4012M00020T8188087 ",
+            "angle": 180.0,
+            "footprint": "Crystal:Crystal_SMD_2520-4Pin_2.5x2.0mm",
+            "x": 117.43,
+            "y": 110.55,
+            "pads": [
+              [
+                "1",
+                "/XIN",
+                [
+                  1.15,
+                  1.0
+                ],
+                118.305,
+                109.85
+              ],
+              [
+                "3",
+                "Net-(C2-Pad1)",
+                [
+                  1.15,
+                  1.0
+                ],
+                116.555,
+                111.25
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "hackro": {
+      "repo": "SunritHazra/HackroDevX",
+      "commit": "20a3d6c411486cc234130f97e8a82fbdfee560ac",
+      "path": "PCBA/HackroDevX.kicad_pcb",
+      "sha256": "fbdab310ddfd103502d9e5dc848770f7cb56cc9bdcece20576f51bf12c18f2b6",
+      "bytes": 874654,
+      "spec": {
+        "inspect": {
+          "C15": [
+            "1",
+            "2"
+          ],
+          "C16": [
+            "1",
+            "2"
+          ],
+          "Y1": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "R3": [
+            "1",
+            "2"
+          ]
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20241229,
+          "footprints": 54,
+          "pads": 301,
+          "segments": 604,
+          "vias": 60,
+          "through": 60,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "J1",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "two_branches",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "Net-(J1-CC1)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R1",
+                  "value": "5.1 KΩ",
+                  "net": "Net-(J1-CC1)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "Net-(J1-CC2)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R2",
+                  "value": "5.1 KΩ",
+                  "net": "Net-(J1-CC2)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "notes": []
+          }
+        ],
+        "warnings": [
+          "存在无铜层或无法确认唯一铜层的焊盘"
+        ],
+        "parts": {
+          "C15": {
+            "side": "F",
+            "value": "33 pF",
+            "angle": 0.0,
+            "footprint": "Capacitor_SMD:C_0402_1005Metric",
+            "x": 105.775,
+            "y": 97.975,
+            "pads": [
+              [
+                "1",
+                "GND",
+                [
+                  0.56,
+                  0.62
+                ],
+                105.295,
+                97.975
+              ],
+              [
+                "2",
+                "XIN",
+                [
+                  0.56,
+                  0.62
+                ],
+                106.255,
+                97.975
+              ]
+            ]
+          },
+          "C16": {
+            "side": "F",
+            "value": "33 pF",
+            "angle": 0.0,
+            "footprint": "Capacitor_SMD:C_0402_1005Metric",
+            "x": 105.775,
+            "y": 98.975,
+            "pads": [
+              [
+                "1",
+                "GND",
+                [
+                  0.56,
+                  0.62
+                ],
+                105.295,
+                98.975
+              ],
+              [
+                "2",
+                "Net-(C16-Pad2)",
+                [
+                  0.56,
+                  0.62
+                ],
+                106.255,
+                98.975
+              ]
+            ]
+          },
+          "Y1": {
+            "side": "F",
+            "value": "Crystal_GND24",
+            "angle": -90.0,
+            "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+            "x": 101.85,
+            "y": 100.05,
+            "pads": [
+              [
+                "1",
+                "Net-(C16-Pad2)",
+                [
+                  1.4,
+                  1.2
+                ],
+                101.0,
+                98.95
+              ],
+              [
+                "2",
+                "GND",
+                [
+                  1.4,
+                  1.2
+                ],
+                101.0,
+                101.15
+              ],
+              [
+                "3",
+                "XIN",
+                [
+                  1.4,
+                  1.2
+                ],
+                102.7,
+                101.15
+              ],
+              [
+                "4",
+                "GND",
+                [
+                  1.4,
+                  1.2
+                ],
+                102.7,
+                98.95
+              ]
+            ]
+          },
+          "R3": {
+            "side": "F",
+            "value": "1 KΩ",
+            "angle": 90.0,
+            "footprint": "Resistor_SMD:R_0402_1005Metric",
+            "x": 107.25,
+            "y": 98.0,
+            "pads": [
+              [
+                "1",
+                "Net-(C16-Pad2)",
+                [
+                  0.54,
+                  0.64
+                ],
+                107.25,
+                98.51
+              ],
+              [
+                "2",
+                "XOUT",
+                [
+                  0.54,
+                  0.64
+                ],
+                107.25,
+                97.49
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "perdican": {
+      "repo": "Gabouin/perdican",
+      "commit": "b11cc6e8f62889fa7b4b2eb302201418d848a0cc",
+      "path": "src/kicad/pcb/Perdican V1.kicad_pcb",
+      "sha256": "919487b849b0c6232ab94c5baebd34bb336fa1954ffd01c125b447b7af9989ee",
+      "bytes": 573890,
+      "spec": {},
+      "observed": {
+        "counts": {
+          "version": 20241229,
+          "footprints": 55,
+          "pads": 171,
+          "segments": 549,
+          "vias": 84,
+          "through": 82,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "USB-C1",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "two_branches",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "Net-(USB-C1-CC1)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R2",
+                  "value": "5.1k",
+                  "net": "Net-(USB-C1-CC1)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "Net-(USB-C1-CC2)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R1",
+                  "value": "5.1k",
+                  "net": "Net-(USB-C1-CC2)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "notes": []
+          }
+        ],
+        "warnings": [
+          "重复位号 G***，已保留全部实例",
+          "未纳入贯通孔明细的过孔共 2 个，层跨度或孔径不符合条件"
+        ]
+      }
+    },
+    "pmod3": {
+      "repo": "apfaudio/eurorack-pmod",
+      "commit": "ddb9aa92fab7f74783f7ed3bf248eec56a6ceb00",
+      "path": "hardware/eurorack-pmod-r3.3/eurorack-pmod-pcb.kicad_pcb",
+      "sha256": "a534a0974dd25db4a9d9dd4587b4ab7e6b48b7d36e8ab339cfec4517bc90e8ad",
+      "bytes": 2032230,
+      "spec": {
+        "inspect": {
+          "U8": [
+            "1",
+            "2",
+            "3"
+          ],
+          "U1": [
+            "18",
+            "21"
+          ]
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20221018,
+          "footprints": 126,
+          "pads": 548,
+          "segments": 1881,
+          "vias": 265,
+          "through": 265,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [],
+        "warnings": [
+          "存在无铜层或无法确认唯一铜层的焊盘",
+          "重复位号 REF**，已保留全部实例"
+        ],
+        "parts": {
+          "U8": {
+            "side": "F",
+            "value": "LM4040DBZ-3 VREF",
+            "angle": 0.0,
+            "footprint": "Package_TO_SOT_SMD:SOT-23",
+            "x": 4.0625,
+            "y": 42.672,
+            "pads": [
+              [
+                "1",
+                "/vref/+3V0_AREF",
+                [
+                  1.475,
+                  0.6
+                ],
+                3.125,
+                41.722
+              ],
+              [
+                "2",
+                "GND",
+                [
+                  1.475,
+                  0.6
+                ],
+                3.125,
+                43.622
+              ],
+              [
+                "3",
+                "",
+                [
+                  1.475,
+                  0.6
+                ],
+                5.0,
+                42.672
+              ]
+            ]
+          },
+          "U1": {
+            "side": "F",
+            "value": "AK4619VN AUDIO CODEC",
+            "angle": 135.0,
+            "footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias",
+            "x": 5.111181,
+            "y": 53.936575,
+            "pads": [
+              [
+                "18",
+                "+3.3VA",
+                [
+                  0.8,
+                  0.25
+                ],
+                4.262653,
+                51.32028
+              ],
+              [
+                "21",
+                "/vref/+3V0_AREF",
+                [
+                  0.8,
+                  0.25
+                ],
+                3.201993,
+                52.38094
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "pmod5": {
+      "repo": "apfaudio/eurorack-pmod",
+      "commit": "ddb9aa92fab7f74783f7ed3bf248eec56a6ceb00",
+      "path": "hardware/eurorack-pmod-r3.5/eurorack-pmod-pcb.kicad_pcb",
+      "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc",
+      "bytes": 3931644,
+      "spec": {
+        "inspect": {
+          "U8": [
+            "1",
+            "2",
+            "3"
+          ],
+          "U1": [
+            "18",
+            "21"
+          ]
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20241229,
+          "footprints": 155,
+          "pads": 637,
+          "segments": 1920,
+          "vias": 331,
+          "through": 331,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [],
+        "warnings": [
+          "存在无铜层或无法确认唯一铜层的焊盘",
+          "重复位号 REF**，已保留全部实例"
+        ],
+        "parts": {
+          "U8": {
+            "side": "F",
+            "value": "AZ1117-3.3",
+            "angle": -90.0,
+            "footprint": "Package_TO_SOT_SMD:SOT-89-3",
+            "x": 3.496,
+            "y": 42.468,
+            "pads": [
+              [
+                "1",
+                "GND",
+                [
+                  1.3,
+                  0.9
+                ],
+                4.996,
+                40.518
+              ],
+              [
+                "2",
+                "+3.3VA",
+                [
+                  1.475,
+                  0.9
+                ],
+                3.496,
+                40.605501
+              ],
+              [
+                "3",
+                "+12V",
+                [
+                  1.3,
+                  0.9
+                ],
+                1.996,
+                40.518
+              ]
+            ]
+          },
+          "U1": {
+            "side": "F",
+            "value": "AK4619VN AUDIO CODEC",
+            "angle": 135.0,
+            "footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias",
+            "x": 5.111181,
+            "y": 53.936575,
+            "pads": [
+              [
+                "18",
+                "+3.3VA",
+                [
+                  0.8,
+                  0.25
+                ],
+                4.262653,
+                51.32028
+              ],
+              [
+                "21",
+                "+3.3VA",
+                [
+                  0.8,
+                  0.25
+                ],
+                3.201993,
+                52.38094
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "probelab": {
+      "repo": "enkhbold470/probelab",
+      "commit": "535cac645eb81ab726189648d1dc41728df02992",
+      "path": "kicad/probelab.kicad_pcb",
+      "sha256": "681f82e9cc13718da961987ab3c10319524e56dee62be57f5590716daab334bc",
+      "bytes": 1638182,
+      "spec": {
+        "pairs": [
+          [
+            "U1.1",
+            "C1.1"
+          ],
+          [
+            "U1.10",
+            "C2.1"
+          ],
+          [
+            "U1.22",
+            "C3.1"
+          ],
+          [
+            "U1.33",
+            "C4.1"
+          ],
+          [
+            "U1.42",
+            "C5.1"
+          ],
+          [
+            "U1.49",
+            "C6.1"
+          ],
+          [
+            "U1.48",
+            "C7.1"
+          ],
+          [
+            "U1.43",
+            "C8.1"
+          ],
+          [
+            "U1.44",
+            "C9.1"
+          ],
+          [
+            "U1.45",
+            "C10.1"
+          ],
+          [
+            "U1.23",
+            "C11.1"
+          ],
+          [
+            "U1.50",
+            "C12.1"
+          ]
+        ]
+      },
+      "observed": {
+        "counts": {
+          "version": 20260206,
+          "footprints": 88,
+          "pads": 385,
+          "segments": 920,
+          "vias": 171,
+          "through": 171,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "J1",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "two_branches",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "J1_CC1"
+              ],
+              "resistors": [
+                {
+                  "ref": "R6",
+                  "value": "5.1k",
+                  "net": "J1_CC1",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "J1_CC2"
+              ],
+              "resistors": [
+                {
+                  "ref": "R7",
+                  "value": "5.1k",
+                  "net": "J1_CC2",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "notes": []
+          }
+        ],
+        "warnings": [
+          "存在无铜层或无法确认唯一铜层的焊盘"
+        ],
+        "pairs": [
+          {
+            "src": "U1.1",
+            "dst": "C1.1",
+            "net": "3V3",
+            "direct_mm": 1.51255,
+            "path_mm": 1.60676,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.10",
+            "dst": "C2.1",
+            "net": "3V3",
+            "direct_mm": 1.6325,
+            "path_mm": 1.6325,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.22",
+            "dst": "C3.1",
+            "net": "3V3",
+            "direct_mm": 1.35054,
+            "path_mm": 1.42363,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.33",
+            "dst": "C4.1",
+            "net": "3V3",
+            "direct_mm": 1.2325,
+            "path_mm": 1.2325,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.42",
+            "dst": "C5.1",
+            "net": "3V3",
+            "direct_mm": 1.2325,
+            "path_mm": 1.2325,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.49",
+            "dst": "C6.1",
+            "net": "3V3",
+            "direct_mm": 1.24417,
+            "path_mm": 1.4025,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.48",
+            "dst": "C7.1",
+            "net": "3V3",
+            "direct_mm": 2.01923,
+            "path_mm": 2.73345,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.43",
+            "dst": "C8.1",
+            "net": "3V3",
+            "direct_mm": 2.07093,
+            "path_mm": 3.581,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.44",
+            "dst": "C9.1",
+            "net": "3V3",
+            "direct_mm": 2.23963,
+            "path_mm": 5.24538,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.45",
+            "dst": "C10.1",
+            "net": "1V1",
+            "direct_mm": 1.75544,
+            "path_mm": 2.04322,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.23",
+            "dst": "C11.1",
+            "net": "1V1",
+            "direct_mm": 1.57517,
+            "path_mm": 1.68044,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "U1.50",
+            "dst": "C12.1",
+            "net": "1V1",
+            "direct_mm": 1.87486,
+            "path_mm": 2.00475,
+            "vias": 0,
+            "status": "ok"
+          }
+        ]
+      }
+    },
+    "reflow0": {
+      "repo": "Cuprum77/ReflowController",
+      "commit": "ec29d2bc48fb35bae28cd147713962ad834448ee",
+      "path": "Hardware/Rev 1/Reflow Oven.kicad_pcb",
+      "sha256": "725011c7b29689b80a43935deea12b0800044316e741423bb1ccf48d5cb5dcbd",
+      "bytes": 1315895,
+      "spec": {},
+      "observed": {
+        "counts": {
+          "version": 20221018,
+          "footprints": 84,
+          "pads": 296,
+          "segments": 757,
+          "vias": 84,
+          "through": 84,
+          "mask_graphics": {
+            "F.Mask": 7,
+            "B.Mask": 3
+          }
+        },
+        "cc": [
+          {
+            "ref": "J11",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "two_branches",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "Net-(J11-CC1)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R10",
+                  "value": "5k1",
+                  "net": "Net-(J11-CC1)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "Net-(J11-CC2)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R11",
+                  "value": "5k1",
+                  "net": "Net-(J11-CC2)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "notes": []
+          }
+        ],
+        "warnings": [
+          "存在无铜层或无法确认唯一铜层的焊盘"
+        ]
+      }
+    },
+    "reflow1": {
+      "repo": "Cuprum77/ReflowController",
+      "commit": "e268236af3fcd00c4f52a6fc8d3aabbbb9de8781",
+      "path": "Hardware/Rev 1/Reflow Oven.kicad_pcb",
+      "sha256": "6bfba74cc83034afa73b1ca6b99a8ee126b01ad931ec8369b212d37e75a32a6a",
+      "bytes": 1317173,
+      "spec": {},
+      "observed": {
+        "counts": {
+          "version": 20221018,
+          "footprints": 84,
+          "pads": 296,
+          "segments": 757,
+          "vias": 84,
+          "through": 84,
+          "mask_graphics": {
+            "F.Mask": 9,
+            "B.Mask": 5
+          }
+        },
+        "cc": [
+          {
+            "ref": "J11",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "two_branches",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "Net-(J11-CC1)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R10",
+                  "value": "5k1",
+                  "net": "Net-(J11-CC1)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "Net-(J11-CC2)"
+              ],
+              "resistors": [
+                {
+                  "ref": "R11",
+                  "value": "5k1",
+                  "net": "Net-(J11-CC2)",
+                  "ground": "GND"
+                }
+              ]
+            },
+            "notes": []
+          }
+        ],
+        "warnings": [
+          "存在无铜层或无法确认唯一铜层的焊盘"
+        ]
+      }
+    },
+    "rgbw": {
+      "repo": "mikelawrence/RPi-HAT-RGBW-LED-Controller",
+      "commit": "abe3cb7cc524fa7c5fbe725591ec8e5f3d8d563c",
+      "path": "RPi-HAT-RGBW-LED-Controller.kicad_pcb",
+      "sha256": "e93fb6cf747c315c0610fcb83fc88a067eaa78f52757c97c43618d27cf29efad",
+      "bytes": 446222,
+      "spec": {
+        "pairs": [
+          [
+            "U4.8",
+            "C7.1"
+          ],
+          [
+            "U5.8",
+            "C9.1"
+          ],
+          [
+            "U6.8",
+            "C11.1"
+          ],
+          [
+            "U7.8",
+            "C13.1"
+          ]
+        ]
+      },
+      "observed": {
+        "counts": {
+          "version": 20171130,
+          "footprints": 60,
+          "pads": 264,
+          "segments": 346,
+          "vias": 75,
+          "through": 75,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [],
+        "warnings": [
+          "存在空位号，保留该封装但不要据此定位"
+        ],
+        "pairs": [
+          {
+            "src": "U4.8",
+            "dst": "C7.1",
+            "net": "+VDC",
+            "direct_mm": 2.55462,
+            "path_mm": null,
+            "vias": null,
+            "status": "no_explicit_path"
+          },
+          {
+            "src": "U5.8",
+            "dst": "C9.1",
+            "net": "+VDC",
+            "direct_mm": 2.55462,
+            "path_mm": null,
+            "vias": null,
+            "status": "no_explicit_path"
+          },
+          {
+            "src": "U6.8",
+            "dst": "C11.1",
+            "net": "+VDC",
+            "direct_mm": 2.55462,
+            "path_mm": null,
+            "vias": null,
+            "status": "no_explicit_path"
+          },
+          {
+            "src": "U7.8",
+            "dst": "C13.1",
+            "net": "+VDC",
+            "direct_mm": 2.55462,
+            "path_mm": null,
+            "vias": null,
+            "status": "no_explicit_path"
+          }
+        ]
+      }
+    },
+    "tw19after": {
+      "repo": "dojoe/Twonkie",
+      "commit": "19779a015da6d2b8ef29c63b966230e75f4c4a6e",
+      "path": "hw/twonkie.kicad_pcb",
+      "sha256": "755627db2abdfcead59d06071798c8f21e459df3332aa5f2bd72c5343f75223d",
+      "bytes": 555179,
+      "spec": {
+        "inspect": {
+          "J3": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "FB1": [],
+          "C1": []
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20171130,
+          "footprints": 58,
+          "pads": 320,
+          "segments": 922,
+          "vias": 126,
+          "through": 126,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "J1",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1_RECEP"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2_PLUG"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          },
+          {
+            "ref": "J2",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1_RECEP"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2_RECEP"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          }
+        ],
+        "warnings": [
+          "存在空位号，保留该封装但不要据此定位"
+        ],
+        "parts": {
+          "J3": {
+            "side": "F",
+            "value": "629105150521",
+            "angle": 0.0,
+            "footprint": "twonkie:USB_Micro-B_Wuerth_629105150521_HandSolder",
+            "x": 76.9112,
+            "y": 55.9308,
+            "pads": [
+              [
+                "1",
+                "Net-(D1-Pad1)",
+                [
+                  0.45,
+                  2.0
+                ],
+                75.6112,
+                53.6808
+              ],
+              [
+                "2",
+                "/USB_B_D-",
+                [
+                  0.45,
+                  2.0
+                ],
+                76.2612,
+                53.6808
+              ],
+              [
+                "3",
+                "/USB_B_D+",
+                [
+                  0.45,
+                  2.0
+                ],
+                76.9112,
+                53.6808
+              ],
+              [
+                "4",
+                "Net-(J3-Pad4)",
+                [
+                  0.45,
+                  2.0
+                ],
+                77.5612,
+                53.6808
+              ],
+              [
+                "5",
+                "GND",
+                [
+                  0.45,
+                  2.0
+                ],
+                78.2112,
+                53.6808
+              ]
+            ]
+          },
+          "FB1": {
+            "side": "B",
+            "value": "600@100MHz",
+            "angle": 180.0,
+            "footprint": "Inductor_SMD:L_0402_1005Metric_Pad0.77x0.64mm_HandSolder",
+            "x": 75.946,
+            "y": 55.3212,
+            "pads": []
+          },
+          "C1": {
+            "side": "B",
+            "value": "1u",
+            "angle": 0.0,
+            "footprint": "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder",
+            "x": 78.486,
+            "y": 56.3372,
+            "pads": []
+          }
+        }
+      }
+    },
+    "tw19before": {
+      "repo": "dojoe/Twonkie",
+      "commit": "39475982f34d7ab3f381cca87b0fa3bda4fcf0bc",
+      "path": "hw/twonkie.kicad_pcb",
+      "sha256": "7702338b1665a01aa34c39fd13af27228303b4f623a4163848bd366e55fb5909",
+      "bytes": 556296,
+      "spec": {
+        "inspect": {
+          "J3": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "FB1": [],
+          "C1": []
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20171130,
+          "footprints": 58,
+          "pads": 320,
+          "segments": 922,
+          "vias": 128,
+          "through": 128,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "J1",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1_RECEP"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2_PLUG"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          },
+          {
+            "ref": "J2",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1_RECEP"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2_RECEP"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          }
+        ],
+        "warnings": [
+          "存在空位号，保留该封装但不要据此定位"
+        ],
+        "parts": {
+          "J3": {
+            "side": "F",
+            "value": "629105150521",
+            "angle": 0.0,
+            "footprint": "Connector_USB:USB_Micro-B_Wuerth_629105150521",
+            "x": 77.216,
+            "y": 55.626,
+            "pads": [
+              [
+                "1",
+                "Net-(D1-Pad1)",
+                [
+                  0.45,
+                  1.3
+                ],
+                75.916,
+                53.726
+              ],
+              [
+                "2",
+                "/USB_B_D-",
+                [
+                  0.45,
+                  1.3
+                ],
+                76.566,
+                53.726
+              ],
+              [
+                "3",
+                "/USB_B_D+",
+                [
+                  0.45,
+                  1.3
+                ],
+                77.216,
+                53.726
+              ],
+              [
+                "4",
+                "Net-(J3-Pad4)",
+                [
+                  0.45,
+                  1.3
+                ],
+                77.866,
+                53.726
+              ],
+              [
+                "5",
+                "GND",
+                [
+                  0.45,
+                  1.3
+                ],
+                78.516,
+                53.726
+              ]
+            ]
+          },
+          "FB1": {
+            "side": "B",
+            "value": "600@100MHz",
+            "angle": 180.0,
+            "footprint": "Inductor_SMD:L_0402_1005Metric_Pad0.77x0.64mm_HandSolder",
+            "x": 75.946,
+            "y": 56.007,
+            "pads": []
+          },
+          "C1": {
+            "side": "B",
+            "value": "1u",
+            "angle": 0.0,
+            "footprint": "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder",
+            "x": 78.486,
+            "y": 56.007,
+            "pads": []
+          }
+        }
+      }
+    },
+    "tw2fafter": {
+      "repo": "dojoe/Twonkie",
+      "commit": "2f76a030b8f94d91601cd53cc64468e0b43442a1",
+      "path": "hw/twonkie.kicad_pcb",
+      "sha256": "101bb583b755c8e72ab68583b92382e9b5b4df8a8ae9094d60c8bed4ab50726a",
+      "bytes": 1073408,
+      "spec": {
+        "inspect": {
+          "R28": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "C9": [
+            "1"
+          ]
+        },
+        "pairs": [
+          [
+            "R28.3",
+            "U1.8"
+          ],
+          [
+            "R28.2",
+            "U1.9"
+          ],
+          [
+            "C9.1",
+            "U1.6"
+          ]
+        ]
+      },
+      "observed": {
+        "counts": {
+          "version": 20211014,
+          "footprints": 62,
+          "pads": 329,
+          "segments": 878,
+          "vias": 120,
+          "through": 120,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "J1",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1_PLUG"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2_RECEP"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          },
+          {
+            "ref": "J2",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1_RECEP"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2_RECEP"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          }
+        ],
+        "warnings": [],
+        "pairs": [
+          {
+            "src": "R28.3",
+            "dst": "U1.8",
+            "net": "/VRBUS+",
+            "direct_mm": 5.78176,
+            "path_mm": 7.15918,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "R28.2",
+            "dst": "U1.9",
+            "net": "/VRBUS-",
+            "direct_mm": 2.53352,
+            "path_mm": 3.75865,
+            "vias": 0,
+            "status": "ok"
+          },
+          {
+            "src": "C9.1",
+            "dst": "U1.6",
+            "net": "+3V3",
+            "direct_mm": 1.50491,
+            "path_mm": 1.9959,
+            "vias": 1,
+            "status": "ok"
+          }
+        ],
+        "parts": {
+          "R28": {
+            "side": "B",
+            "value": "0.012",
+            "angle": -90.0,
+            "footprint": "twonkie:R_Shunt_Ohmite_LVK12",
+            "x": 87.6554,
+            "y": 38.2524,
+            "pads": [
+              [
+                "1",
+                "/VBUS_RECEP",
+                [
+                  1.1,
+                  1.75
+                ],
+                86.2804,
+                38.9524
+              ],
+              [
+                "2",
+                "/VRBUS-",
+                [
+                  1.1,
+                  1.75
+                ],
+                86.2804,
+                37.5524
+              ],
+              [
+                "3",
+                "/VRBUS+",
+                [
+                  1.1,
+                  1.75
+                ],
+                89.0304,
+                37.5524
+              ],
+              [
+                "4",
+                "/VBUS_PLUG",
+                [
+                  1.1,
+                  1.75
+                ],
+                89.0304,
+                38.9524
+              ]
+            ]
+          },
+          "C9": {
+            "side": "F",
+            "value": "100n",
+            "angle": 90.0,
+            "footprint": "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder",
+            "x": 80.8736,
+            "y": 37.719,
+            "pads": [
+              [
+                "1",
+                "+3V3",
+                [
+                  0.735,
+                  0.62
+                ],
+                80.8736,
+                38.2865
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "tw2fbefore": {
+      "repo": "dojoe/Twonkie",
+      "commit": "4570147469cf7d8f682300b1999a0d97bf69ea86",
+      "path": "hw/twonkie.kicad_pcb",
+      "sha256": "08a275281b6d9effc5a505b24eaa872cc6d79aa3ed8a6454f3dd842dcaa3d009",
+      "bytes": 1065828,
+      "spec": {
+        "inspect": {
+          "R28": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "C9": [
+            "1"
+          ]
+        },
+        "pairs": [
+          [
+            "R28.2",
+            "U1.8"
+          ],
+          [
+            "R28.3",
+            "U1.9"
+          ],
+          [
+            "C9.1",
+            "U1.6"
+          ]
+        ]
+      },
+      "observed": {
+        "counts": {
+          "version": 20211014,
+          "footprints": 62,
+          "pads": 329,
+          "segments": 888,
+          "vias": 120,
+          "through": 120,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "J1",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1_PLUG"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2_RECEP"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          },
+          {
+            "ref": "J2",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1_RECEP"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2_RECEP"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          }
+        ],
+        "warnings": [],
+        "pairs": [
+          {
+            "src": "R28.2",
+            "dst": "U1.8",
+            "net": "/VRBUS+",
+            "direct_mm": 3.50648,
+            "path_mm": null,
+            "vias": null,
+            "status": "no_explicit_path"
+          },
+          {
+            "src": "R28.3",
+            "dst": "U1.9",
+            "net": "/VRBUS-",
+            "direct_mm": 4.9969,
+            "path_mm": null,
+            "vias": null,
+            "status": "no_explicit_path"
+          },
+          {
+            "src": "C9.1",
+            "dst": "U1.6",
+            "net": "+3V3",
+            "direct_mm": 3.68522,
+            "path_mm": null,
+            "vias": null,
+            "status": "no_explicit_path"
+          }
+        ],
+        "parts": {
+          "R28": {
+            "side": "B",
+            "value": "0.012",
+            "angle": 180.0,
+            "footprint": "Resistor_SMD:R_Shunt_Ohmite_LVK12",
+            "x": 87.438,
+            "y": 38.6935,
+            "pads": [
+              [
+                "1",
+                "/VBUS_PLUG",
+                [
+                  1.1,
+                  1.75
+                ],
+                88.138,
+                37.3185
+              ],
+              [
+                "2",
+                "/VRBUS+",
+                [
+                  1.1,
+                  1.75
+                ],
+                86.738,
+                37.3185
+              ],
+              [
+                "3",
+                "/VRBUS-",
+                [
+                  1.1,
+                  1.75
+                ],
+                88.138,
+                40.0685
+              ],
+              [
+                "4",
+                "/VBUS_RECEP",
+                [
+                  1.1,
+                  1.75
+                ],
+                86.738,
+                40.0685
+              ]
+            ]
+          },
+          "C9": {
+            "side": "F",
+            "value": "100n",
+            "angle": 0.0,
+            "footprint": "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder",
+            "x": 86.487,
+            "y": 37.338,
+            "pads": [
+              [
+                "1",
+                "+3V3",
+                [
+                  0.735,
+                  0.62
+                ],
+                85.9195,
+                37.338
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "usb0": {
+      "repo": "jenschr/USB-C-Connectors",
+      "commit": "8fd0c91b52812a45f2210cee8a6bbab1197d30d5",
+      "path": "Kicad/USB-C-USB-3.2/USB-C-USB-3.2.kicad_pcb",
+      "sha256": "8a15026a2f99c40f0dd0bd324e626284298a970fb51b7008416b8cf70e5e227f",
+      "bytes": 155043,
+      "spec": {
+        "inspect": {
+          "P1": [
+            "S1",
+            "A1"
+          ]
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20171130,
+          "footprints": 7,
+          "pads": 58,
+          "segments": 193,
+          "vias": 12,
+          "through": 12,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "P1",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          }
+        ],
+        "warnings": [],
+        "parts": {
+          "P1": {
+            "side": "F",
+            "value": "USB_C_Plug",
+            "angle": 180.0,
+            "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401548E4-2A",
+            "x": 82.5,
+            "y": 61.6,
+            "pads": [
+              [
+                "A1",
+                "GND",
+                [
+                  0.3,
+                  0.7
+                ],
+                85.25,
+                66.62
+              ],
+              [
+                "S1",
+                "Net-(P1-PadS1)",
+                [
+                  0.8,
+                  1.4
+                ],
+                78.01,
+                58.76
+              ],
+              [
+                "S1",
+                "Net-(P1-PadS1)",
+                [
+                  0.8,
+                  1.4
+                ],
+                78.37,
+                64.71
+              ],
+              [
+                "S1",
+                "Net-(P1-PadS1)",
+                [
+                  0.8,
+                  1.4
+                ],
+                86.63,
+                64.71
+              ],
+              [
+                "S1",
+                "Net-(P1-PadS1)",
+                [
+                  0.8,
+                  1.4
+                ],
+                86.99,
+                58.76
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "usb1": {
+      "repo": "jenschr/USB-C-Connectors",
+      "commit": "68b9b7361bb6f0a382b16f15929a5f7dc4b64ae8",
+      "path": "Kicad/USB-C-USB-3.2/USB-C-USB-3.2.kicad_pcb",
+      "sha256": "3e4f3127fd8dfd93ebbb56321b9ef4ad4d7d2a65c78d8ec9ca5070dc91efdb91",
+      "bytes": 153730,
+      "spec": {
+        "inspect": {
+          "P1": [
+            "S1",
+            "A1"
+          ]
+        }
+      },
+      "observed": {
+        "counts": {
+          "version": 20171130,
+          "footprints": 7,
+          "pads": 58,
+          "segments": 195,
+          "vias": 12,
+          "through": 12,
+          "mask_graphics": {
+            "F.Mask": 0,
+            "B.Mask": 0
+          }
+        },
+        "cc": [
+          {
+            "ref": "P1",
+            "ground_nets": [
+              "GND"
+            ],
+            "status": "incomplete",
+            "cc1": {
+              "pin": "A5",
+              "nets": [
+                "/CC1"
+              ],
+              "resistors": []
+            },
+            "cc2": {
+              "pin": "B5",
+              "nets": [
+                "/CC2"
+              ],
+              "resistors": []
+            },
+            "notes": [
+              "A5 未观察到直连本地地网的电阻",
+              "B5 未观察到直连本地地网的电阻"
+            ]
+          }
+        ],
+        "warnings": [],
+        "parts": {
+          "P1": {
+            "side": "F",
+            "value": "USB_C_Plug",
+            "angle": 180.0,
+            "footprint": "USB-C-Power-tester:TYPE-C-31-M-04",
+            "x": 82.5,
+            "y": 61.6,
+            "pads": [
+              [
+                "A1",
+                "GND",
+                [
+                  0.3,
+                  0.8
+                ],
+                85.25,
+                66.67
+              ],
+              [
+                "S1",
+                "Net-(P1-PadS1)",
+                [
+                  0.8,
+                  1.4
+                ],
+                78.37,
+                64.71
+              ],
+              [
+                "S1",
+                "Net-(P1-PadS1)",
+                [
+                  0.8,
+                  1.4
+                ],
+                86.63,
+                64.71
+              ],
+              [
+                "S1",
+                "Net-(P1-PadS1)",
+                [
+                  0.95,
+                  1.8
+                ],
+                78.01,
+                60.2
+              ],
+              [
+                "S1",
+                "Net-(P1-PadS1)",
+                [
+                  0.95,
+                  1.8
+                ],
+                86.99,
+                60.2
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+}
