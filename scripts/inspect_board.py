@@ -100,6 +100,8 @@ class Inspection(Run):
             save(self.path / 'summary.json', summary)
             publish_local(self.path, d, erc_findings(d), summary, self.source.stem,
                           self.comparison, self.label, self.grid)
+            record['evidence'] = {name: sha(self.path / name)
+                                  for name in ('board.json', 'review.json')}
             record['complete'] = True
         finally:
             try:

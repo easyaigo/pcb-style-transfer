@@ -37,6 +37,16 @@ python3 -B scripts/inspect_board.py --source "/项目/我的板.eprj2" --out "$H
 
 这些是复查策略。是否能装、能否稳定起振和实物隔离效果需要进一步验证。随库不含个人原板和完整审板报告。
 
+## 每次改完，经验怎么留下来？
+
+把两次或更多次直接复查的结果目录交给 [collect_experience.py](scripts/collect_experience.py)，可自动提取能匹配的同一对引脚，保存本地多版经验库。不用手填位号表。下次按位号回看哪些线变短、哪里多了过孔、哪些结果缺少证据。
+
+```bash
+python3 -B scripts/engineering_cases.py --ref R91 --before demo1 --after demo2
+```
+
+这里用独立构造的教学例子演示“摆得更近，反而绕得更远”。自己的实板数据保留在本机。[从两次复查开始积累](references/engineering.md)
+
 ## 试一次，插头能拔出来吗？
 
 下载仓库后，在包含 `SKILL.md` 的目录运行下面一行。只用 Python 3.8+，无需 EDA 或模型密钥，不写入 PCB。
