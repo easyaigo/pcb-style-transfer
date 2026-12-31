@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "bench_verified": false,
+  "versions": [
+    {
+      "id": "demo1",
+      "label": "合成样例 demo1",
+      "source": "独立构造的教学数字，非实板"
+    },
+    {
+      "id": "demo2",
+      "label": "合成样例 demo2",
+      "source": "独立构造的教学数字，非实板"
+    },
+    {
+      "id": "demo3",
+      "label": "合成样例 demo3",
+      "source": "独立构造的教学数字，非实板"
+    }
+  ],
+  "cases": [
+    {
+      "id": "divider",
+      "topic": "反馈",
+      "refs": [
+        "R91",
+        "R92",
+        "U90"
+      ],
+      "tradeoff": "同时核对分压中点的两臂。",
+      "risk": "只看芯片到一个电阻可能忽略另一臂的绕行。",
+      "verify": "复核反馈引脚到两个焊盘的路径与周边铜。",
+      "pairs": [
+        {
+          "src": "U90.4",
+          "dst": "R91.1",
+          "samples": {
+            "demo1": {
+              "direct_mm": 5,
+              "path_mm": 6,
+              "vias": 0,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            },
+            "demo2": {
+              "direct_mm": 3,
+              "path_mm": 8,
+              "vias": 2,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            },
+            "demo3": {
+              "direct_mm": 3,
+              "path_mm": 4,
+              "vias": 0,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            }
+          }
+        },
+        {
+          "src": "U90.4",
+          "dst": "R92.1",
+          "samples": {
+            "demo1": {
+              "direct_mm": 3,
+              "path_mm": 4,
+              "vias": 0,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            },
+            "demo2": {
+              "direct_mm": 2,
+              "path_mm": 3,
+              "vias": 0,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            },
+            "demo3": {
+              "direct_mm": 3,
+              "path_mm": 6,
+              "vias": 0,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bypass",
+      "topic": "旁路",
+      "refs": [
+        "C90",
+        "U90"
+      ],
+      "tradeoff": "检查电源和回流两端。",
+      "risk": "直距变短时回流未必变短。",
+      "verify": "路径缺失时去原生规则和铜图核对。",
+      "pairs": [
+        {
+          "src": "U90.6",
+          "dst": "C90.1",
+          "samples": {
+            "demo1": {
+              "direct_mm": 6,
+              "path_mm": 8,
+              "vias": 2,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            },
+            "demo2": {
+              "direct_mm": 5,
+              "path_mm": 6,
+              "vias": 2,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            },
+            "demo3": {
+              "direct_mm": 4,
+              "path_mm": 5,
+              "vias": 0,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            }
+          }
+        },
+        {
+          "src": "U90.7",
+          "dst": "C90.2",
+          "samples": {
+            "demo1": {
+              "direct_mm": 5,
+              "path_mm": 7,
+              "vias": 1,
+              "ends_mil": [
+                0,
+                0
+              ],
+              "method": "synthetic"
+            },
+            "demo2": {
+              "direct_mm": 4,
+              "path_mm": null,
+              "vias": null,
+              "ends_mil": [
+                null,
+                null
+              ],
+              "method": "synthetic",
+              "reason": "合成缺测场景"
+            },
+            "demo3": {
+              "direct_mm": 4,
+              "path_mm": null,
+              "vias": null,
+              "ends_mil": [
+                null,
+                null
+              ],
+              "method": "synthetic",
+              "reason": "合成缺测场景"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
