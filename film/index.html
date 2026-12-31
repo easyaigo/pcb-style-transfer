@@ -36,6 +36,9 @@ h1 { font-size:clamp(30px,3.4vw,49px); letter-spacing:-.035em; line-height:1.34;
 .head p { margin-top:8px; font-size:clamp(15px,1.25vw,18px); color:var(--muted) }
 .source { padding:7px 16px; border:1px solid #448a78; border-radius:7px; font-weight:600; font-size:15px; text-decoration:none }
 .source:hover { background:var(--panel) }
+.actions,.try-height { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+.try-now { background:var(--mint); color:var(--bg); padding:7px 15px; font-size:15px; font-weight:700; border-radius:7px; text-decoration:none }
+.try-now:hover { background:white; color:var(--bg) }
 .stage { display:grid; grid-template-columns:minmax(0,1fr) clamp(290px,25vw,355px); border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden }
 video { width:100%; display:block; aspect-ratio:16/9; background:#000; align-self:center }
 nav { display:flex; flex-direction:column; min-height:100%; height:0 }
@@ -90,6 +93,12 @@ footer { padding:18px 0 }
 #decision .summary { color:var(--muted); margin-bottom:17px }
 #decision .switch { margin:4px 0 13px }
 #decision .field { font-size:14px; font-weight:600; color:var(--muted) }
+.try-height { gap:6px; font-size:14px }
+.try-height input,.try-height button { font:16px var(--mono); min-height:42px; border:1px solid #416660; border-radius:6px; background:#081f23; padding:5px 7px }
+.try-height input { width:5.5em; color:var(--ink) }
+.try-height input[aria-invalid=true] { border-color:var(--gold) }
+.try-height button { color:var(--mint); flex:1 }
+.try-height button:hover,.try-height button[aria-pressed=true] { background:#194940; border-color:var(--mint) }
 #decision .result { display:flex; align-items:center; flex-wrap:wrap; margin-top:18px; gap:8px 20px }
 #winner { color:var(--mint); font-size:26px; line-height:1.35; font-weight:700 }
 #verdict { color:var(--gold); font-size:15px }
@@ -186,9 +195,12 @@ footer { padding:18px 0 }
   <div class="head">
     <div>
       <h1>AI 选了 B，<span>为什么我改选 A？</span></h1>
-      <p>方案 B 命中全部 6 项偏好。把插头拔到一半，问题才出现。</p>
+      <p>这个 Skill 让 AI 按你的习惯画板，帮你在打样前发现装配冲突。<br>方案 B 符合全部 6 项偏好，可插头拔到一半就撞上了支架。</p>
     </div>
-    <a class="source" href="https://github.com/easyaigo/pcb-style-transfer" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+    <div class="actions">
+      <a class="try-now" href="#decision">试一下 · 插头能拔出来吗？↓</a>
+      <a class="source" href="https://github.com/easyaigo/pcb-style-transfer" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+    </div>
   </div>
   <div class="stage">
     <video id="v" controls playsinline preload="metadata" poster="cover.png" src="demo.mp4" aria-label="个人风格绘制迁移skill 完整参赛视频，中文合成旁白和字幕">
@@ -217,8 +229,8 @@ footer { padding:18px 0 }
     <div>
       <div class="settings">
         <span class="eyebrow">互动选板　/　合成案例</span>
-        <h2 id="chooseTitle">把支架抬高 2 mm，还选 A 吗？</h2>
-        <p class="summary">A 命中 3 项偏好，B 命中全部 6 项。A 的支架底面固定为 5 mm。试着切换输入，再拖动 B 的插头。</p>
+        <h2 id="chooseTitle">插头和支架有缝，就能选 B 吗？</h2>
+        <p class="summary" id="heightHint">A 命中 3 项偏好，支架底面固定在 5 mm。B 命中全部 6 项。只改 B 的支架底面，试试 4.49 和 4.50。样例指定插头顶面高 4 mm，至少留 0.50 mm。</p>
         <b class="field" id="modeLabel">参与选板的资料</b>
         <div class="switch" role="group" aria-labelledby="modeLabel">
           <button type="button" id="original" aria-pressed="false" aria-controls="outcome">原始输入</button>
@@ -230,13 +242,19 @@ footer { padding:18px 0 }
           <button id="high" aria-pressed="false" type="button" aria-controls="motion outcome">5 mm</button>
           <button id="missing" aria-pressed="false" type="button" aria-controls="motion outcome">缺失</button>
         </div>
+        <div class="try-height">
+          <label for="heightInput">自填 mm</label>
+          <input id="heightInput" type="number" min="3" max="6" step="0.01" inputmode="decimal" placeholder="3–6" aria-describedby="heightHint reason" aria-label="B 支架底面高度，3 至 6 毫米，最多两位小数">
+          <button id="try449" type="button" aria-pressed="false" aria-controls="motion outcome" aria-label="试算 4.49 毫米">4.49</button>
+          <button id="try450" type="button" aria-pressed="false" aria-controls="motion outcome" aria-label="试算 4.50 毫米">4.50</button>
+        </div>
         <div id="outcome" role="status" aria-atomic="true">
           <div class="result"><span id="winner">推荐 A</span><b id="verdict">B · 插拔回退</b></div>
-          <p id="reason">支架比插头顶面低 1 mm，两者在拔出途中重叠。即使起点和终点放得下，也要检查整个行程。</p>
+          <p id="reason">两端都放得下，但拔出 4 至 10 mm 时会碰到支架。按本例的 0.50 mm 余量，支架底面至少还要抬高 1.50 mm。</p>
         </div>
       </div>
       <div class="details">
-        <a href="https://github.com/easyaigo/pcb-style-transfer/blob/main/references/field_review.md" target="_blank" rel="noopener">复现选板过程 ↗</a>
+        <a href="https://github.com/easyaigo/pcb-style-transfer#readme" target="_blank" rel="noopener">本地试算与自用说明 ↗</a>
         <a href="https://github.com/easyaigo/pcb-style-transfer/blob/main/examples/05_assembly.json" target="_blank" rel="noopener">示例输入 ↗</a>
         <a href="https://github.com/easyaigo/pcb-style-transfer/blob/main/references/casebook.md" target="_blank" rel="noopener">19 条案例索引 ↗</a>
         <a href="choice.json" target="_blank" rel="noopener">五次复跑记录 ↗</a>
@@ -285,15 +303,15 @@ footer { padding:18px 0 }
         </g>
         <rect x="400" id="overlap" y="205" width="80" height="40" fill="url(#overlapGrid)"/>
         <g id="gap" stroke="#ffcf80" stroke-width="3" fill="none" visibility="hidden">
-          <path d="M480 165h38m-12 0v40m-12 0h25"/>
-          <text class="label factor" x="534" y="188" stroke="none">净距 1</text>
+          <path id="gapLine" d="M480 165h38m-12 0v40m-12 0h25"/>
+          <text id="gapLabel" class="label factor" x="534" y="188" stroke="none">净距 1</text>
         </g>
       </svg>
       <figcaption>
         <label class="travel-label" for="travel">拖动插头模拟拔出 <span id="travelValue">6 / 12 mm</span></label>
         <input type="range" id="travel" min="0" max="12" value="6" step="0.5" aria-describedby="position">
         <span id="position">当前位置与支架重叠，斜线标出重叠区域。</span>
-        <small>只画出插头和支架的矩形包络。推荐结果由公开脚本预先算出，按完整行程判定，拖动只改变观察位置。实物仍需试装。</small>
+        <small>拖动只改变观察位置，选板看完整行程。预设来自公开脚本，自填或点示例会开启三项必查，仅在本页模拟 B 的高度变化。几何模拟不能代替实物试装。</small>
       </figcaption>
     </figure>
   </section>
@@ -478,7 +496,7 @@ sync()
 // Visualize the full-travel check with a movable plug. Its displayed position is not a scoring input.
 const results = {
   original: ['B','未检查','原始输入没有插拔、装配清单和分模式接线资料。图中补充的支架高度不参与这次评分。'],
-  low: ['A','回退','支架比插头顶面低 1 mm，两者在拔出途中重叠。即使起点和终点放得下，也要检查整个行程。'],
+  low: ['A','回退','两端都放得下，但拔出 4 至 10 mm 时会碰到支架。按本例的 0.50 mm 余量，支架底面至少还要抬高 1.50 mm。'],
   high: ['B','通过','支架与插头相隔 1 mm，达到 0.5 mm 的间距要求。两版的三项复核都通过，命中更多偏好的 B 再次获选。'],
   missing: ['A','待查','缺少 B 的支架高度，无法判断是否干涉。A 通过三项复核，B 补齐资料后才能参评。']
 }
@@ -487,6 +505,29 @@ let mode = 'reviewed'
 let setting = 'low'
 const travel = byId('travel')
 const decision = byId('decision')
+const heightInput = byId('heightInput')
+// Use hundredths of a millimetre for both the threshold and the difference.
+const plugTop = 400, required = 50
+function bottom() {
+  if (setting !== 'custom') return heights[setting] === null ? null : 100 * heights[setting]
+  const text = heightInput.value
+  if (!/^[3-6](?:\.\d{1,2})?$/.test(text)) return null
+  const value = Math.round(Number(text) * 100)
+  return value <= 600 ? value : null
+}
+const mmText = n => (n/100).toFixed(2)
+function trialHeight(h) {
+  if (h === null) return ['', '输入无效', '请输入 3 至 6 mm 的高度，最多两位小数。缺少资料请点「缺失」。']
+  const space = h - plugTop
+  const margin = space - required
+  const clearance = space < 0 ? '重叠 '+mmText(-space)+' mm' :
+    space === 0 ? '刚好接触，净距为零' : '有缝，净距 '+mmText(space)+' mm'
+  const difference = margin < 0 ? '还差 '+mmText(-margin)+' mm，不能选 B。' :
+    margin === 0 ? '刚好达到要求，可以选 B。' : '多出 '+mmText(margin)+' mm，可以选 B。'
+  const note = clearance+'。要求至少 '+mmText(required)+' mm，'+difference+(space<=0?' 拔出 4 至 10 mm 时会接触或重叠。':'')
+  if (mode === 'original') return ['B','未检查','原始评分忽略插拔。按样例复查，'+note]
+  return margin < 0 ? ['A','回退',note] : ['B','通过',note]
+}
 function movePlug() {
   const mm = Number(travel.value)
   const left = 20 + mm
@@ -496,9 +537,12 @@ function movePlug() {
   const gap = Math.max(28-right,left-30,0)
   byId('plug').setAttribute('transform','translate('+(80+40*mm)+' 205)')
   byId('overlap').setAttribute('x',80+40*(clip-20))
-  byId('overlap').setAttribute('width',setting==='low' ? 40*overlap : 0)
-  const note = setting==='missing' ? '支架底面高度未知，虚线范围仅标示支架位置。'
-    : setting==='high' ? '支架高出插头顶面 1 mm，全程错开。'
+  const h = bottom()
+  byId('overlap').setAttribute('width',h!==null && h<plugTop ? 40*overlap : 0)
+  byId('overlap').setAttribute('height',h===null ? 0 : Math.max(0,plugTop-h)*.4)
+  const note = h===null ? '支架底面高度未知，虚线范围仅标示支架位置。'
+    : h>plugTop ? '全程最小净距 '+mmText(h-plugTop)+' mm，'+(h-plugTop<required ? '有缝但余量不足。' : '满足样例要求。')
+    : h===plugTop && gap===0 ? '插头顶面与支架接触，没有间隙。'
     : overlap>0 ? '当前位置与支架重叠，斜线标出重叠区域。'
     : gap===0 ? '当前位置恰好接触，未达到 0.5 mm 间距要求。'
     : '当前位置避开了支架。试着把行程调到 6 mm。'
@@ -508,24 +552,48 @@ function movePlug() {
   byId('motionDesc').textContent = '插头顶面高 4 毫米，拔出 '+mm+' 毫米。'+note
 }
 function choose() {
-  const [selected,status,explanation] = results[mode==='original' ? mode : setting]
+  const h = bottom()
+  const custom = setting === 'custom'
+  const [selected,status,explanation] = custom ? trialHeight(h) : results[mode==='original' ? mode : setting]
+  heightInput.setAttribute('aria-invalid',String(custom && h===null))
+  for (const n of [449,450]) byId('try'+n).setAttribute('aria-pressed',String(custom && h===n))
   decision.dataset.selected = selected
   decision.dataset.status = status
-  byId('winner').textContent = '推荐 '+selected
+  byId('winner').textContent = !selected ? '暂停选板' :
+    custom && mode==='original' ? '原始评分选 B' : '推荐 '+selected
   byId('verdict').textContent = 'B · 插拔'+status
   byId('reason').textContent = explanation
-  const z = heights[setting]
+  const z = h===null ? null : h/100
   byId('bracket').setAttribute('height',z===null ? 320 : (8-z)*40)
   byId('bracket').setAttribute('class',z===null ? 'ghost-region' : '')
-  byId('bracketLabel').textContent = '支架底面 '+(z===null ? '?' : z)
-  byId('gap').setAttribute('visibility',setting==='high' ? 'visible' : 'hidden')
+  byId('bracketLabel').textContent = '支架底面 '+(z===null ? '?' : custom ? mmText(h) : z)
+  byId('gap').setAttribute('visibility',h>plugTop ? 'visible' : 'hidden')
+  if (h>plugTop) {
+    const distance = (h-plugTop)*.4
+    byId('gapLine').setAttribute('d','M480 '+(205-distance)+'h38m-12 0v'+distance+'m-12 0h25')
+    byId('gapLabel').textContent = '净距 '+mmText(h-plugTop)
+  }
   for (const key of ['original','reviewed',...Object.keys(heights)]) {
     byId(key).setAttribute('aria-pressed',String(key===setting || key===mode))
   }
   movePlug()
 }
 for (const key of ['original','reviewed']) byId(key).addEventListener('click',()=>{mode=key;choose()})
-for (const key of Object.keys(heights)) byId(key).addEventListener('click',()=>{setting=key;choose()})
+for (const key of Object.keys(heights)) byId(key).addEventListener('click',()=>{
+  heightInput.value = ''
+  setting = key
+  choose()
+})
+function editHeight() {
+  mode = 'reviewed'
+  setting = 'custom'
+  choose()
+}
+heightInput.addEventListener('input',editHeight)
+for (const n of [449,450]) byId('try'+n).addEventListener('click',()=>{
+  heightInput.value = mmText(n)
+  editHeight()
+})
 travel.addEventListener('input',movePlug)
 choose()
 
