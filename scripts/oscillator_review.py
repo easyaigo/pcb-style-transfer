@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import sys
 
+import decision_notes
 from open_layout import load, snapshot
 from pin_review import Board, ST, describe
 from placement_delta import signature
@@ -127,7 +128,7 @@ def evidence(row):
 
 
 def cards(result):
-    return [dict(level='晶体支路', title=row['mcu']+' · '+row['kind']+'与 '+row['capacitor'],
+    return [dict(scope='crystal', branch=row, level='晶体支路', title=row['mcu']+' · '+row['kind']+'与 '+row['capacitor'],
                  proof=''.join(evidence(row)), measurements=row['measurements'],
                  pins=[row[k] for k in ('mcu','crystal','capacitor')]+[row['ground']['pin']],
                  trap='只缩短一段，漏看另一支绕行。显式折线也可能与铺铜并联。',
@@ -179,6 +180,7 @@ def main(argv=None):
     cli.add_argument('--after', type=Path)
     cli.add_argument('--grid-4mil', action='store_true')
     cli.add_argument('--json', action='store_true')
+    cli.add_argument('--decisions', type=Path)
     args = cli.parse_args(argv)
     try:
         a, warnings = read_board(args.board, args.grid_4mil)
@@ -190,6 +192,11 @@ def main(argv=None):
         else:
             report = analyze(a)
             sections = [('本板', report)]
+        notes = decision_notes.active(args.decisions)
+        for _, part in sections:
+            if 'crystal' in notes:
+                part['personal'] = [{k: card[k] for k in ('title','personal','priority_checks','action') if k in card}
+                                    for card in decision_notes.apply(cards(part), notes)]
         if args.json:
             print(json.dumps(dict(report, warnings=warnings), ensure_ascii=False, indent=2))
             return 0
@@ -197,7 +204,9 @@ def main(argv=None):
             print('解析提醒', warning)
         for title, part in sections:
             print(title, '命中 %d 条同网三端支路' % len(part['rows']))
-            for card in cards(part):
+            for card in decision_notes.apply(cards(part), notes):
+                if 'personal' in card:
+                    print(card['action'])
                 print(card['title'], card['proof'])
             for row in part['skipped']:
                 print(row['pin'], row['reason'])

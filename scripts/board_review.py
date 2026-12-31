@@ -1,6 +1,7 @@
 """Offline review of an isolated inspect_board snapshot."""
 from mount_review import mounting
 import oscillator_review
+import decision_notes
 from run import save
 from review_html import render
 from validation import read_json
@@ -54,7 +55,10 @@ def build_review(d, erc, grid=False):
     review['cards'].extend(oscillator_review.cards(review['oscillator']))
     review['cards'].extend(pin_cards(b))
     review['channels'], gates = floating_review(b)
+    for item in gates:
+        item['scope'] = 'floating'
     review['cards'].extend(gates)
+    decision_notes.apply(review['cards'], decision_notes.active())
     return review
 
 
