@@ -10,6 +10,17 @@
 |04　保存与复查|四层与网表保持，原生 ERC、DRC、飞线均零，重开几何一致。四层铜图、钻孔和飞针数据未发现混网|通过。重开 0 / 0 / 0，22 个镀通孔、6 网通过导出文件检查|[保存](examples/captured/compact/verify.json) · [重开](examples/captured/compact/recheck.json) · [导出数据复核代码](scripts/coppercheck.py)|
 |附加　故障恢复|错误被原生 DRC 捕获，删除临时线后重铺，恢复到试验前状态|通过。错线产生 1 组错误，清除后 0 组。只适用于本次测试线|[故障与恢复](examples/captured/compact/challenge.json) · [代码](scripts/challenge.js)|
 
+## 增补验收 · 直接读本机工程
+
+按[直接读板说明](references/inspect_board.md)操作。本机 RevC 交付版独立副本验证结果如下，私有工程不随库分发。换一块板时按板自身数据核对。
+
+|检查|复核结果和边界|
+|---|---|
+|原件保护|仅读取副本会话。原件 SHA-256、字节数、修改时间不变，结束时单独关闭本次会话|
+|自动采集|读到 4 页、191 个器件、618 个引脚、1543 段铜线、134 个过孔、10 个铺铜定义。原生 DRC 和飞线均为 0，ERC 有 1 条去重后的警告|
+|工程复核|识别到安装孔与模块投影重叠的待核项。六路各两条栅极支路能分段量出。未实物装配，未做隔离耐压测试|
+|复现|无 EDA 可运行 `python3 -B -m unittest discover -s tests -q`。覆盖错误会话、重复 ERC、封装方向、跨层走线、跨域源极与报告转义等合成场景|
+
 ## 另验 RevC 八例的离线复算
 
 使用[局部测量摘要](examples/review/measurements.json)，从仓库根目录运行 `python3 -B scripts/review_cases.py --json`。预期 `cases` 长度为 8，`bench_verified` 为 `false`。详见[数据来源和逐例口径](references/review_cases.md)。本命令只检查复算逻辑，不会重绘 RevC、向工程注入故障或开展台架试验。

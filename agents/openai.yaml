@@ -1,4 +1,4 @@
 interface:
   display_name: "嘉立创画板与返工预检"
-  short_description: "按你的经验布局布线，查出插拔干涉、接线与分地铺铜风险"
-  default_prompt: "请用 $pcb-style-transfer 演示两版飞线都清零时，怎么发现插头拔不出来、判断还差多少余量，再告诉我换成自己的板需要哪些尺寸。"
+  short_description: "从嘉立创工程副本直接查装配与走线，按位号看局部图和建议改法"
+  default_prompt: "请用 $pcb-style-transfer 复查我的嘉立创 .eprj2。保留原工程，按位号解释哪里要改、AI 会漏掉什么、工程师怎样验证，附本机图文报告。"
