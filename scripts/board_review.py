@@ -1,6 +1,7 @@
 """Offline review of an isolated inspect_board snapshot."""
 from mount_review import mounting
 from run import save
+from floating_review import floating_review
 from pin_review import Board, pin_cards, signal_review, describe
 
 
@@ -21,6 +22,8 @@ def build_review(d, erc):
     b = Board(d)
     review['signals'] = signal_review(b)
     review['cards'].extend(pin_cards(b))
+    review['channels'], gates = floating_review(b)
+    review['cards'].extend(gates)
     return review
 
 

@@ -28,3 +28,9 @@ python3 -B scripts/inspect_board.py --source "/项目/控制器.eprj2" --out "$H
 识别到相符的型号、供应商编号和引脚关系时，追加 STM32F407ZGT6TR 的 VCAP 与晶振、TPS54160DGQR 的开关和反馈、USBLC6-2SC6 的接口保护支路。依赖常规位号前缀和实装属性，未覆盖的型号不套用这些结论。引脚定义可核对 [ST MCU](https://www.st.com/resource/en/datasheet/stm32f407zg.pdf)、[TI 降压芯片](https://www.ti.com/lit/ds/symlink/tps54160.pdf#page=43) 与 [ST 保护器件](https://www.st.com/resource/en/datasheet/usblc6-2.pdf)。
 
 结果不含孔深、弧线、铜皮、线宽搭接和器件内部连接。量不到时保留空值和原因，不能说断路。不要把负载两支的长度相加当作整网总长。
+
+## 六路浮地专项
+
+识别 UCC23513BDWYR 及至少四个 GDRV_1…6 网络后，按六路编码器架构查缺项。逐路核对易川电源模块次级、驱动 4/6 脚和两只 NCE0103Y 源极是否落在该路预期网络，同时列出同名铺铜定义、旁路两端、两只串联栅阻前后段。改用其他命名或替代料时需复核架构适用性。
+
+按 [TI 布局指导第 27 页](https://www.ti.com/lit/ds/symlink/ucc23513.pdf#page=27)优先看驱动、栅极、源极返回的整个回路。列出的双支路差值只用于安排检查顺序，没有设置通用合格线。未计算实际铺铜形状、爬电距离、回路电感或隔离性能。
