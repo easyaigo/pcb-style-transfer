@@ -43,3 +43,14 @@ class TryBoard(unittest.TestCase):
         self.assertEqual((rows[0]['b_status'], rows[0]['selected']), ('待查', 'A'))
         self.assertIsNone(rows[0]['raise_by_mm'])
         self.assertIsNone(rows[0]['gap_mm'])
+
+    def test_no_side_view(self):
+        out = io.StringIO()
+        with patch.object(sys, 'argv', ['try_board.py','--both-unknown','--json']), redirect_stdout(out):
+            demo.main()
+        row, = json.loads(out.getvalue())['trials']
+        self.assertEqual((row['a_status'],row['b_status']), ('待查','待查'))
+        self.assertIsNone(row['selected'])
+        for part in row['evidence']['candidates']:
+            self.assertTrue(part['missing'])
+            self.assertFalse(part['blocked'])

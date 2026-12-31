@@ -19,10 +19,13 @@ def parse_height(text):
     return Decimal(text)
 
 
-def experiment(height, style=True):
+def experiment(height, style=True, missing_a=False):
     board = trial.read(ROOT / 'examples/05_assembly.json')
     profile = trial.read(trial.DEFAULT)
     rules = board['review_plan']['access']
+    if missing_a:
+        a = next(c for c in board['candidates'] if c['id'] == 'A')['reviews']['access']
+        next(o for o in a['obstacles'] if o['id'] == 'BRACKET')['box'][2] = None
     pick = next(c for c in board['candidates'] if c['id'] == 'B')
     access = pick['reviews']['access']
     bracket = next(o for o in access['obstacles'] if o['id'] == 'BRACKET')
@@ -38,6 +41,7 @@ def experiment(height, style=True):
                 gap_mm=None if height is None else float(height - top),
                 raise_by_mm=None if height is None else float(max(0, top + clearance - height)),
                 contact_mm=check['contact_mm'], reason=check['result'],
+                a_status=next(c['decision'] for c in report['candidates'] if c['id']=='A'),
                 b_status=row['decision'], selected=report['selected'],
                 evidence=report)
 
@@ -45,7 +49,7 @@ def experiment(height, style=True):
 def describe(result):
     height, gap = result['height_mm'], result['gap_mm']
     if height is None:
-        what = '高度未知 → 需要测量支架底面，不能假设插头能拔出'
+        what = '请补测两版支架底面高度' if result['a_status']=='待查' else '只有 B 缺支架底面高度，A 已知为 5 mm'
     else:
         why = (f'重叠 {-gap:.2f} mm' if gap < 0 else
                '刚好接触' if gap == 0 else f'净距 {gap:.2f} mm')
@@ -55,18 +59,26 @@ def describe(result):
         delta = result['raise_by_mm']
         remedy = f'还需抬高底面 {delta:.2f} mm' if delta else '已满足样例余量'
         what = f'底面 {height:.2f} mm → {why}，{remedy}'
-    return f"{what}。B {result['b_status']}，推荐 {result['selected'] or '待定'}"
+    choice = '推荐 ' + result['selected'] if result['selected'] else '证据不足，不推荐任何方案'
+    return f"{what}。A {result['a_status']}，B {result['b_status']}，{choice}"
 
 
 def main():
-    parser = argparse.ArgumentParser(description='模拟选板。仅调整 B 的支架下表面，不修改文件或启动 EDA。')
-    parser.add_argument('--height', type=parse_height, default=argparse.SUPPRESS,
-                        help='底面 Z 坐标，单位 mm，3 至 6 或 unknown。省略时同时试算四种情况')
+    parser = argparse.ArgumentParser(description='模拟选板。仅改变支架底面数据，不修改文件或启动 EDA。')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--height', type=parse_height, default=argparse.SUPPRESS,
+                       help='B 底面 Z 坐标，单位 mm，3 至 6 或 unknown')
+    group.add_argument('--both-unknown', action='store_true', help='模拟只有俯视图，两版支架高度均未知')
     parser.add_argument('--no-style', action='store_true', help='在可选项中用总线长排序')
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
-    heights = [args.height] if hasattr(args, 'height') else list(map(parse_height, ['3','4.49','4.50','unknown']))
-    rows = [experiment(h, not args.no_style) for h in heights]
+    if args.both_unknown:
+        rows = [experiment(None, not args.no_style, missing_a=True)]
+    elif hasattr(args, 'height'):
+        rows = [experiment(args.height, not args.no_style)]
+    else:
+        rows = [experiment(parse_height(h), not args.no_style) for h in ['3','4.49','4.50','unknown']]
+        rows.append(experiment(None, not args.no_style, missing_a=True))
     if args.json:
         print(json.dumps(dict(simulation=True, bench_verified=False, trials=rows),
                          ensure_ascii=False, indent=2))

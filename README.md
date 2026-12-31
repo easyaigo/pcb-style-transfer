@@ -26,18 +26,19 @@
 python3 -B scripts/try_board.py
 ```
 
-同一份[合成装配数据](examples/05_assembly.json)，只改 B 方案的支架底面高度。P1 插头顶面在 4 mm，本例要求净距至少 0.50 mm。
+同一份[合成装配数据](examples/05_assembly.json)，前四行只改 B 方案的支架底面高度，A 的底面固定在 5 mm。最后模拟两版都只有俯视图。P1 插头顶面在 4 mm，本例要求净距至少 0.50 mm。
 
 |支架底面|如果只看有没有碰到|复查后怎么选|
 |---|---|---|
 |3.00 mm|起点和终点都放得下|拔出 4 至 10 mm 之间会接触或重叠，选 A|
 |4.49 mm|已经有缝|还差 0.01 mm，选 A|
 |4.50 mm|已有 0.50 mm 净距|两版均可选，按个人偏好选 B|
-|未知|没法判断|B 待查，资料完整的 A 仍可选|
+|仅 B 未知|没法判断 B|B 待查，资料完整的 A 仍可选|
+|两版都未知|没有侧视尺寸|都待查，不推荐任何一版。用 `--both-unknown` 单独复现|
 
 加 `--height 4.50 --no-style` 可看到关闭偏好后改选总线更短的 A。加 `--height unknown` 可单独试缺资料。这个数值只适用于本例，未计装配公差。
 
-**用自己的尺寸**　复制 [插拔样例](examples/field/access.json)，按[填表说明](references/access_review.md)录入插头、邻件、方向、行程和余量。运行 `python3 -B scripts/access_review.py 我的插头.json`，结果会指出具体邻件和干涉区段。缺高度请填 `null`。
+**用自己的尺寸**　复制 [插拔样例](examples/field/access.json)（默认底面 5 mm，预期通过），按[填表说明](references/access_review.md)录入插头、邻件、方向、行程和余量。运行 `python3 -B scripts/access_review.py 我的插头.json`，结果会指出具体邻件和干涉区段。缺高度请填 `null`。
 
 ## AI 选了 B，为什么我改选 A？
 
