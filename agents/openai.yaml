@@ -1,4 +1,4 @@
 interface:
-  display_name: "个人风格绘制迁移"
-  short_description: "复用画板经验，调用嘉立创 CLI 布局、布线、铺铜并复查"
-  default_prompt: "请用 $pcb-style-transfer 在新目录生成双路晶体负载板，录制操作，并对比两种布局的实测结果。"
+  display_name: "嘉立创画板与返工预检"
+  short_description: "按你的经验布局布线，查出插拔干涉、接线与分地铺铜风险"
+  default_prompt: "请用 $pcb-style-transfer 演示两版飞线都清零时，怎么发现插头拔不出来、判断还差多少余量，再告诉我换成自己的板需要哪些尺寸。"
