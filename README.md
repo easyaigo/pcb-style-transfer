@@ -1,8 +1,22 @@
-# 个人风格绘制迁移skill
+# 嘉立创画板 Skill · 复用旧板经验，提前发现返工风险
+
+**给经常改版、又要复查 AI 布局布线的人。** 上一版挪过的接口、调过的晶体电容、必须分开的地，换张原理图还得重新交代。这个 Skill 把这些经验写成可检查的规则，帮你判断**哪一版值得留下、哪里必须改、还缺什么资料**。
+
+举个例子。两版都没有飞线，B 还少打两个过孔。可它的插头拔到一半会撞支架。只看走线就选 B，装进外壳才可能发现得返工。加入插拔行程后，助手会指出挡住 P1 的支架，改选 A。
+
+**[拖动插头试一试](https://easyaigo.github.io/pcb-style-transfer/film/#decision)** · [看实际画板](https://easyaigo.github.io/pcb-style-transfer/film/#t=116.667) · [完整视频](https://easyaigo.github.io/pcb-style-transfer/film/) · [验收表](ACCEPTANCE.md)
+
+|你现在遇到什么问题|给它什么|它会交给你什么|
+|---|---|---|
+|换了位号，还想沿用自己的布局和走线习惯|随附 TwinQuartz 模板、个人偏好、嘉立创 EDA 专业版 CLI|单独生成样板，锁定接口、布线、分地铺铜，保存重开后给出走线对比和检查记录|
+|两版检查都过了，装起来是否还有问题|[候选摘要](references/field_review.md)、结构尺寸、实装清单或供电模式|按提供的条件逐版列出冲突、缺项和推荐理由。缺关键尺寸会要求补测|
+|总线长没变，晶体附近的线到底有没有变短|随附两版 CAD 快照，或自己的[同格式快照](references/iterations.md)|分别量局部支路和总长，指出改善发生在哪里、代价转移到了哪里|
+
+**使用范围**　公开版能直接写板的是随附的双路晶体样板。其他 PCB 需要先整理候选数据。RevC 提供八个局部案例供复算。模拟选板、CAD 检查和实物试装是三种不同的证据。
 
 #嘉立创EDA AI生态热身赛
 
-**EasyAI** · AI Agent 赛道 · 嘉立创 EDA 专业版 CLI · TwinQuartz 实跑与 RevC 八个审板案例
+**EasyAI** · AI Agent 赛道 · 参赛项目「个人风格绘制迁移skill」
 
 ## AI 选了 B，为什么我改选 A？
 
@@ -21,8 +35,6 @@ B 命中全部 6 条画板偏好，A 只命中 3 条。插头在起点和终点�
 [直接播放 MP4](https://easyaigo.github.io/pcb-style-transfer/film/demo.mp4) · [下载字幕](https://easyaigo.github.io/pcb-style-transfer/film/demo.srt) · [旁白全文](https://easyaigo.github.io/pcb-style-transfer/film/transcript.txt)
 
 让 AI 只按驱动网的走线总长选方案，它可能会淘汰多走了 0.10 mm 的分叉版。把串联电阻两侧的线段相加，分别量到两只管子的栅极，却发现两条路径都缩短了，长度差也从 2.62 mm 降到 0.17 mm。为此全板多用了两个过孔。工程师还得看回流、绕行和实测波形，才能决定是否采用这版。
-
-换一块板，位号变了，接口仍要固定，晶体负载电容还要看实际引脚，两个地也得分开。这个 Skill 把这些习惯写成可以检查的规则。Agent 读取角色和偏好，脚本调用嘉立创 CLI，在独立副本里布局、局部布线、铺铜、保存并重开复查。
 
 **[目标验收表](ACCEPTANCE.md)** · [演示章节与说明](docs/VIDEO.md) · [八例数据与审板依据](references/review_cases.md) · [Skill 入口](SKILL.md) · [实跑与参数](references/operation.md) · [习惯的来源与例外](references/preferences.md)
 
