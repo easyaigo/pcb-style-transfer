@@ -51,6 +51,31 @@ def summary(blocked, missing, sweep=None, checks=None):
                 checks=checks or [], bench_verified=False)
 
 
+def contact_span(start, fixed, direction, travel):
+    """Closed interval of travel distances where both axis-aligned boxes touch."""
+    axis = "xyz".index(direction[1])
+    for i in range(3):
+        if i != axis and (start[i+3] < fixed[i] or fixed[i+3] < start[i]):
+            return None
+    enter = fixed[axis] - start[axis+3]
+    leave = fixed[axis+3] - start[axis]
+    if direction[0] == "-":
+        enter, leave = -leave, -enter
+    enter, leave = max(Decimal(0), enter), min(travel, leave)
+    return [float(enter), float(leave)] if enter <= leave else None
+
+
+def explain(check):
+    span = check.get("contact_mm")
+    if span is not None:
+        lo, hi = span
+        at = str(lo) if lo == hi else f"{lo} 至 {hi}"
+        return f"{check['id']} · 从插入位置沿拔出方向移动 {at} mm 时，包络接触或重叠"
+    if check.get("shortfall_mm") is not None:
+        return f"{check['id']} · 虽有间隙，离要求的最小余量还差 {check['shortfall_mm']} mm"
+    return ""
+
+
 def assess(data):
     blocked, missing, checks = [], [], []
     if not isinstance(data, dict):
@@ -75,6 +100,7 @@ def assess(data):
         missing.append("缺少有效的非负余量")
         clearance = None
     sweep = box(data.get("moving"), "运动件", missing)
+    start = sweep[:] if sweep else None
     full = bool(sweep) and actual in DIRECTIONS and travel is not None and travel > 0
     # The inserted position alone can already prove a conflict.
     if full:
@@ -134,7 +160,14 @@ def assess(data):
             result = "仅插入起点 · " + result.replace("扫掠包络", "包络")
         if gap is not None and (gap <= 0 or (clearance is not None and gap < clearance)):
             blocked.append(f"{name} {result}")
-        checks.append(dict(id=name, xy_overlap=xy, result=result,
+        span = None
+        shortfall = None
+        if full and gap is not None:
+            span = contact_span(start, obstacle, actual, travel)
+            if clearance is not None and 0 < gap < clearance:
+                shortfall = float(clearance - gap)
+        checks.append(dict(id=name, xy_overlap=xy, result=result, contact_mm=span,
+                           shortfall_mm=shortfall,
                            gaps_mm=[float(g) if g is not None else None for g in gaps]))
     for name in sorted(set(expected) - seen):
         missing.append(f"缺少预期邻件 {name}")
@@ -160,6 +193,8 @@ def main():
         print("扫掠边界 / mm", report["swept_mm"])
         for check in report["checks"]:
             print(check["id"], check["result"], "各轴间隔 / mm", check["gaps_mm"])
+            if explain(check):
+                print("  " + explain(check))
         for reason in report["blocked"] + report["missing"]:
             print("  " + reason)
         print(report["decision"])

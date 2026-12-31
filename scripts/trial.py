@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from casebook import read_json
+from access_review import explain
 from field_checks import apply, prepare, RULES
 
 DEFAULT = Path(__file__).resolve().parents[1] / "examples" / "style.json"
@@ -183,6 +184,10 @@ def brief(report):
         print('  '.join(parts))
         for key, detail in row['reviews'].items():
             print('   ',key,detail['decision'],'· 案例',', '.join(detail['case_ids']))
+            if key == 'access':
+                for check in detail.get('checks', []):
+                    if explain(check):
+                        print('      ' + explain(check))
     print(' '.join(x for x in (report['decision'], report['selected']) if x) + '  /  未修改 PCB')
 
 
