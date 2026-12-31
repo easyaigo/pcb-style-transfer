@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 from engineering_cases import validate
+import oscillator_review
 from pin_review import Board, pin_cards, signal_review
 from floating_review import floating_review
 from placement_delta import signature
@@ -85,7 +86,7 @@ def compile_data(records):
                               tradeoff=trade, risk=risk, verify=verify))
 
     base = boards['v1']
-    for card in pin_cards(base):
+    for card in oscillator_review.cards(oscillator_review.analyze(base)) + pin_cards(base):
         group(card['title'], card['measurements'], card['action'],
               card.get('risk', card['trap']), '回看两版同一组焊盘和邻近参考铜。' + card['trap'])
     channels, _ = floating_review(base)

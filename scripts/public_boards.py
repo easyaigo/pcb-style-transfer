@@ -9,7 +9,9 @@ import sys
 from urllib.parse import quote
 
 from cc_observation import observe
-from open_layout import load, measure, summary
+from open_layout import load, measure, summary, snapshot
+from oscillator_review import analyze
+from pin_review import Board
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'examples/public_boards'
@@ -21,6 +23,7 @@ def records():
 
 def extract(board, spec):
     result = dict(counts=summary(board), cc=observe(board), warnings=board['warnings'])
+    result['oscillator'] = analyze(Board(snapshot(board)))
     if spec.get('pairs'):
         result['pairs'] = measure(board, spec['pairs'])
     for ref, pad_ids in spec.get('inspect', {}).items():

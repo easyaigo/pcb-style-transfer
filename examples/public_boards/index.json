@@ -191,6 +191,12 @@
         },
         "cc": [],
         "warnings": [],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "C18": {
             "side": "F",
@@ -356,6 +362,70 @@
           "重复位号 kibuzzard-64091195，已保留全部实例",
           "重复位号 kibuzzard-640910AE，已保留全部实例"
         ],
+        "oscillator": {
+          "rows": [
+            {
+              "mcu": "U2.20",
+              "crystal": "Y1.1",
+              "capacitor": "C1.1",
+              "net": "/XIN",
+              "kind": "XIN",
+              "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf#page=590",
+              "ground": {
+                "pin": "C1.2",
+                "net": "GND",
+                "direct_mm": 0.99,
+                "path_mm": 0.99,
+                "added_mm": 0.0,
+                "status": "ok",
+                "plane_checked": false
+              },
+              "signal_layers": [
+                1
+              ],
+              "net_vias": 0,
+              "measurements": [
+                {
+                  "src": "U2.20",
+                  "dst": "Y1.1",
+                  "net": "/XIN",
+                  "direct_mm": 6.3522,
+                  "path_mm": 8.03316,
+                  "vias": 0,
+                  "status": "ok"
+                },
+                {
+                  "src": "U2.20",
+                  "dst": "C1.1",
+                  "net": "/XIN",
+                  "direct_mm": 5.69931,
+                  "path_mm": 6.70174,
+                  "vias": 0,
+                  "status": "ok"
+                },
+                {
+                  "src": "Y1.1",
+                  "dst": "C1.1",
+                  "net": "/XIN",
+                  "direct_mm": 1.29387,
+                  "path_mm": 1.33142,
+                  "vias": 0,
+                  "status": "ok"
+                }
+              ],
+              "complete": true
+            }
+          ],
+          "skipped": [
+            {
+              "pin": "U2.21",
+              "net": "/XOUT",
+              "reason": "出现电阻支路，不能跨网拼接"
+            }
+          ],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "J3": {
             "side": "F",
@@ -586,6 +656,70 @@
           "重复位号 kibuzzard-647F08DD，已保留全部实例",
           "重复位号 kibuzzard-647F08EC，已保留全部实例"
         ],
+        "oscillator": {
+          "rows": [
+            {
+              "mcu": "U2.20",
+              "crystal": "Y1.1",
+              "capacitor": "C1.1",
+              "net": "/XIN",
+              "kind": "XIN",
+              "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf#page=590",
+              "ground": {
+                "pin": "C1.2",
+                "net": "GND",
+                "direct_mm": 1.06878,
+                "path_mm": 1.13264,
+                "added_mm": 0.0,
+                "status": "ok",
+                "plane_checked": false
+              },
+              "signal_layers": [
+                1
+              ],
+              "net_vias": 0,
+              "measurements": [
+                {
+                  "src": "U2.20",
+                  "dst": "Y1.1",
+                  "net": "/XIN",
+                  "direct_mm": 6.73777,
+                  "path_mm": 7.96774,
+                  "vias": 0,
+                  "status": "ok"
+                },
+                {
+                  "src": "U2.20",
+                  "dst": "C1.1",
+                  "net": "/XIN",
+                  "direct_mm": 5.69147,
+                  "path_mm": 6.31806,
+                  "vias": 0,
+                  "status": "ok"
+                },
+                {
+                  "src": "Y1.1",
+                  "dst": "C1.1",
+                  "net": "/XIN",
+                  "direct_mm": 1.52903,
+                  "path_mm": 1.64968,
+                  "vias": 0,
+                  "status": "ok"
+                }
+              ],
+              "complete": true
+            }
+          ],
+          "skipped": [
+            {
+              "pin": "U2.21",
+              "net": "/XOUT",
+              "reason": "出现电阻支路，不能跨网拼接"
+            }
+          ],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "J3": {
             "side": "F",
@@ -812,6 +946,71 @@
         "warnings": [
           "存在无铜层或无法确认唯一铜层的焊盘"
         ],
+        "oscillator": {
+          "rows": [
+            {
+              "mcu": "U1.20",
+              "crystal": "Y1.3",
+              "capacitor": "C15.2",
+              "net": "XIN",
+              "kind": "XIN",
+              "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf#page=590",
+              "ground": {
+                "pin": "C15.1",
+                "net": "GND",
+                "direct_mm": 0.77162,
+                "path_mm": 0.79071,
+                "added_mm": 0.0,
+                "status": "ok",
+                "plane_checked": false
+              },
+              "signal_layers": [
+                1,
+                2
+              ],
+              "net_vias": 2,
+              "measurements": [
+                {
+                  "src": "U1.20",
+                  "dst": "Y1.3",
+                  "net": "XIN",
+                  "direct_mm": 7.18724,
+                  "path_mm": 7.6069,
+                  "vias": 2,
+                  "status": "ok"
+                },
+                {
+                  "src": "U1.20",
+                  "dst": "C15.2",
+                  "net": "XIN",
+                  "direct_mm": 2.53573,
+                  "path_mm": 2.73677,
+                  "vias": 0,
+                  "status": "ok"
+                },
+                {
+                  "src": "Y1.3",
+                  "dst": "C15.2",
+                  "net": "XIN",
+                  "direct_mm": 4.76641,
+                  "path_mm": 4.87013,
+                  "vias": 2,
+                  "status": "ok"
+                }
+              ],
+              "complete": true
+            }
+          ],
+          "skipped": [
+            {
+              "pin": "U1.21",
+              "net": "XOUT",
+              "reason": "出现电阻支路，不能跨网拼接"
+            }
+          ],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "C15": {
             "side": "F",
@@ -1017,7 +1216,13 @@
         "warnings": [
           "重复位号 G***，已保留全部实例",
           "未纳入贯通孔明细的过孔共 2 个，层跨度或孔径不符合条件"
-        ]
+        ],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        }
       }
     },
     "pmod3": {
@@ -1057,6 +1262,12 @@
           "存在无铜层或无法确认唯一铜层的焊盘",
           "重复位号 REF**，已保留全部实例"
         ],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "U8": {
             "side": "F",
@@ -1168,6 +1379,12 @@
           "存在无铜层或无法确认唯一铜层的焊盘",
           "重复位号 REF**，已保留全部实例"
         ],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "U8": {
             "side": "F",
@@ -1354,6 +1571,71 @@
         "warnings": [
           "存在无铜层或无法确认唯一铜层的焊盘"
         ],
+        "oscillator": {
+          "rows": [
+            {
+              "mcu": "U1.20",
+              "crystal": "Y1.1",
+              "capacitor": "C13.1",
+              "net": "U1_XIN",
+              "kind": "XIN",
+              "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf#page=590",
+              "ground": {
+                "pin": "C13.2",
+                "net": "GND",
+                "direct_mm": 5.45338,
+                "path_mm": null,
+                "added_mm": null,
+                "status": "no_explicit_path",
+                "plane_checked": false
+              },
+              "signal_layers": [
+                1,
+                21
+              ],
+              "net_vias": 2,
+              "measurements": [
+                {
+                  "src": "U1.20",
+                  "dst": "Y1.1",
+                  "net": "U1_XIN",
+                  "direct_mm": 3.74185,
+                  "path_mm": 8.8755,
+                  "vias": 2,
+                  "status": "ok"
+                },
+                {
+                  "src": "U1.20",
+                  "dst": "C13.1",
+                  "net": "U1_XIN",
+                  "direct_mm": 4.74166,
+                  "path_mm": 7.4055,
+                  "vias": 2,
+                  "status": "ok"
+                },
+                {
+                  "src": "Y1.1",
+                  "dst": "C13.1",
+                  "net": "U1_XIN",
+                  "direct_mm": 1.47,
+                  "path_mm": 1.47,
+                  "vias": 0,
+                  "status": "ok"
+                }
+              ],
+              "complete": true
+            }
+          ],
+          "skipped": [
+            {
+              "pin": "U1.21",
+              "net": "U1_XOUT",
+              "reason": "出现电阻支路，不能跨网拼接"
+            }
+          ],
+          "winner": null,
+          "bench_verified": false
+        },
         "pairs": [
           {
             "src": "U1.1",
@@ -1526,7 +1808,71 @@
         ],
         "warnings": [
           "存在无铜层或无法确认唯一铜层的焊盘"
-        ]
+        ],
+        "oscillator": {
+          "rows": [
+            {
+              "mcu": "U4.20",
+              "crystal": "Y1.1",
+              "capacitor": "C6.2",
+              "net": "/Microcontroller Alarm/XIN",
+              "kind": "XIN",
+              "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf#page=590",
+              "ground": {
+                "pin": "C6.1",
+                "net": "GND",
+                "direct_mm": 1.1473,
+                "path_mm": 1.20008,
+                "added_mm": 0.0,
+                "status": "ok",
+                "plane_checked": false
+              },
+              "signal_layers": [
+                1
+              ],
+              "net_vias": 0,
+              "measurements": [
+                {
+                  "src": "U4.20",
+                  "dst": "Y1.1",
+                  "net": "/Microcontroller Alarm/XIN",
+                  "direct_mm": 5.93281,
+                  "path_mm": 6.97207,
+                  "vias": 0,
+                  "status": "ok"
+                },
+                {
+                  "src": "U4.20",
+                  "dst": "C6.2",
+                  "net": "/Microcontroller Alarm/XIN",
+                  "direct_mm": 7.04717,
+                  "path_mm": 8.53849,
+                  "vias": 0,
+                  "status": "ok"
+                },
+                {
+                  "src": "Y1.1",
+                  "dst": "C6.2",
+                  "net": "/Microcontroller Alarm/XIN",
+                  "direct_mm": 1.52828,
+                  "path_mm": 1.56642,
+                  "vias": 0,
+                  "status": "ok"
+                }
+              ],
+              "complete": true
+            }
+          ],
+          "skipped": [
+            {
+              "pin": "U4.21",
+              "net": "/Microcontroller Alarm/XOUT",
+              "reason": "出现电阻支路，不能跨网拼接"
+            }
+          ],
+          "winner": null,
+          "bench_verified": false
+        }
       }
     },
     "reflow1": {
@@ -1589,7 +1935,71 @@
         ],
         "warnings": [
           "存在无铜层或无法确认唯一铜层的焊盘"
-        ]
+        ],
+        "oscillator": {
+          "rows": [
+            {
+              "mcu": "U4.20",
+              "crystal": "Y1.1",
+              "capacitor": "C6.2",
+              "net": "/Microcontroller Alarm/XIN",
+              "kind": "XIN",
+              "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf#page=590",
+              "ground": {
+                "pin": "C6.1",
+                "net": "GND",
+                "direct_mm": 1.1473,
+                "path_mm": 1.20008,
+                "added_mm": 0.0,
+                "status": "ok",
+                "plane_checked": false
+              },
+              "signal_layers": [
+                1
+              ],
+              "net_vias": 0,
+              "measurements": [
+                {
+                  "src": "U4.20",
+                  "dst": "Y1.1",
+                  "net": "/Microcontroller Alarm/XIN",
+                  "direct_mm": 5.93281,
+                  "path_mm": 6.97207,
+                  "vias": 0,
+                  "status": "ok"
+                },
+                {
+                  "src": "U4.20",
+                  "dst": "C6.2",
+                  "net": "/Microcontroller Alarm/XIN",
+                  "direct_mm": 7.04717,
+                  "path_mm": 8.53849,
+                  "vias": 0,
+                  "status": "ok"
+                },
+                {
+                  "src": "Y1.1",
+                  "dst": "C6.2",
+                  "net": "/Microcontroller Alarm/XIN",
+                  "direct_mm": 1.52828,
+                  "path_mm": 1.56642,
+                  "vias": 0,
+                  "status": "ok"
+                }
+              ],
+              "complete": true
+            }
+          ],
+          "skipped": [
+            {
+              "pin": "U4.21",
+              "net": "/Microcontroller Alarm/XOUT",
+              "reason": "出现电阻支路，不能跨网拼接"
+            }
+          ],
+          "winner": null,
+          "bench_verified": false
+        }
       }
     },
     "rgbw": {
@@ -1635,6 +2045,12 @@
         "warnings": [
           "存在空位号，保留该封装但不要据此定位"
         ],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "pairs": [
           {
             "src": "U4.8",
@@ -1762,6 +2178,12 @@
         "warnings": [
           "存在空位号，保留该封装但不要据此定位"
         ],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "J3": {
             "side": "F",
@@ -1931,6 +2353,12 @@
         "warnings": [
           "存在空位号，保留该封装但不要据此定位"
         ],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "J3": {
             "side": "F",
@@ -2112,6 +2540,12 @@
           }
         ],
         "warnings": [],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "pairs": [
           {
             "src": "R28.3",
@@ -2314,6 +2748,12 @@
           }
         ],
         "warnings": [],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "pairs": [
           {
             "src": "R28.2",
@@ -2472,6 +2912,12 @@
           }
         ],
         "warnings": [],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "P1": {
             "side": "F",
@@ -2591,6 +3037,12 @@
           }
         ],
         "warnings": [],
+        "oscillator": {
+          "rows": [],
+          "skipped": [],
+          "winner": null,
+          "bench_verified": false
+        },
         "parts": {
           "P1": {
             "side": "F",

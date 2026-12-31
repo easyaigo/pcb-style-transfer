@@ -1,5 +1,6 @@
 """Offline review of an isolated inspect_board snapshot."""
 from mount_review import mounting
+import oscillator_review
 from run import save
 from review_html import render
 from validation import read_json
@@ -49,6 +50,8 @@ def build_review(d, erc, grid=False):
     b = Board(d, grid=grid)
     review['grid_4mil'] = grid
     review['signals'] = signal_review(b)
+    review['oscillator'] = oscillator_review.analyze(b)
+    review['cards'].extend(oscillator_review.cards(review['oscillator']))
     review['cards'].extend(pin_cards(b))
     review['channels'], gates = floating_review(b)
     review['cards'].extend(gates)

@@ -15,11 +15,12 @@ def snapshot(board):
     inner = {row[1] for row in board['tracks'] if re.fullmatch(r'In[1-9]\d?\.Cu', row[1])}
     layers = {'F.Cu': 1, **{x: 20+int(x[2:-3]) for x in sorted(inner, key=lambda s: int(s[2:-3]))},
               'B.Cu': 2}
-    layout = {}
+    layout, uncertain = {}, set()
     counts = Counter(p['ref'].casefold() for p in board['parts'])
     for p in board['parts']:
         ref = p['ref']
         if not ref or counts[ref.casefold()] != 1:
+            uncertain.update(a['net'] for a in p['pads'] if a['net'])
             continue  # Never join unrelated pads via duplicate references.
         pins = []
         for pad in p['pads']:
@@ -31,7 +32,8 @@ def snapshot(board):
                              Layer=layer, Metallization=metal))
         layout[ref] = dict(pins=pins, value=p['value'], footprint=p['footprint'],
                            AddIntoBom=not p.get('dnp'), Layer=layers[p['side']+'.Cu'])
-    return dict(layout=layout, copper_layers=list(layers.values()),
+    return dict(layout=layout, uncertain_nets=sorted(uncertain), format='kicad', unit='mil',
+                copper_layers=list(layers.values()),
                 lines=[[net, layers.get(layer), *(x/MM for x in values)]
                        for net, layer, *values in board['tracks']],
                 vias=[[net, *(x/MM for x in values)] for net, *values in board['holes']])
